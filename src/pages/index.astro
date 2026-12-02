@@ -2,8 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ContactList from '../components/ContactList.astro';
+import Skills from '../components/Skills.astro';
 import { professional, personal } from '../data/projects';
-import { skills } from '../data/about';
 import { site } from '../data/site';
 ---
 
@@ -13,12 +13,12 @@ import { site } from '../data/site';
       <div class="prompt"><span class="g">$</span> whoami<span class="cursor" aria-hidden="true"></span></div>
       <h1>
         {site.name}.
-        <span class="sub">I build web platforms and mobile apps that run real businesses.</span>
+        <span class="sub">I build web platforms and mobile apps for day-to-day work.</span>
       </h1>
       <div class="lead">
         <p>
-          <b>Full stack developer.</b> I work across PHP, React, and Flutter — from
-          HR and billing systems to content platforms and offline-first apps.
+          <b>Full-stack developer.</b> My work spans payroll, field billing, and content-managed
+          websites. Outside work, I build offline-first apps and maintain Android launcher projects.
         </p>
       </div>
       <div class="stats">
@@ -29,35 +29,23 @@ import { site } from '../data/site';
     </header>
 
     <section id="work">
-      <div class="sec-head"><span class="g">$</span> ls ./work</div>
+      <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> ls ./work</span><span class="sr-only">Professional projects</span></h2>
       <div class="work">
         {professional.map((p, i) => <ProjectCard project={p} index={i} />)}
       </div>
     </section>
 
     <section id="personal">
-      <div class="sec-head"><span class="g">$</span> ls ./personal</div>
+      <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> ls ./personal</span><span class="sr-only">Personal projects</span></h2>
       <div class="work">
         {personal.map((p, i) => <ProjectCard project={p} index={i} />)}
       </div>
     </section>
 
-    <section>
-      <div class="sec-head"><span class="g">$</span> cat ./skills</div>
-      <div class="skills">
-        {
-          skills.map((s) => (
-            <div class="row">
-              <div class="label">{s.h}</div>
-              <div class="items">{s.items.join(' · ')}</div>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+    <Skills />
 
     <section id="contact">
-      <div class="sec-head"><span class="a">//</span> get in touch</div>
+      <p class="sec-head" aria-hidden="true"><span class="a">//</span> get in touch</p>
       <h2 class="cta-title">Building something? Let's talk.</h2>
       <ContactList />
     </section>

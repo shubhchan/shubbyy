@@ -1,8 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import { projects } from '../../data/projects';
+import { personal, professional, projects } from '../../data/projects';
 import type { Project } from '../../data/projects';
-import { url } from '../../data/site';
+import { site, url } from '../../data/site';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
@@ -13,14 +14,16 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const index = projects.findIndex((p) => p.slug === project.slug);
-const next = projects[(index + 1) % projects.length];
+const orderedProjects = [...professional, ...personal];
+const index = orderedProjects.findIndex((p) => p.slug === project.slug);
+const next = orderedProjects[(index + 1) % orderedProjects.length];
+const isPersonal = index >= professional.length;
 ---
 
 <Layout title={project.title} description={project.tagline}>
   <div class="wrap">
     <div class="back">
-      <a href={url('/#work')}><span class="g">$</span> cd ..</a>
+      <a href={url(isPersonal ? '/#personal' : '/#work')} aria-label={`Back to ${isPersonal ? 'personal' : 'professional'} projects`}><span class="g">$</span> cd ..</a>
     </div>
 
     <header class="phead">
@@ -33,12 +36,28 @@ const next = projects[(index + 1) % projects.length];
       <ul class="chips" aria-label="Tech stack">
         {project.stack.map((s) => <li class="chip">{s}</li>)}
       </ul>
+      {project.repositories?.length && (
+        <ul class="links" aria-label="Public GitHub repositories" role="list">
+          {project.repositories.map(({ name, label }) => (
+            <li><a href={new URL(name, site.github)}>{label}</a></li>
+          ))}
+        </ul>
+      )}
     </header>
 
     <div class="shot" transition:name={`project-visual-${project.slug}`}>
       {
         project.image ? (
-          <img src={project.image} alt={`${project.title} screenshot`} />
+          <Image
+            src={project.image}
+            width={1280}
+            widths={[320, 640, 960, 1280]}
+            sizes="(max-width: 1080px) 90vw, 952px"
+            format="webp"
+            quality={85}
+            alt={`${project.title} app screenshot`}
+            loading="eager"
+          />
         ) : (
           <span class="placeholder" aria-hidden="true">{project.title}</span>
         )
@@ -59,14 +78,14 @@ const next = projects[(index + 1) % projects.length];
     }
 
     <section>
-      <div class="sec-head"><span class="a">//</span> overview</div>
+      <h2 class="sec-head"><span class="a" aria-hidden="true">//</span> overview</h2>
       <div class="body">
         {project.summary.map((p) => <p>{p}</p>)}
       </div>
     </section>
 
     <section>
-      <div class="sec-head"><span class="a">//</span> what i built</div>
+      <h2 class="sec-head"><span class="a" aria-hidden="true">//</span> my work</h2>
       <ul class="bullets">
         {project.highlights.map((h) => <li>{h}</li>)}
       </ul>

@@ -1,12 +1,14 @@
 ---
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource/commit-mono/400.css';
+import '@fontsource/commit-mono/500.css';
+import '@fontsource/commit-mono/600.css';
 import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import Cat from '../components/Cat.astro';
 import Loader from '../components/Loader.astro';
-import { url } from '../data/site';
+import { site, url } from '../data/site';
 
 interface Props {
   title?: string;
@@ -14,21 +16,22 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const pageTitle = title ? `${title} — Shubham Chandok` : 'Shubham Chandok — Full Stack Developer';
+const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 const desc =
   description ||
-  'Shubham Chandok is a full stack developer building web platforms, CMSs, and Flutter apps.';
+  'Shubham Chandok is a full-stack developer building business web platforms, offline-first apps, and native Android projects.';
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page-entry>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={desc} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f8f3ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#1e1e2e" data-light="#f8f3ec" data-dark="#1e1e2e" />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{pageTitle}</title>
     <script is:inline>
@@ -43,18 +46,20 @@ const desc =
             : window.matchMedia('(prefers-color-scheme: dark)').matches
               ? 'dark'
               : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
+        function setTheme(doc, value) {
+          doc.documentElement.setAttribute('data-theme', value);
+          var color = doc.querySelector('meta[name="theme-color"]');
+          if (color) color.content = color.dataset[value];
+        }
+        setTheme(document, theme);
 
         // Client-side navigation replaces <html> attributes; carry state over.
         if (!window.__themeSwapBound) {
           window.__themeSwapBound = true;
           document.addEventListener('astro:before-swap', function (e) {
             var current = document.documentElement.getAttribute('data-theme') || theme;
-            e.newDocument.documentElement.setAttribute('data-theme', current);
-            e.newDocument.documentElement.style.colorScheme = current;
-            var seen = document.documentElement.getAttribute('data-loader-seen');
-            if (seen) e.newDocument.documentElement.setAttribute('data-loader-seen', seen);
+            setTheme(e.newDocument, current);
+            e.newDocument.documentElement.removeAttribute('data-page-entry');
           });
         }
       })();
@@ -67,7 +72,7 @@ const desc =
     <div class="wrap">
       <Nav />
     </div>
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <div class="wrap">

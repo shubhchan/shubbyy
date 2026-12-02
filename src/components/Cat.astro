@@ -1,7 +1,7 @@
 ---
 ---
 
-<div class="cat" data-cat data-base={import.meta.env.BASE_URL} aria-hidden="true"></div>
+<div class="cat" data-cat data-base={import.meta.env.BASE_URL} transition:persist="site-cat" aria-hidden="true"></div>
 
 <script>
   import type { AnimationItem, LottiePlayer } from 'lottie-web';
@@ -19,7 +19,7 @@
   type Eye = { el: SVGGElement; rest: Vec; cur: Vec };
 
   const STATIC =
-    '<svg class="cat-static" viewBox="0 0 190 170" xmlns="http://www.w3.org/2000/svg">' +
+    '<svg class="cat-static" viewBox="0 0 190 170" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">' +
     '<path class="cat-body" d="M42 66 L27 14 L78 42 Z"/>' +
     '<path class="cat-body" d="M148 66 L163 14 L112 42 Z"/>' +
     '<ellipse class="cat-body" cx="95" cy="102" rx="61" ry="55"/>' +
@@ -33,7 +33,6 @@
   let anim: AnimationItem | null = null;
   let animPath = '';
   let base = '/';
-  let mounted = false;
   let cat: HTMLElement | null = null;
   let eyes: Eye[] = [];
   let raf = 0;
@@ -124,6 +123,12 @@
       path: animPath
     });
     anim = a;
+    a.addEventListener('data_failed', () => {
+      if (anim !== a) return;
+      a.destroy();
+      anim = null;
+      el.innerHTML = STATIC;
+    });
     if (revealed) {
       a.addEventListener('DOMLoaded', () => {
         a.goToAndStop(a.totalFrames - 1, true);
@@ -136,8 +141,7 @@
   }
 
   async function mount(el: HTMLElement) {
-    if (mounted) return;
-    mounted = true;
+    if (cat === el) return;
     cat = el;
     base = el.dataset.base || '/';
     if (!base.endsWith('/')) base += '/';
@@ -145,23 +149,17 @@
       el.innerHTML = STATIC;
       return;
     }
-    lottie ??= (await import('lottie-web/build/player/lottie_light')).default;
-    if (cat !== el) return; // navigated away while loading
+    try {
+      lottie ??= (await import('lottie-web/build/player/lottie_light')).default;
+    } catch {
+      el.innerHTML = STATIC;
+      return;
+    }
+    if (cat !== el) return;
     load(el, false);
     // Warm the cache so a theme switch swaps cats without a gap.
     const other = animPath.endsWith('cat-light.json') ? 'cat-dark.json' : 'cat-light.json';
     fetch(`${base}${other}`).catch(() => {});
-  }
-
-  function destroy() {
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    eyes = [];
-    anim?.destroy();
-    anim = null;
-    animPath = '';
-    cat = null;
-    mounted = false;
   }
 
   function init() {
@@ -200,7 +198,6 @@
       if (cat && anim && themePath() !== animPath) load(cat, true);
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     document.addEventListener('astro:page-load', init);
-    document.addEventListener('astro:before-swap', destroy);
   }
   init();
 </script>

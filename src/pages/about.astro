@@ -1,39 +1,42 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { experience, education, skills, spoken } from '../data/about';
+import Skills from '../components/Skills.astro';
+import { experience, education, spoken } from '../data/about';
 import { getProject } from '../data/projects';
 import { site, url } from '../data/site';
 ---
 
-<Layout title="About" description="About Shubham Chandok — experience, education, and skills.">
+<Layout title="About" description="Shubham Chandok’s experience building web platforms, Flutter apps, and native Android projects.">
   <div class="wrap">
     <header class="hero">
       <div class="prompt"><span class="g">$</span> whoami</div>
       <h1>{site.name}</h1>
       <div class="lead">
         <p>
-          I'm a full stack developer. I build <b>web platforms, content systems, and Flutter apps</b> for
-          real businesses — HR, billing, libraries, events, and manufacturing.
+          I'm a full-stack developer working across <b>web platforms, APIs, and mobile apps</b>.
+          I build tools for people who run payroll, collect payments in the field, manage library
+          records, and publish content.
         </p>
         <p>
-          In my current role I've shipped an HRMS with face-recognition attendance, a billing and collection
-          platform, and a corporate portal with a headless CMS. On my own time I build offline-first mobile apps;
-          my Android launcher passed 100K downloads.
+          I work across PHP, React, and Flutter, from backend workflows to the screens people use every day.
+          In my own projects, I’ve built offline-first tools and maintained
+          <a class="inline-link" href={url('/work/ruthless-launcher')}>Ruthless Launcher</a>, an Android home
+          screen that reached 100K+ downloads.
         </p>
       </div>
       <p class="comment"><span class="a">//</span> speaks {spoken.join(' & ').toLowerCase()}</p>
     </header>
 
     <section>
-      <div class="sec-head"><span class="g">$</span> git log --oneline</div>
+      <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> git log --oneline</span><span class="sr-only">Experience</span></h2>
       <div class="log">
         {
           experience.map((e) => (
             <div class="entry">
-              <span class="hash">{e.hash}</span>
+              <span class="hash" aria-hidden="true">{e.hash}</span>
               <div>
-                <div class="role">{e.role}</div>
-                <div class="co">{e.company}</div>
+                <h3 class="role">{e.role}</h3>
+                <div class="co">{e.focus}</div>
                 <div class="links">
                   {e.projects.map((slug) => {
                     const p = getProject(slug);
@@ -50,12 +53,12 @@ import { site, url } from '../data/site';
     </section>
 
     <section>
-      <div class="sec-head"><span class="g">$</span> cat ./education</div>
+      <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> cat ./education</span><span class="sr-only">Education</span></h2>
       <div class="log">
         <div class="entry">
-          <span class="hash">mca</span>
+          <span class="hash" aria-hidden="true">mca</span>
           <div>
-            <div class="role">{education.degree}</div>
+            <h3 class="role">{education.degree}</h3>
             <div class="co">{education.school} — {education.score}</div>
           </div>
           <span class="when">{education.when}</span>
@@ -63,18 +66,6 @@ import { site, url } from '../data/site';
       </div>
     </section>
 
-    <section>
-      <div class="sec-head"><span class="g">$</span> cat ./skills</div>
-      <div class="skills">
-        {
-          skills.map((s) => (
-            <div class="row">
-              <div class="label">{s.h}</div>
-              <div class="items">{s.items.join(' · ')}</div>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+    <Skills />
   </div>
 </Layout>

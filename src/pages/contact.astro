@@ -8,15 +8,15 @@ import { site } from '../data/site';
   <div class="wrap">
     <header class="hero">
       <div class="prompt"><span class="g">$</span> contact --shubham</div>
-      <h1 class="cta-title">Building something? Let's talk.</h1>
+      <h1>Building something? Let's talk.</h1>
       <div class="lead">
-        <p>I'm open to full-time roles, freelance work, and collaborations. Email is the fastest way to reach me.</p>
+        <p>Email me about full-time roles, freelance work, or collaborations. A short note about what you're building and where you need help is enough to get started.</p>
       </div>
       <a class="mail" href={`mailto:${site.email}`}>{site.email}</a>
     </header>
 
     <section>
-      <div class="sec-head"><span class="a">//</span> all channels</div>
+      <h2 class="sec-head"><span class="a" aria-hidden="true">//</span> all channels</h2>
       <ContactList />
     </section>
   </div>

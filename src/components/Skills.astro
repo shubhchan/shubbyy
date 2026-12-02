@@ -1,0 +1,17 @@
+---
+import { skills } from '../data/about';
+---
+
+<section>
+  <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> cat ./skills</span><span class="sr-only">Skills</span></h2>
+  <dl class="skills">
+    {
+      skills.map(({ h, items }) => (
+        <div class="row">
+          <dt class="label">{h}</dt>
+          <dd class="items">{items.join(' · ')}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>

@@ -1,3 +1,6 @@
+import type { ImageMetadata } from 'astro';
+import calmlyToday from '../assets/projects/calmly-today.png';
+
 export interface Metric {
   value: string;
   label: string;
@@ -16,12 +19,13 @@ export interface Project {
   stack: string[];
   metrics?: Metric[];
   featured?: boolean;
-  /** Optional screenshot URL. Leave empty to render a neutral placeholder. */
-  image?: string;
+  /** Public repositories under the portfolio owner's GitHub account. */
+  repositories?: { name: string; label: string }[];
+  /** Optional screenshot imported from the project's assets. */
+  image?: ImageMetadata;
 }
 
-const ALMIGHTY = 'Professional work';
-const BOLDWINGS = 'Previous company';
+const PROFESSIONAL = 'Professional project';
 const PERSONAL = 'Personal project';
 
 export const projects: Project[] = [
@@ -31,39 +35,38 @@ export const projects: Project[] = [
     kind: 'Mobile + PWA',
     context: PERSONAL,
     featured: true,
-    tagline: 'Offline-first journaling and wellbeing app with a block-based editor.',
+    tagline: 'Offline-first journaling with a block editor, guided exercises, and weekly reflections.',
     summary: [
-      'Calmly is a mindful habit and journaling app. It works offline first and runs on mobile, web, and as a PWA.',
-      'I architected it end to end: the inline block editor, the guided exercises, the weekly analytics, and the local database layer.'
+      'Calmly brings journaling and wellbeing tools into one app. It runs on mobile and as an installable web app, with local storage so entries can be written offline.',
+      'I built the journal editor, the guided exercises, and the weekly review. Entries can combine writing, recordings, sketches, and photos.'
     ],
     highlights: [
-      'Inline block-based journal editor with text, voice memos, video cards, freehand sketches, and photo grids',
-      'Somatic exercises: box breathing, 5-4-3-2-1 sensory grounding, and zen mini-games',
-      'Weekly reflection analytics',
-      'Biometric app lock',
-      'Multi-platform PWA and web deep linking',
-      'Offline-first storage with WatermelonDB on SQLite'
+      'Block editor with voice memos, video cards, freehand sketches, and photo grids',
+      'Guided box breathing and 5-4-3-2-1 sensory grounding',
+      'Weekly reflections and a biometric lock on supported devices',
+      'Local persistence with WatermelonDB and SQLite',
+      'Installable web app with deep links'
     ],
-    stack: ['React Native', 'React 19', 'Expo SDK 57', 'TypeScript', 'WatermelonDB', 'SQLite', 'PWA']
+    stack: ['React Native', 'Expo', 'TypeScript', 'WatermelonDB', 'SQLite'],
+    repositories: [{ name: 'calmly', label: 'Calmly on GitHub' }],
+    image: calmlyToday
   },
   {
     slug: 'rhl-profiles',
     title: 'RHL Profiles',
     kind: 'Web portal + CMS',
-    context: ALMIGHTY,
+    context: PROFESSIONAL,
     featured: true,
-    tagline: 'Corporate portal and headless CMS for a TMT steel bar manufacturer.',
+    tagline: 'Corporate website and headless CMS for a steel manufacturer.',
     summary: [
-      'An enterprise web portal for a leading TMT steel bar manufacturer and supplier.',
-      'A headless CMS lets administrators control every UI section, the SEO metadata, and all content types without code changes.'
+      'I built a React website and headless CMS for a steel manufacturer. Editors can publish company news, update page sections, and manage search metadata from the CMS.',
+      'The website also supports recruitment, customer inquiries, and a dealer locator that helps visitors find nearby partners.'
     ],
     highlights: [
-      'Dynamic CMS for every UI section and its SEO metadata',
-      'Blogs, articles, press releases, and leadership interviews',
-      'Responsive video gallery',
-      'Recruitment and career portal',
-      'Customer inquiry system',
-      'Geolocation dealership locator with partner onboarding workflows'
+      'CMS-managed page sections, search metadata, and news publishing',
+      'Content templates for press releases, interviews, and video',
+      'Careers and customer inquiry workflows',
+      'Location-based dealer search and partner onboarding'
     ],
     stack: ['React', 'CodeIgniter 4', 'MySQL', 'Tailwind CSS', 'REST APIs']
   },
@@ -71,41 +74,38 @@ export const projects: Project[] = [
     slug: 'hrms',
     title: 'HRMS Platform',
     kind: 'Web + Mobile',
-    context: ALMIGHTY,
+    context: PROFESSIONAL,
     featured: true,
-    tagline: 'HR platform with face-recognition attendance, geo-fencing, and payroll.',
+    tagline: 'Attendance, leave, and payroll in a web portal and Flutter app.',
     summary: [
-      'A full-featured HRMS web platform with a Flutter companion app.',
-      'Employees punch in with facial recognition inside geo-fenced locations. Admins run payroll, leave, and rosters from one place.'
+      'The HR platform connects employees’ mobile check-ins to the work-hour records, shift schedules, and payroll that HR teams manage in the web portal.',
+      'Employees can clock in at approved locations, request leave, and view their shifts and payslips from the Flutter app.'
     ],
     highlights: [
-      'Role-based access',
-      'Facial-recognition attendance (Python) with geo-fencing and location-based punching',
-      'Work-hour tracking, payroll, and salary slip generation',
-      'Leave, loans, advance salary, training, and travel modules',
-      'Roster scheduling, CSV imports, and advanced reporting',
-      'Flutter app for attendance, leave, payroll, documents, notices, field tracking, and shift visibility'
+      'Face-recognition attendance with location checks at designated sites',
+      'Work-hour tracking, payroll processing, and payslip generation',
+      'Leave approvals and workflows for advances, training, and travel',
+      'Shift rosters, CSV imports, and role-based reporting',
+      'Flutter app for check-ins, leave requests, notices, and employee documents'
     ],
-    stack: ['CodeIgniter 4.6', 'Python', 'Flutter']
+    stack: ['PHP', 'Python', 'Flutter', 'Dart']
   },
   {
     slug: 'doortodoor',
     title: 'DoorToDoor',
     kind: 'Web + Mobile',
-    context: ALMIGHTY,
+    context: PROFESSIONAL,
     featured: true,
-    tagline: 'Billing and collection system with a Flutter app for field agents.',
+    tagline: 'Field billing and payment collection, with on-site printing and central reporting.',
     summary: [
-      'A billing and collection system with a Flutter app for field agents.',
-      'The web system runs billing and reporting. Agents use the app to collect door to door, then sync to the server.'
+      'DoorToDoor connects the office’s billing records with the work field agents do on their rounds. Agents can register customers, generate bills, and record payments from the Flutter app.',
+      'The web portal tracks monthly billing, customer payment history, and collections by employee as field records sync back to the office.'
     ],
     highlights: [
-      'Monthly billing and multi-mode payments',
-      'Customer history and receipts',
-      'Employee collection tracking and financial reporting',
-      'Agents add customers by zone and ward',
-      'Generate and print bills in the field',
-      'Collect payments and sync data to the server'
+      'Customer registration by zone and ward',
+      'On-site bill generation and printing',
+      'Multiple payment methods and synced collection records',
+      'Customer receipts, payment history, and financial reports'
     ],
     stack: ['CodeIgniter 3', 'Flutter']
   },
@@ -113,23 +113,23 @@ export const projects: Project[] = [
     slug: 'aitd-library',
     title: 'AITD Library',
     kind: 'Web',
-    context: ALMIGHTY,
+    context: PROFESSIONAL,
     featured: true,
-    tagline: 'Modernized a library system with records going back to 2006.',
+    tagline: 'Modernized a legacy library catalog while preserving existing records and barcodes.',
     metrics: [
       { value: '20,000+', label: 'books migrated' },
       { value: '70%', label: 'smaller system' },
       { value: '4×', label: 'faster data loading' }
     ],
     summary: [
-      'A library management system for 20,000+ books with records since 2006.',
-      'I migrated the legacy data and rewrote the slow paths. The system is 70% smaller and loads data 4× faster.'
+      'I modernized a library management system with records dating back to 2006. The migration moved more than 20,000 books into the new system while preserving existing author records and barcodes.',
+      'I also rewrote the slow data-loading paths and retained role-based access and reporting for library staff.'
     ],
     highlights: [
-      'Migrated legacy CSV and PDF data',
-      'Preserved book and author masters and barcodes',
-      'Optimized data-loading logic',
-      'Role-based access and advanced reporting'
+      'Migration of legacy catalog data from CSV and PDF files',
+      'Preservation of existing book records, author records, and barcodes',
+      'Faster catalog lookups and data loading',
+      'Role-based access and operational reports'
     ],
     stack: ['CodeIgniter 4.6']
   },
@@ -139,31 +139,58 @@ export const projects: Project[] = [
     kind: 'Android',
     context: PERSONAL,
     featured: true,
-    tagline: 'Secure AOSP-based Android launcher with icon pack and theme support.',
+    tagline: 'A customizable Android home screen with icon packs, gestures, and app privacy controls.',
     metrics: [{ value: '100K+', label: 'Play Store downloads' }],
     summary: [
-      'A secure Android launcher built on AOSP.',
-      'It supports icon packs and themes, and passed 100K downloads on the Play Store.'
+      'I developed and maintained Ruthless Launcher, an Android home-screen replacement built on Amir Zaidi’s AOSP-based launcher work. It reached more than 100,000 downloads on Google Play.',
+      'My launcher work also includes experimenting with Launcher3 variants, working on icon loading, and maintaining the app’s community translation resources.'
     ],
-    highlights: ['AOSP-based launcher', 'Icon pack support', 'Theme support', '100K+ downloads on the Play Store'],
-    stack: ['Android', 'AOSP']
+    highlights: [
+      'Adaptive icons, third-party icon packs, and home-screen themes',
+      'Gesture shortcuts and options for the dock, app drawer, and home-screen layout',
+      'Hidden apps and a vault with on-device biometric authentication',
+      'Launcher3 experiments and Java-based icon-loading work',
+      'Android string resources maintained with community translators'
+    ],
+    stack: ['Android SDK', 'Java', 'AOSP Launcher3'],
+    repositories: [
+      { name: 'Ruthless-Translation', label: 'Ruthless translations on GitHub' },
+      { name: 'Launcher3', label: 'Launcher3 fork on GitHub' },
+      { name: 'iconloder', label: 'Icon loader on GitHub' }
+    ]
+  },
+  {
+    slug: 'task-expense-tracker',
+    title: 'Task & Expense Tracker',
+    kind: 'Mobile',
+    context: PERSONAL,
+    tagline: 'A Flutter prototype for recording expenses offline and reviewing spending by category.',
+    summary: [
+      'I built this Flutter prototype so users can log tasks and expenses with or without a connection. Hive CE stores entries locally, and the list and budget dashboard share the same app state.',
+      'Edits show a pending sync state. When connectivity returns, the prototype simulates a server acknowledgment so the full sync experience can be tested against a mock API.'
+    ],
+    highlights: [
+      'Local reads and writes for the task and expense list',
+      'Pending sync indicators and a simulated sync on reconnection',
+      'Category spending charts, budget totals, and undo for swipe-to-delete',
+      'Handwritten data adapters and tests for offline storage, sync, and state transitions'
+    ],
+    stack: ['Flutter', 'Dart', 'Hive CE', 'Provider', 'Dio'],
+    repositories: [{ name: 'task_vnr', label: 'Task tracker on GitHub' }]
   },
   {
     slug: 'facehr',
     title: 'FaceHR',
     kind: 'Web + Mobile',
-    context: ALMIGHTY,
-    tagline: 'Face-recognition attendance with GPS validation for daily-wage workers.',
+    context: PROFESSIONAL,
+    tagline: 'A field attendance app and review dashboard for daily-wage teams.',
     summary: [
-      'An attendance and verification system for daily-wage workers.',
-      'Supervisors register workers in the app. The web panel verifies attendance and produces reports.'
+      'Supervisors use the Flutter app to register daily-wage workers and submit attendance from approved work sites. The web dashboard lets reviewers check submitted evidence and export attendance reports.'
     ],
     highlights: [
-      'Face-recognition attendance with GPS validation',
-      'Verification panel with image review',
-      'Downloadable reports',
-      'Flutter app to register workers and capture face data',
-      'Attendance validation inside geo-fenced locations'
+      'Worker registration and enrollment in the Flutter app',
+      'Face-recognition check-ins with GPS and geofence validation',
+      'Image review and downloadable reports in the web dashboard'
     ],
     stack: ['Laravel 12', 'Flutter']
   },
@@ -171,17 +198,16 @@ export const projects: Project[] = [
     slug: 'smart-city',
     title: 'Smart City App',
     kind: 'Mobile',
-    context: ALMIGHTY,
-    tagline: 'Civic reporting app with geo-tagged photos and resolution tracking.',
+    context: PROFESSIONAL,
+    tagline: 'Track public restroom conditions with geotagged photos and follow-up reports.',
     summary: [
-      'Users post four photos of public urinal centers. Each photo embeds the date, time, coordinates, and address.',
-      'Officials track reports to resolution from a dashboard.'
+      'The app captures site conditions at public restrooms in a four-photo report. Each photo records when and where it was taken.',
+      'Officials review submissions in a dashboard and track issues through resolution.'
     ],
     highlights: [
-      'Four-photo reports with embedded metadata',
-      'Report generation',
-      'Resolution tracking',
-      'Dashboard reporting'
+      'Four-photo capture flow with timestamps, coordinates, and addresses',
+      'Generated reports for officials reviewing submissions',
+      'Issue status and resolution tracking through the dashboard'
     ],
     stack: ['Flutter']
   },
@@ -189,14 +215,15 @@ export const projects: Project[] = [
     slug: 'crm-modules',
     title: 'CRM & Employee Modules',
     kind: 'Web',
-    context: ALMIGHTY,
-    tagline: 'WhatsApp Business API, email ticketing, and employee management.',
-    summary: ['CRM and employee management modules for internal teams.'],
+    context: PROFESSIONAL,
+    tagline: 'Support ticketing, WhatsApp Business integration, and employee records.',
+    summary: [
+      'I built modules that bring customer communications and employee administration into an internal portal. Support emails become tickets that staff can track, and the portal integrates with WhatsApp Business for customer messaging.'
+    ],
     highlights: [
+      'Automatic ticket creation from incoming support emails',
       'WhatsApp Business API integration',
-      'Automated email ticketing',
-      'Employee profile, document, and credentials management',
-      'Full CRUD capabilities'
+      'Employee profile, document, and credential management'
     ],
     stack: ['Core PHP', 'WhatsApp Business API']
   },
@@ -204,15 +231,15 @@ export const projects: Project[] = [
     slug: 'utsavhaat',
     title: 'UtsavHaat',
     kind: 'Web + Mobile',
-    context: BOLDWINGS,
-    tagline: 'Feature work and stability fixes across the web platform and app.',
-    summary: ['I maintained and extended the UtsavHaat web platform and its Flutter app.'],
+    context: PROFESSIONAL,
+    tagline: 'Media publishing improvements across the web platform and Flutter app.',
+    summary: [
+      'I maintained UtsavHaat’s web platform and Flutter app, focusing on the flows people use to upload videos and assemble photo collages. I also fixed older issues in the app and its backend integration.'
+    ],
     highlights: [
       'Video and vlog uploads',
-      'Image collages and improved media handling',
-      'Optimized UI flows and improved UX',
-      'Fixed major and legacy bugs',
-      'Stable backend integration for the app'
+      'Image collage creation and media handling',
+      'Simpler publishing flows and fixes across the app and backend'
     ],
     stack: ['Laravel 12', 'Flutter']
   },
@@ -220,14 +247,15 @@ export const projects: Project[] = [
     slug: 'iconevents',
     title: 'IconEvents',
     kind: 'Web + Mobile',
-    context: BOLDWINGS,
-    tagline: 'Event management system with media upload workflows.',
-    summary: ['I improved the IconEvents event management system and its Flutter app.'],
+    context: PROFESSIONAL,
+    tagline: 'Event management and media workflows across a web portal and Flutter app.',
+    summary: [
+      'I extended IconEvents with new modules and updated the workflows for publishing event media. I also maintained the web and mobile features used to manage and interact with events.'
+    ],
     highlights: [
-      'New modules and system-wide fixes',
-      'Video, vlog, and image collage workflows',
-      'Improved event interaction flows in the app',
-      'Resolved major bugs'
+      'New modules and fixes across the event platform',
+      'Video, vlog, and image collage publishing',
+      'Updates to event interactions in the Flutter app'
     ],
     stack: ['Laravel 12', 'Flutter']
   },
@@ -236,13 +264,15 @@ export const projects: Project[] = [
     title: 'Bakery Management',
     kind: 'Mobile + Web',
     context: PERSONAL,
-    tagline: 'Firebase-powered bakery operations for mobile and web.',
-    summary: ['A management system for bakeries that runs on mobile and web.'],
+    tagline: 'Inventory, orders, and billing for bakeries in one Flutter app.',
+    summary: [
+      'I built a bakery operations app that keeps stock, customer orders, supplier records, and payments in one place. The same Flutter codebase runs on mobile and web with Firebase as the backend.'
+    ],
     highlights: [
-      'Inventory and shelves',
-      'Orders, suppliers, and customers',
-      'Billing and payment modules',
-      'One codebase for mobile and web'
+      'Inventory and shelf tracking',
+      'Order, supplier, and customer records',
+      'Billing and payment workflows',
+      'Shared Flutter codebase for mobile and web'
     ],
     stack: ['Flutter', 'Firebase']
   },
@@ -251,24 +281,25 @@ export const projects: Project[] = [
     title: 'Invoice Generator',
     kind: 'Mobile',
     context: PERSONAL,
-    tagline: 'GST invoices with five formats and print-ready PDF output.',
-    summary: ['An invoice app for small businesses with GST support.'],
+    tagline: 'A mobile tool for generating GST invoices as shareable, print-ready PDFs.',
+    summary: [
+      'I built a Flutter invoicing tool for small businesses. Users can select a GST rate, choose one of five invoice layouts, add company branding, and generate a PDF for sharing or on-site printing.'
+    ],
     highlights: [
-      'Edit GST using predefined slabs from a master list',
-      'Five invoice formats',
-      'Company watermarks',
-      'Print-ready PDFs for portable printers and PDF viewers'
+      'GST rates selectable from a predefined list',
+      'Five invoice layouts with company watermarks',
+      'PDF output for sharing and portable printing'
     ],
     stack: ['Flutter']
   },
   {
     slug: 'widget-app',
-    title: 'Widget App',
+    title: 'Home Screen Widgets',
     kind: 'Mobile',
     context: PERSONAL,
-    tagline: 'Customizable home-screen widgets in Google and iOS styles.',
-    summary: ['A widget app that mimics Google and iOS widget styles.'],
-    highlights: ['Extensive customization options', 'Selectable apps', 'Custom actions'],
+    tagline: 'Customizable widgets that put app shortcuts and actions on the home screen.',
+    summary: ['I built a widget app with Google- and iOS-inspired layouts. Users choose the apps and actions a widget opens and adjust its appearance to fit their home screen.'],
+    highlights: ['Configurable home-screen layouts', 'User-selected app shortcuts', 'Custom tap actions'],
     stack: ['Flutter']
   }
 ];
