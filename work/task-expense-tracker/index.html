@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en" data-page-entry> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="A Flutter prototype for recording expenses offline and reviewing spending by category."><meta name="generator" content="Astro v5.18.2"><meta name="theme-color" content="#1e1e2e" data-light="#f8f3ec" data-dark="#1e1e2e"><link rel="canonical" href="https://shubbyy.com/work/task-expense-tracker/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Task &amp; Expense Tracker — Shubham Chandok</title><script>
+      (function () {
+        var stored;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch (e) {}
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        function setTheme(doc, value) {
+          doc.documentElement.setAttribute('data-theme', value);
+          var color = doc.querySelector('meta[name="theme-color"]');
+          if (color) color.content = color.dataset[value];
+        }
+        setTheme(document, theme);
+
+        // Client-side navigation replaces <html> attributes; carry state over.
+        if (!window.__themeSwapBound) {
+          window.__themeSwapBound = true;
+          document.addEventListener('astro:before-swap', function (e) {
+            var current = document.documentElement.getAttribute('data-theme') || theme;
+            setTheme(e.newDocument, current);
+            e.newDocument.documentElement.removeAttribute('data-page-entry');
+          });
+        }
+      })();
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/about.DBiEB2IK.css"><style>[data-astro-transition-scope="astro-sfrctyj4-1"] { view-transition-name: project-title-task-expense-tracker; }@layer astro { ::view-transition-old(project-title-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(project-title-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-sfrctyj4-1"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-sfrctyj4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-sfrctyj4-1"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-sfrctyj4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-sfrctyj4-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-sfrctyj4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-sfrctyj4-1"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-sfrctyj4-1"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-drjv277c-2"] { view-transition-name: project-visual-task-expense-tracker; }@layer astro { ::view-transition-old(project-visual-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(project-visual-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-task-expense-tracker) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-drjv277c-2"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-drjv277c-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-drjv277c-2"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-drjv277c-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-drjv277c-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-drjv277c-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-drjv277c-2"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-drjv277c-2"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head> <body> <div class="loader" data-loader aria-hidden="true"> <div class="loader-box"></div> </div> <script type="module" src="/_astro/Loader.astro_astro_type_script_index_0_lang.DFtvXoqN.js"></script> <a class="skip" href="#main">Skip to content</a> <div class="wrap"> <nav class="nav" aria-label="Primary"> <a class="brand" href="/" aria-label="Shubham Chandok home"><span class="g tilde">~/</span>shubham<span class="m">@</span>chandok</a> <div class="navlinks"> <a href="/#work" aria-current="location"> <span>work</span> </a> <span class="sep" aria-hidden="true">·</span><a href="/about"> <span>about</span> </a> <span class="sep" aria-hidden="true">·</span><a href="/contact"> <span>contact</span> </a>  <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme" hidden> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path> </svg> </button> <script type="module">function i(){const e=document.querySelector("[data-theme-toggle]");if(!e)return;const t=document.documentElement.dataset.theme==="dark"?"light":"dark";e.setAttribute("aria-label",`Switch to ${t} theme`),e.hidden=!1}function d(e){document.documentElement.dataset.theme=e;const t=document.querySelector('meta[name="theme-color"]');t&&(t.content=t.dataset[e]??t.content),i();try{localStorage.setItem("theme",e)}catch{}}function m(e){const t=document.documentElement,n=t.getAttribute("data-theme")==="dark"?"light":"dark";if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("startViewTransition"in document)){d(n);return}const o=e.getBoundingClientRect(),a=o.left+o.width/2,c=o.top+o.height/2,s=Math.hypot(Math.max(a,innerWidth-a),Math.max(c,innerHeight-c));t.classList.add("theme-vt");const r=document.startViewTransition(()=>d(n));r.ready.then(()=>{t.animate({clipPath:[`circle(0px at ${a}px ${c}px)`,`circle(${s}px at ${a}px ${c}px)`]},{duration:600,easing:"cubic-bezier(0.4, 0, 0.2, 1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{}),r.finished.finally(()=>t.classList.remove("theme-vt"))}window.__themeToggleBound||(window.__themeToggleBound=!0,document.addEventListener("click",e=>{const t=e.target;if(!(t instanceof Element))return;const n=t.closest("[data-theme-toggle]");n&&m(n)}),document.addEventListener("astro:page-load",i));i();</script> </div> </nav> </div> <main id="main" tabindex="-1">  <div class="wrap"> <div class="back"> <a href="/#personal" aria-label="Back to personal projects"><span class="g">$</span> cd ..</a> </div> <header class="phead"> <div class="meta"> <span class="a">// personal project</span> <span>Mobile</span> </div> <h1 data-astro-transition-scope="astro-sfrctyj4-1">Task &amp; Expense Tracker</h1> <p class="sub">A Flutter prototype for recording expenses offline and reviewing spending by category.</p> <ul class="chips" aria-label="Tech stack"> <li class="chip">Flutter</li><li class="chip">Dart</li><li class="chip">Hive CE</li><li class="chip">Provider</li><li class="chip">Dio</li> </ul> <ul class="links" aria-label="Public GitHub repositories" role="list"> <li><a href="https://github.com/shubhchan/task_vnr">Task tracker on GitHub</a></li> </ul> </header> <div class="shot" data-astro-transition-scope="astro-drjv277c-2"> <span class="placeholder" aria-hidden="true">Task &amp; Expense Tracker</span> </div>  <section> <h2 class="sec-head"><span class="a" aria-hidden="true">//</span> overview</h2> <div class="body"> <p>I built this Flutter prototype so users can log tasks and expenses with or without a connection. Hive CE stores entries locally, and the list and budget dashboard share the same app state.</p><p>Edits show a pending sync state. When connectivity returns, the prototype simulates a server acknowledgment so the full sync experience can be tested against a mock API.</p> </div> </section> <section> <h2 class="sec-head"><span class="a" aria-hidden="true">//</span> my work</h2> <ul class="bullets"> <li>Local reads and writes for the task and expense list</li><li>Pending sync indicators and a simulated sync on reconnection</li><li>Category spending charts, budget totals, and undo for swipe-to-delete</li><li>Handwritten data adapters and tests for offline storage, sync, and state transitions</li> </ul> </section> <a class="next" href="/work/bakery-management"> <div> <div class="label">next project</div> <div class="ttl">Bakery Management</div> </div> <span class="arrow" aria-hidden="true">→</span> </a> </div>  </main> <div class="wrap"> <footer class="footer"> <div class="footline"> <span>© 2026 shubham chandok</span> <span>exit 0</span> </div> </footer> </div> <div class="cat" data-cat data-base="/" data-astro-transition-persist="site-cat" aria-hidden="true"></div> <script type="module" src="/_astro/Cat.astro_astro_type_script_index_0_lang.DY3Zgliu.js"></script> </body></html>

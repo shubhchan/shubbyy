@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Shubham Chandok is a full stack developer building web platforms, CMSs, and Flutter apps."><meta name="generator" content="Astro v5.18.2"><meta name="theme-color" content="#f8f3ec" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1e1e2e" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Shubham Chandok — Full Stack Developer</title><script>
+<!DOCTYPE html><html lang="en" data-page-entry> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="description" content="Shubham Chandok is a full-stack developer building business web platforms, offline-first apps, and native Android projects."><meta name="generator" content="Astro v5.18.2"><meta name="theme-color" content="#1e1e2e" data-light="#f8f3ec" data-dark="#1e1e2e"><link rel="canonical" href="https://shubbyy.com/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>Shubham Chandok — Full Stack Developer</title><script>
       (function () {
         var stored;
         try {
@@ -10,22 +10,24 @@
             : window.matchMedia('(prefers-color-scheme: dark)').matches
               ? 'dark'
               : 'light';
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.colorScheme = theme;
+        function setTheme(doc, value) {
+          doc.documentElement.setAttribute('data-theme', value);
+          var color = doc.querySelector('meta[name="theme-color"]');
+          if (color) color.content = color.dataset[value];
+        }
+        setTheme(document, theme);
 
         // Client-side navigation replaces <html> attributes; carry state over.
         if (!window.__themeSwapBound) {
           window.__themeSwapBound = true;
           document.addEventListener('astro:before-swap', function (e) {
             var current = document.documentElement.getAttribute('data-theme') || theme;
-            e.newDocument.documentElement.setAttribute('data-theme', current);
-            e.newDocument.documentElement.style.colorScheme = current;
-            var seen = document.documentElement.getAttribute('data-loader-seen');
-            if (seen) e.newDocument.documentElement.setAttribute('data-loader-seen', seen);
+            setTheme(e.newDocument, current);
+            e.newDocument.documentElement.removeAttribute('data-page-entry');
           });
         }
       })();
-    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/about.DANG0Blz.css"><style>[data-astro-transition-scope="astro-3k55nfqt-1"] { view-transition-name: project-title-rhl-profiles; }@layer astro { ::view-transition-old(project-title-rhl-profiles) { 
+    </script><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.B1s6EZz0.js"></script><link rel="stylesheet" href="/_astro/about.DBiEB2IK.css"><style>[data-astro-transition-scope="astro-3k55nfqt-1"] { view-transition-name: project-title-rhl-profiles; }@layer astro { ::view-transition-old(project-title-rhl-profiles) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -817,19 +819,19 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-3k55nfqt-23"] { view-transition-name: project-title-bakery-management; }@layer astro { ::view-transition-old(project-title-bakery-management) { 
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-3k55nfqt-23"] { view-transition-name: project-title-task-expense-tracker; }@layer astro { ::view-transition-old(project-title-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(project-title-bakery-management) { 
+	animation-name: astroFadeOut; }::view-transition-new(project-title-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-bakery-management) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-bakery-management) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -853,19 +855,19 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-pldu3qo7-24"] { view-transition-name: project-visual-bakery-management; }@layer astro { ::view-transition-old(project-visual-bakery-management) { 
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-pldu3qo7-24"] { view-transition-name: project-visual-task-expense-tracker; }@layer astro { ::view-transition-old(project-visual-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(project-visual-bakery-management) { 
+	animation-name: astroFadeOut; }::view-transition-new(project-visual-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-bakery-management) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-bakery-management) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-task-expense-tracker) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -889,19 +891,19 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-3k55nfqt-25"] { view-transition-name: project-title-invoice-generator; }@layer astro { ::view-transition-old(project-title-invoice-generator) { 
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-3k55nfqt-25"] { view-transition-name: project-title-bakery-management; }@layer astro { ::view-transition-old(project-title-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(project-title-invoice-generator) { 
+	animation-name: astroFadeOut; }::view-transition-new(project-title-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-invoice-generator) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-invoice-generator) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -925,19 +927,19 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-pldu3qo7-26"] { view-transition-name: project-visual-invoice-generator; }@layer astro { ::view-transition-old(project-visual-invoice-generator) { 
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-pldu3qo7-26"] { view-transition-name: project-visual-bakery-management; }@layer astro { ::view-transition-old(project-visual-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(project-visual-invoice-generator) { 
+	animation-name: astroFadeOut; }::view-transition-new(project-visual-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-invoice-generator) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-invoice-generator) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-bakery-management) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -961,19 +963,19 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-3k55nfqt-27"] { view-transition-name: project-title-widget-app; }@layer astro { ::view-transition-old(project-title-widget-app) { 
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-3k55nfqt-27"] { view-transition-name: project-title-invoice-generator; }@layer astro { ::view-transition-old(project-title-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(project-title-widget-app) { 
+	animation-name: astroFadeOut; }::view-transition-new(project-title-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-widget-app) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-widget-app) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -997,19 +999,19 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-pldu3qo7-28"] { view-transition-name: project-visual-widget-app; }@layer astro { ::view-transition-old(project-visual-widget-app) { 
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-pldu3qo7-28"] { view-transition-name: project-visual-invoice-generator; }@layer astro { ::view-transition-old(project-visual-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }::view-transition-new(project-visual-widget-app) { 
+	animation-name: astroFadeOut; }::view-transition-new(project-visual-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-widget-app) { 
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-widget-app) { 
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-invoice-generator) { 
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
@@ -1033,7 +1035,79 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style></head> <body> <div class="loader" data-loader role="status" aria-label="Loading"> <div class="loader-box" data-loader-anim aria-hidden="true"></div> </div> <script type="module" src="/_astro/Loader.astro_astro_type_script_index_0_lang.CWcWV-u7.js"></script> <a class="skip" href="#main">Skip to content</a> <div class="wrap"> <nav class="nav" data-base data-astro-transition-persist="site-nav" aria-label="Primary"> <a class="brand" href="/"><span class="g tilde">~/</span>shubham<span class="m">@</span>chandok</a> <div class="navlinks"> <a href="/#work" aria-current="page"> work </a> <span class="sep" aria-hidden="true">·</span><a href="/about"> about </a> <span class="sep" aria-hidden="true">·</span><a href="/contact"> contact </a>  <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path> </svg> </button> <script type="module">function r(e){const t=document.documentElement;t.setAttribute("data-theme",e),t.style.colorScheme=e;try{localStorage.setItem("theme",e)}catch{}}function d(e){const t=document.documentElement,n=t.getAttribute("data-theme")==="dark"?"light":"dark";if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("startViewTransition"in document)){r(n);return}const o=e.getBoundingClientRect(),i=o.left+o.width/2,c=o.top+o.height/2,s=Math.hypot(Math.max(i,innerWidth-i),Math.max(c,innerHeight-c));t.classList.add("theme-vt");const a=document.startViewTransition(()=>r(n));a.ready.then(()=>{t.animate({clipPath:[`circle(0px at ${i}px ${c}px)`,`circle(${s}px at ${i}px ${c}px)`]},{duration:600,easing:"cubic-bezier(0.4, 0, 0.2, 1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{}),a.finished.finally(()=>t.classList.remove("theme-vt"))}window.__themeToggleBound||(window.__themeToggleBound=!0,document.addEventListener("click",e=>{const t=e.target;if(!(t instanceof Element))return;const n=t.closest("[data-theme-toggle]");n&&d(n)}));</script> </div> </nav> <script type="module">window.__navBound||(window.__navBound=!0,document.addEventListener("astro:page-load",()=>{const t=document.querySelector(".nav")?.getAttribute("data-base")||"",e=window.location.pathname,a=(t&&e.startsWith(t)?e.slice(t.length):e).replace(/\/+$/,"")||"/";document.querySelectorAll(".navlinks a").forEach(n=>{const r=(n.getAttribute("href")||"").replace(t,"").split("#")[0].replace(/\/+$/,"")||"/";(r==="/"?a==="/"||a.startsWith("/work"):a===r)?n.setAttribute("aria-current","page"):n.removeAttribute("aria-current")})}));</script> </div> <main id="main">  <div class="wrap"> <header class="hero"> <div class="prompt"><span class="g">$</span> whoami<span class="cursor" aria-hidden="true"></span></div> <h1> Shubham Chandok.
-<span class="sub">I build web platforms and mobile apps that run real businesses.</span> </h1> <div class="lead"> <p> <b>Full stack developer.</b> I work across PHP, React, and Flutter — from
-          HR and billing systems to content platforms and offline-first apps.
-</p> </div> <div class="stats"> <div class="stat"><b>9</b><span>professional projects</span></div> <div class="stat"><b>100K+</b><span>launcher downloads</span></div> <div class="stat"><b>5</b><span>personal projects</span></div> </div> </header> <section id="work"> <div class="sec-head"><span class="g">$</span> ls ./work</div> <div class="work"> <a class="row" href="/work/rhl-profiles"> <span class="idx">01</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-1">RHL Profiles</h3> <p class="tagline">Corporate portal and headless CMS for a TMT steel bar manufacturer.</p> </div> <div class="meta"> <span class="kind">Web portal + CMS</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-2"> <span aria-hidden="true">01</span> </div> </div> </a><a class="row" href="/work/hrms"> <span class="idx">02</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-3">HRMS Platform</h3> <p class="tagline">HR platform with face-recognition attendance, geo-fencing, and payroll.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-4"> <span aria-hidden="true">02</span> </div> </div> </a><a class="row" href="/work/doortodoor"> <span class="idx">03</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-5">DoorToDoor</h3> <p class="tagline">Billing and collection system with a Flutter app for field agents.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-6"> <span aria-hidden="true">03</span> </div> </div> </a><a class="row" href="/work/aitd-library"> <span class="idx">04</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-7">AITD Library</h3> <p class="tagline">Modernized a library system with records going back to 2006.</p> </div> <div class="meta"> <span class="kind">Web</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-8"> <span aria-hidden="true">04</span> </div> </div> </a><a class="row" href="/work/facehr"> <span class="idx">05</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-9">FaceHR</h3> <p class="tagline">Face-recognition attendance with GPS validation for daily-wage workers.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-10"> <span aria-hidden="true">05</span> </div> </div> </a><a class="row" href="/work/smart-city"> <span class="idx">06</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-11">Smart City App</h3> <p class="tagline">Civic reporting app with geo-tagged photos and resolution tracking.</p> </div> <div class="meta"> <span class="kind">Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-12"> <span aria-hidden="true">06</span> </div> </div> </a><a class="row" href="/work/crm-modules"> <span class="idx">07</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-13">CRM &amp; Employee Modules</h3> <p class="tagline">WhatsApp Business API, email ticketing, and employee management.</p> </div> <div class="meta"> <span class="kind">Web</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-14"> <span aria-hidden="true">07</span> </div> </div> </a><a class="row" href="/work/utsavhaat"> <span class="idx">08</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-15">UtsavHaat</h3> <p class="tagline">Feature work and stability fixes across the web platform and app.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-16"> <span aria-hidden="true">08</span> </div> </div> </a><a class="row" href="/work/iconevents"> <span class="idx">09</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-17">IconEvents</h3> <p class="tagline">Event management system with media upload workflows.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-18"> <span aria-hidden="true">09</span> </div> </div> </a> </div> </section> <section id="personal"> <div class="sec-head"><span class="g">$</span> ls ./personal</div> <div class="work"> <a class="row" href="/work/calmly"> <span class="idx">01</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-19">Calmly</h3> <p class="tagline">Offline-first journaling and wellbeing app with a block-based editor.</p> </div> <div class="meta"> <span class="kind">Mobile + PWA</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-20"> <span aria-hidden="true">01</span> </div> </div> </a><a class="row" href="/work/ruthless-launcher"> <span class="idx">02</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-21">Ruthless Launcher</h3> <p class="tagline">Secure AOSP-based Android launcher with icon pack and theme support.</p> </div> <div class="meta"> <span class="kind">Android</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-22"> <span aria-hidden="true">02</span> </div> </div> </a><a class="row" href="/work/bakery-management"> <span class="idx">03</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-23">Bakery Management</h3> <p class="tagline">Firebase-powered bakery operations for mobile and web.</p> </div> <div class="meta"> <span class="kind">Mobile + Web</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-24"> <span aria-hidden="true">03</span> </div> </div> </a><a class="row" href="/work/invoice-generator"> <span class="idx">04</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-25">Invoice Generator</h3> <p class="tagline">GST invoices with five formats and print-ready PDF output.</p> </div> <div class="meta"> <span class="kind">Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-26"> <span aria-hidden="true">04</span> </div> </div> </a><a class="row" href="/work/widget-app"> <span class="idx">05</span> <div> <h3 data-astro-transition-scope="astro-3k55nfqt-27">Widget App</h3> <p class="tagline">Customizable home-screen widgets in Google and iOS styles.</p> </div> <div class="meta"> <span class="kind">Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-28"> <span aria-hidden="true">05</span> </div> </div> </a> </div> </section> <section> <div class="sec-head"><span class="g">$</span> cat ./skills</div> <div class="skills"> <div class="row"> <div class="label">Backend</div> <div class="items">PHP · Laravel · CodeIgniter · Python · FastAPI</div> </div><div class="row"> <div class="label">Frontend</div> <div class="items">React · TypeScript · Tailwind CSS</div> </div><div class="row"> <div class="label">Mobile</div> <div class="items">Flutter · React Native · Android</div> </div><div class="row"> <div class="label">Data</div> <div class="items">MySQL · PostgreSQL · SQLite · Firebase</div> </div><div class="row"> <div class="label">DevOps</div> <div class="items">CI/CD · Docker · AWS · Deployment · Git</div> </div> </div> </section> <section id="contact"> <div class="sec-head"><span class="a">//</span> get in touch</div> <h2 class="cta-title">Building something? Let's talk.</h2> <div class="contact-list"> <div class="row"> <span class="cmd">$ mail</span> <a class="val" href="mailto:shubhamchandiokm@email.com">shubhamchandiokm@email.com</a> </div> <div class="row"> <span class="cmd">$ open</span> <a class="val" href="https://github.com/shubhchan/" target="_blank" rel="noopener noreferrer"> github.com/shubhchan </a> </div> <div class="row"> <span class="cmd">$ open</span> <a class="val" href="https://www.linkedin.com/in/shubham-chandiok-4a4446399/" target="_blank" rel="noopener noreferrer"> linkedin.com/in/shubham-chandiok-4a4446399 </a> </div> </div> </section> </div>  </main> <div class="wrap"> <footer class="footer"> <div class="footline"> <span>© 2026 shubham chandok</span> <span>exit 0</span> </div> </footer> </div> <div class="cat" data-cat data-base="/" aria-hidden="true"></div> <script type="module" src="/_astro/Cat.astro_astro_type_script_index_0_lang.CUipzqTm.js"></script> </body></html>
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-3k55nfqt-29"] { view-transition-name: project-title-widget-app; }@layer astro { ::view-transition-old(project-title-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(project-title-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-title-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-title-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-3k55nfqt-29"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-3k55nfqt-29"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-3k55nfqt-29"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-3k55nfqt-29"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-3k55nfqt-29"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-3k55nfqt-29"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-3k55nfqt-29"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-3k55nfqt-29"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style><style>[data-astro-transition-scope="astro-pldu3qo7-30"] { view-transition-name: project-visual-widget-app; }@layer astro { ::view-transition-old(project-visual-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }::view-transition-new(project-visual-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back]::view-transition-old(project-visual-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back]::view-transition-new(project-visual-widget-app) { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; } }[data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-pldu3qo7-30"],
+			[data-astro-transition-fallback="old"][data-astro-transition-scope="astro-pldu3qo7-30"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-pldu3qo7-30"],
+			[data-astro-transition-fallback="new"][data-astro-transition-scope="astro-pldu3qo7-30"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }[data-astro-transition=back][data-astro-transition-fallback="old"] [data-astro-transition-scope="astro-pldu3qo7-30"],
+			[data-astro-transition=back][data-astro-transition-fallback="old"][data-astro-transition-scope="astro-pldu3qo7-30"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeOut; }[data-astro-transition=back][data-astro-transition-fallback="new"] [data-astro-transition-scope="astro-pldu3qo7-30"],
+			[data-astro-transition=back][data-astro-transition-fallback="new"][data-astro-transition-scope="astro-pldu3qo7-30"] { 
+	animation-duration: 180ms;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+	animation-fill-mode: both;
+	animation-name: astroFadeIn; }</style></head> <body> <div class="loader" data-loader aria-hidden="true"> <div class="loader-box"></div> </div> <script type="module" src="/_astro/Loader.astro_astro_type_script_index_0_lang.DFtvXoqN.js"></script> <a class="skip" href="#main">Skip to content</a> <div class="wrap"> <nav class="nav" aria-label="Primary"> <a class="brand" href="/" aria-label="Shubham Chandok home"><span class="g tilde">~/</span>shubham<span class="m">@</span>chandok</a> <div class="navlinks"> <a href="/#work" aria-current="location"> <span>work</span> </a> <span class="sep" aria-hidden="true">·</span><a href="/about"> <span>about</span> </a> <span class="sep" aria-hidden="true">·</span><a href="/contact"> <span>contact</span> </a>  <button class="theme-toggle" data-theme-toggle type="button" aria-label="Toggle color theme" hidden> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path> </svg> </button> <script type="module">function i(){const e=document.querySelector("[data-theme-toggle]");if(!e)return;const t=document.documentElement.dataset.theme==="dark"?"light":"dark";e.setAttribute("aria-label",`Switch to ${t} theme`),e.hidden=!1}function d(e){document.documentElement.dataset.theme=e;const t=document.querySelector('meta[name="theme-color"]');t&&(t.content=t.dataset[e]??t.content),i();try{localStorage.setItem("theme",e)}catch{}}function m(e){const t=document.documentElement,n=t.getAttribute("data-theme")==="dark"?"light":"dark";if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("startViewTransition"in document)){d(n);return}const o=e.getBoundingClientRect(),a=o.left+o.width/2,c=o.top+o.height/2,s=Math.hypot(Math.max(a,innerWidth-a),Math.max(c,innerHeight-c));t.classList.add("theme-vt");const r=document.startViewTransition(()=>d(n));r.ready.then(()=>{t.animate({clipPath:[`circle(0px at ${a}px ${c}px)`,`circle(${s}px at ${a}px ${c}px)`]},{duration:600,easing:"cubic-bezier(0.4, 0, 0.2, 1)",pseudoElement:"::view-transition-new(root)"})}).catch(()=>{}),r.finished.finally(()=>t.classList.remove("theme-vt"))}window.__themeToggleBound||(window.__themeToggleBound=!0,document.addEventListener("click",e=>{const t=e.target;if(!(t instanceof Element))return;const n=t.closest("[data-theme-toggle]");n&&m(n)}),document.addEventListener("astro:page-load",i));i();</script> </div> </nav> </div> <main id="main" tabindex="-1">  <div class="wrap"> <header class="hero"> <div class="prompt"><span class="g">$</span> whoami<span class="cursor" aria-hidden="true"></span></div> <h1> Shubham Chandok.
+<span class="sub">I build web platforms and mobile apps for day-to-day work.</span> </h1> <div class="lead"> <p> <b>Full-stack developer.</b> My work spans payroll, field billing, and content-managed
+          websites. Outside work, I build offline-first apps and maintain Android launcher projects.
+</p> </div> <div class="stats"> <div class="stat"><b>9</b><span>professional projects</span></div> <div class="stat"><b>100K+</b><span>launcher downloads</span></div> <div class="stat"><b>6</b><span>personal projects</span></div> </div> </header> <section id="work"> <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> ls ./work</span><span class="sr-only">Professional projects</span></h2> <div class="work"> <a class="row" href="/work/rhl-profiles"> <span class="idx" aria-hidden="true">01</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-1">RHL Profiles</h3> <p class="tagline">Corporate website and headless CMS for a steel manufacturer.</p> </div> <div class="meta"> <span class="kind">Web portal + CMS</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-2"> <span aria-hidden="true">01</span> </div> </div> </a><a class="row" href="/work/hrms"> <span class="idx" aria-hidden="true">02</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-3">HRMS Platform</h3> <p class="tagline">Attendance, leave, and payroll in a web portal and Flutter app.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-4"> <span aria-hidden="true">02</span> </div> </div> </a><a class="row" href="/work/doortodoor"> <span class="idx" aria-hidden="true">03</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-5">DoorToDoor</h3> <p class="tagline">Field billing and payment collection, with on-site printing and central reporting.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-6"> <span aria-hidden="true">03</span> </div> </div> </a><a class="row" href="/work/aitd-library"> <span class="idx" aria-hidden="true">04</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-7">AITD Library</h3> <p class="tagline">Modernized a legacy library catalog while preserving existing records and barcodes.</p> </div> <div class="meta"> <span class="kind">Web</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-8"> <span aria-hidden="true">04</span> </div> </div> </a><a class="row" href="/work/facehr"> <span class="idx" aria-hidden="true">05</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-9">FaceHR</h3> <p class="tagline">A field attendance app and review dashboard for daily-wage teams.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-10"> <span aria-hidden="true">05</span> </div> </div> </a><a class="row" href="/work/smart-city"> <span class="idx" aria-hidden="true">06</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-11">Smart City App</h3> <p class="tagline">Track public restroom conditions with geotagged photos and follow-up reports.</p> </div> <div class="meta"> <span class="kind">Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-12"> <span aria-hidden="true">06</span> </div> </div> </a><a class="row" href="/work/crm-modules"> <span class="idx" aria-hidden="true">07</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-13">CRM &amp; Employee Modules</h3> <p class="tagline">Support ticketing, WhatsApp Business integration, and employee records.</p> </div> <div class="meta"> <span class="kind">Web</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-14"> <span aria-hidden="true">07</span> </div> </div> </a><a class="row" href="/work/utsavhaat"> <span class="idx" aria-hidden="true">08</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-15">UtsavHaat</h3> <p class="tagline">Media publishing improvements across the web platform and Flutter app.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-16"> <span aria-hidden="true">08</span> </div> </div> </a><a class="row" href="/work/iconevents"> <span class="idx" aria-hidden="true">09</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-17">IconEvents</h3> <p class="tagline">Event management and media workflows across a web portal and Flutter app.</p> </div> <div class="meta"> <span class="kind">Web + Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-18"> <span aria-hidden="true">09</span> </div> </div> </a> </div> </section> <section id="personal"> <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> ls ./personal</span><span class="sr-only">Personal projects</span></h2> <div class="work"> <a class="row" href="/work/calmly"> <span class="idx" aria-hidden="true">01</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-19">Calmly</h3> <p class="tagline">Offline-first journaling with a block editor, guided exercises, and weekly reflections.</p> </div> <div class="meta"> <span class="kind">Mobile + PWA</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-20"> <img src="/_astro/calmly-today.DC69JBsy_1OkrF0.webp" alt loading="lazy" decoding="async" fetchpriority="auto" width="192" height="78"> </div> </div> </a><a class="row" href="/work/ruthless-launcher"> <span class="idx" aria-hidden="true">02</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-21">Ruthless Launcher</h3> <p class="tagline">A customizable Android home screen with icon packs, gestures, and app privacy controls.</p> </div> <div class="meta"> <span class="kind">Android</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-22"> <span aria-hidden="true">02</span> </div> </div> </a><a class="row" href="/work/task-expense-tracker"> <span class="idx" aria-hidden="true">03</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-23">Task &amp; Expense Tracker</h3> <p class="tagline">A Flutter prototype for recording expenses offline and reviewing spending by category.</p> </div> <div class="meta"> <span class="kind">Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-24"> <span aria-hidden="true">03</span> </div> </div> </a><a class="row" href="/work/bakery-management"> <span class="idx" aria-hidden="true">04</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-25">Bakery Management</h3> <p class="tagline">Inventory, orders, and billing for bakeries in one Flutter app.</p> </div> <div class="meta"> <span class="kind">Mobile + Web</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-26"> <span aria-hidden="true">04</span> </div> </div> </a><a class="row" href="/work/invoice-generator"> <span class="idx" aria-hidden="true">05</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-27">Invoice Generator</h3> <p class="tagline">A mobile tool for generating GST invoices as shareable, print-ready PDFs.</p> </div> <div class="meta"> <span class="kind">Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-28"> <span aria-hidden="true">05</span> </div> </div> </a><a class="row" href="/work/widget-app"> <span class="idx" aria-hidden="true">06</span> <div class="copy"> <h3 data-astro-transition-scope="astro-3k55nfqt-29">Home Screen Widgets</h3> <p class="tagline">Customizable widgets that put app shortcuts and actions on the home screen.</p> </div> <div class="meta"> <span class="kind">Mobile</span> <div class="thumb" data-astro-transition-scope="astro-pldu3qo7-30"> <span aria-hidden="true">06</span> </div> </div> </a> </div> </section> <section> <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> cat ./skills</span><span class="sr-only">Skills</span></h2> <dl class="skills"> <div class="row"> <dt class="label">Backend</dt> <dd class="items">PHP · Laravel · CodeIgniter · Python · FastAPI</dd> </div><div class="row"> <dt class="label">Frontend</dt> <dd class="items">React · TypeScript · Astro · Tailwind CSS</dd> </div><div class="row"> <dt class="label">Mobile</dt> <dd class="items">Flutter · Dart · React Native · Android SDK · Java</dd> </div><div class="row"> <dt class="label">Data</dt> <dd class="items">MySQL · PostgreSQL · SQLite · Firebase · Hive CE</dd> </div><div class="row"> <dt class="label">DevOps</dt> <dd class="items">CI/CD · Docker · AWS · Deployment · Git</dd> </div> </dl> </section> <section id="contact"> <p class="sec-head" aria-hidden="true"><span class="a">//</span> get in touch</p> <h2 class="cta-title">Building something? Let's talk.</h2> <div class="contact-list"> <div class="row"> <span class="cmd">$ mail</span> <a class="val" href="mailto:shubhamchandiokm@email.com">shubhamchandiokm@email.com</a> </div> <div class="row"> <span class="cmd">$ open</span> <a class="val" href="https://github.com/shubhchan/" target="_blank" rel="noopener noreferrer"> github.com/shubhchan </a> </div> <div class="row"> <span class="cmd">$ open</span> <a class="val" href="https://www.linkedin.com/in/shubham-chandiok-4a4446399/" target="_blank" rel="noopener noreferrer"> linkedin.com/in/shubham-chandiok-4a4446399 </a> </div> </div> </section> </div>  </main> <div class="wrap"> <footer class="footer"> <div class="footline"> <span>© 2026 shubham chandok</span> <span>exit 0</span> </div> </footer> </div> <div class="cat" data-cat data-base="/" data-astro-transition-persist="site-cat" aria-hidden="true"></div> <script type="module" src="/_astro/Cat.astro_astro_type_script_index_0_lang.DY3Zgliu.js"></script> </body></html>
