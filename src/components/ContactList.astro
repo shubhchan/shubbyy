@@ -7,14 +7,14 @@ const [emailName, emailDomain] = site.email.split('@');
 <dl class="contact-list">
   <div class="row">
     <dt>Email</dt>
-    <dd><a class="val" href={`mailto:${site.email}`}><span>{emailName}@<wbr />{emailDomain}</span><span class="chevron" aria-hidden="true"></span></a></dd>
+    <dd><a class="val" href={`mailto:${site.email}`}>{emailName}@<wbr />{emailDomain}</a></dd>
   </div>
   <div class="row">
     <dt>GitHub</dt>
-    <dd><a class="val" href={site.github} target="_blank" rel="noopener noreferrer"><span>{new URL(site.github).pathname.split('/')[1]}</span><span class="chevron" aria-hidden="true"></span></a></dd>
+    <dd><a class="val" href={site.github} target="_blank" rel="noopener noreferrer">{new URL(site.github).pathname.split('/')[1]}</a></dd>
   </div>
   <div class="row">
     <dt>LinkedIn</dt>
-    <dd><a class="val" href={site.linkedin} target="_blank" rel="noopener noreferrer"><span>{site.name}</span><span class="chevron" aria-hidden="true"></span></a></dd>
+    <dd><a class="val" href={site.linkedin} target="_blank" rel="noopener noreferrer">{site.name}</a></dd>
   </div>
 </dl>

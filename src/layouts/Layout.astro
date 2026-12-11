@@ -1,14 +1,13 @@
 ---
 import { ClientRouter } from 'astro:transitions';
-import '@astryxdesign/theme-neutral/fonts.css';
-import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/inter';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
 import '../theme/portfolio.css';
 import { portfolioColors } from '../theme/portfolioTheme';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
 import { site, url } from '../data/site';
 
 interface Props {
@@ -19,9 +18,7 @@ interface Props {
 const { title, description } = Astro.props;
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.role}`;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
-const desc =
-  description ||
-  'Shubham Chandok builds white-label SaaS CRM products with React and FastAPI, including WhatsApp chatbots and AI auto-responders.';
+const desc = description || `${site.name} — ${site.role}.`;
 ---
 
 <!doctype html>
@@ -31,7 +28,12 @@ const desc =
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={desc} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content={portfolioColors.cream} data-light={portfolioColors.cream} data-dark={portfolioColors.ink} />
+    <meta
+      name="theme-color"
+      content={portfolioColors.lightBg}
+      data-light={portfolioColors.lightBg}
+      data-dark={portfolioColors.darkBg}
+    />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{pageTitle}</title>
@@ -77,9 +79,6 @@ const desc =
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <div class="wrap">
-      <Footer />
-    </div>
   </body>
 </html>
 

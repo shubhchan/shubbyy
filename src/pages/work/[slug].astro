@@ -1,5 +1,4 @@
 ---
-import TerminalFigure from '../../components/TerminalFigure.astro';
 import { Text } from '@astryxdesign/core/Text';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
@@ -16,32 +15,28 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const orderedProjects = [...professional, ...personal];
-const index = orderedProjects.findIndex((p) => p.slug === project.slug);
-const next = orderedProjects[(index + 1) % orderedProjects.length];
-const isPersonal = index >= professional.length;
-const illustration = project.kind.includes('+')
-  ? { figure: 'exploded', label: 'An application in layers' } as const
-  : ['Mobile', 'Android'].includes(project.kind)
-    ? { figure: 'phone', label: 'Layers of a mobile device' } as const
-    : { figure: 'laptop', label: 'Isometric laptop with a hinged screen' } as const;
+const isPersonal = personal.some((p) => p.slug === project.slug);
+const group = isPersonal ? personal : professional;
+const index = group.findIndex((p) => p.slug === project.slug);
+const next = group[(index + 1) % group.length];
 ---
 
 <Layout title={project.title} description={project.tagline}>
   <article class="wrap project-page">
     <header class="hero project-hero">
-      <a class="back" href={url(isPersonal ? '/#personal' : '/#work')} data-project-back><span class="chevron" aria-hidden="true"></span> {isPersonal ? 'Personal projects' : 'Professional projects'}</a>
-      <section class="project-intro" aria-labelledby="project-title">
-        <h1 id="project-title">{project.title}</h1>
-        <p class="lead">{project.tagline}</p>
-        <p class="meta">{project.context} · {project.kind}</p>
-        {project.stack?.length ? (
-          <ul class="stack" aria-label="Tech stack" role="list">
-            {project.stack.map((technology) => <li><Text as="span" className="tech-label">{technology}</Text></li>)}
-          </ul>
-        ) : null}
-      </section>
-      <TerminalFigure {...illustration} />
+      <a class="back" href={url(isPersonal ? '/#personal' : '/#experience')} data-project-back>
+        {isPersonal ? 'Projects' : 'Experience'}
+      </a>
+      <p class="meta">{project.context} · {project.kind}</p>
+      <h1 id="project-title">{project.title}</h1>
+      <p class="lead">{project.tagline}</p>
+      {project.stack?.length ? (
+        <ul class="stack" aria-label="Tech stack" role="list">
+          {project.stack.map((technology) => (
+            <li><Text as="span" type="label" color="secondary" className="tech-label">{technology}</Text></li>
+          ))}
+        </ul>
+      ) : null}
     </header>
 
     {
@@ -54,7 +49,7 @@ const illustration = project.kind.includes('+')
                   src={image}
                   width={1280}
                   widths={[320, 640, 960, 1280]}
-                  sizes="(max-width: 85rem) 92vw, 78rem"
+                  sizes="(max-width: 72rem) 92vw, 68rem"
                   format="webp"
                   quality={85}
                   alt={alt}
@@ -81,28 +76,27 @@ const illustration = project.kind.includes('+')
       )
     }
 
-    <section>
-      <header class="section-heading"><h2 class="sec-head">Overview</h2><TerminalFigure figure="loupe" label="Magnifier over a document" /></header>
+    <section class="project-section">
+      <h2 class="sec-head">Overview</h2>
       <div class="body">
         {project.summary.map((p) => <p>{p}</p>)}
       </div>
     </section>
 
     {project.highlights?.length ? (
-      <section>
-        <header class="section-heading"><h2 class="sec-head">My work</h2><TerminalFigure figure="rebuild" label="Software package dependencies" /></header>
+      <section class="project-section">
+        <h2 class="sec-head">My work</h2>
         <ul class="bullets">
           {project.highlights.map((h) => <li>{h}</li>)}
         </ul>
       </section>
     ) : null}
 
-    <a class="next" href={url(`/work/${next.slug}`)}>
-      <div>
+    {next && next.slug !== project.slug && (
+      <a class="next" href={url(`/work/${next.slug}`)}>
         <div class="label">Next project</div>
         <div class="ttl">{next.title}</div>
-      </div>
-      <span class="arrow" aria-hidden="true">→</span>
-    </a>
+      </a>
+    )}
   </article>
 </Layout>

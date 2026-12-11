@@ -19,7 +19,7 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://shubbyy.com',
   redirects: {
-    '/about': '/#about',
+    '/about': '/',
     '/contact': '/#contact',
   },
   integrations: [react()],
