@@ -14,86 +14,19 @@ const { figure, label } = Astro.props;
   import type { Figure } from '@lucasmarkes/hairline';
 
   const drawings = { terminal, phone, cabinet, hub, stack, laptop, keyboard, relay, branches, format, exploded, loupe, rebuild, patch };
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  interface FigureState {
-    drawing: Figure;
-    visible: boolean;
-    previewedInView: boolean;
-    timer?: number;
-  }
-
-  const figures = new Map<HTMLElement, FigureState>();
-  let paused = false;
-  try { paused = localStorage.getItem('portfolio-illustrations') === 'paused'; } catch {}
-
-  function stop(element: HTMLElement, state: FigureState) {
-    window.clearTimeout(state.timer);
-    state.timer = undefined;
-    element.removeAttribute('data-figure-preview');
-    state.drawing.update({ play: false });
-  }
-
-  function syncMotion() {
-    for (const [element, state] of figures) {
-      const canPlay = state.visible && !paused && !reduced.matches && !document.hidden;
-      if (!canPlay) {
-        if (state.timer !== undefined) stop(element, state);
-        continue;
-      }
-      if (state.previewedInView) continue;
-      state.previewedInView = true;
-      element.setAttribute('data-figure-preview', '');
-      state.drawing.update({ play: true });
-      const duration = element.closest('.home-hero') ? 3400 : 2700;
-      state.timer = window.setTimeout(() => stop(element, state), duration);
-    }
-    const control = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
-    if (control) {
-      control.hidden = figures.size === 0 || reduced.matches;
-      control.setAttribute('aria-pressed', String(paused));
-    }
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      const state = figures.get(entry.target as HTMLElement);
-      if (!state) continue;
-      if (entry.intersectionRatio >= 0.4) {
-        state.visible = true;
-      } else if (entry.intersectionRatio <= 0.15) {
-        state.visible = false;
-        state.previewedInView = false;
-      }
-    }
-    syncMotion();
-  }, { threshold: [0.15, 0.4] });
+  const figures = new Map<HTMLElement, Figure>();
 
   function mount() {
     for (const element of document.querySelectorAll<HTMLElement>('[data-terminal-figure]')) {
       if (figures.has(element)) continue;
       const render = drawings[element.dataset.terminalFigure as keyof typeof drawings];
       if (!render) continue;
-      const drawing = render(element, { label: element.dataset.figureLabel, intensity: 0.36 });
-      figures.set(element, { drawing, visible: false, previewedInView: false });
-      observer.observe(element);
+      figures.set(element, render(element, { label: element.dataset.figureLabel, intensity: 0.36 }));
     }
-    syncMotion();
   }
 
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element) || !event.target.closest('[data-motion-toggle]')) return;
-    paused = !paused;
-    try { localStorage.setItem('portfolio-illustrations', paused ? 'paused' : 'playing'); } catch {}
-    syncMotion();
-  });
-  document.addEventListener('visibilitychange', syncMotion);
-  reduced.addEventListener('change', syncMotion);
   document.addEventListener('astro:before-swap', () => {
-    observer.disconnect();
-    for (const [element, state] of figures) {
-      stop(element, state);
-      state.drawing.destroy();
-    }
+    for (const drawing of figures.values()) drawing.destroy();
     figures.clear();
   });
   document.addEventListener('astro:page-load', mount);

@@ -59,13 +59,13 @@ export const projects: Project[] = [
     kind: 'Web portal + CMS',
     context: PROFESSIONAL,
     featured: true,
-    tagline: 'Headless CMS and public portal that removed developer bottlenecks for content teams.',
+    tagline: 'A public portal and CMS that lets editors publish news and update pages.',
     summary: [
       'Built a React web portal backed by a custom headless CMS so non-technical editors can publish news, update page sections, and manage SEO metadata directly without waiting on engineering releases.',
-      'Streamlined recruitment, customer inquiries, and a location-based dealer locator so visitors can find nearby partners in seconds.'
+      'The portal routes job applications and customer inquiries and helps visitors find nearby dealers.'
     ],
     highlights: [
-      'Self-serve CMS for page sections, SEO metadata, and news publishing — eliminating dev handoffs',
+      'CMS controls for page sections, SEO metadata, and news publishing',
       'Structured content templates for press releases, interviews, and video',
       'Automated careers and customer inquiry routing workflows',
       'Location-based dealer search and partner onboarding'

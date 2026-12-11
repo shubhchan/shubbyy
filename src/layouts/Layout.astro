@@ -8,7 +8,6 @@ import '@astryxdesign/theme-neutral/theme.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Loader from '../components/Loader.astro';
 import { site, url } from '../data/site';
 
 interface Props {
@@ -68,7 +67,6 @@ const desc =
     <ClientRouter />
   </head>
   <body>
-    <Loader />
     <a class="skip" href="#main">Skip to main content</a>
     <header class="site-header">
       <div class="wrap">

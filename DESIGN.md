@@ -147,8 +147,8 @@ Use Astryx inner corners for technology labels, element corners for architecture
 - **Navigation and actions.** Use route links with an explicit current page, a skip link, and a labeled theme toggle. Use Astryx primary buttons for the primary actions and secondary buttons for supporting actions.
 - **Project index.** The Calmly entry uses the real Today dashboard screenshot. Keep other entries compact and linked to their case-study routes.
 - **Architecture.** Pair the How I build heading with the Hairline Hub. The three pressed-state node buttons and the live detail beneath them communicate the architecture.
-- **Hairline illustrations.** Use TerminalFigure for the section-specific Hairline drawings. Larger figures accompany the Home introduction and case-study headers. Compact figures sit beside section headings, and a keyboard accompanies the developer terminal. Figures autoplay in the viewport while the document is visible. The footer’s Pause illustrations control applies across routes and saves the visitor’s choice. Reduced-motion preferences keep the drawings still and hide the pause control.
-- **Disclosures.** Skills uses Hairline’s Stack figure and a native accordion. The developer terminal starts closed and uses labeled tabs and monospace output. Where supported, disclosure content expands and fades in with reduced-motion support.
+- **Hairline illustrations.** Use TerminalFigure for the section-specific Hairline drawings. Larger figures accompany the Home introduction and case-study headers. Compact figures sit beside section headings, and a keyboard accompanies the developer terminal. Figures rest until a visitor interacts with them.
+- **Disclosures.** Skills uses Hairline’s Stack figure and a native accordion. The developer terminal starts closed and uses labeled commands and monospace output. Where supported, disclosure content expands and fades in with reduced-motion support.
 - **Contact brief.** Group project type and timeline choices with visible pressed states. Update the summary and prefilled email link as choices change.
 
 ## Do's and Don'ts
@@ -157,5 +157,3 @@ Use Astryx inner corners for technology labels, element corners for architecture
 - Keep client identities, company names, and private screenshots out of professional case studies. Describe their workflows and outcomes.
 - Preserve keyboard access, visible focus, live status updates, and reduced-motion preferences.
 - Use Astryx component props and the imported theme’s semantic tokens. For palette or control-wide changes, extend the theme.
-
-Hairline figures play a short preview each time they enter view. They must substantially leave the viewport before another preview can play. After the preview, the figures respond to pointer and keyboard input. The pause control cancels autoplay, and reduced-motion preferences skip the previews.

@@ -17,7 +17,7 @@ import TerminalFigure from './TerminalFigure.astro';
             <path d="M8 21h8M12 18v3" />
           </svg>
         </div>
-        <div class="sys-node-title">01 · Interface</div>
+        <div class="sys-node-title">Interface</div>
         <div class="sys-node-sub">React · Astro · Flutter</div>
       </button>
 
@@ -28,8 +28,8 @@ import TerminalFigure from './TerminalFigure.astro';
             <circle cx="19" cy="17" r="2" />
           </svg>
         </div>
-        <div class="sys-node-title">02 · Logic &amp; API</div>
-        <div class="sys-node-sub">Python · Node.js · REST</div>
+        <div class="sys-node-title">APIs</div>
+        <div class="sys-node-sub">PHP · Python · REST</div>
       </button>
 
       <button class="sys-node" type="button" data-sys-node="data" aria-pressed="false">
@@ -40,32 +40,20 @@ import TerminalFigure from './TerminalFigure.astro';
             <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
           </svg>
         </div>
-        <div class="sys-node-title">03 · Data &amp; Sync</div>
+        <div class="sys-node-title">Data &amp; sync</div>
         <div class="sys-node-sub">PostgreSQL · MySQL · SQLite</div>
       </button>
     </div>
 
-    <div class="sys-detail" data-sys-detail aria-live="polite">
-      <span class="sys-detail-k">01 · Interface</span>
-      <span class="sys-detail-v">Fast, accessible UIs with zero-bloat static rendering on web and 60fps native feel on Flutter.</span>
-    </div>
+    <p class="sys-detail" data-sys-detail aria-live="polite">I use React for web portals and Flutter for apps that field teams use to log attendance and collect payments.</p>
   </div>
 </section>
 
 <script>
-  const DETAILS: Record<string, [string, string]> = {
-    client: [
-      '01 · Interface',
-      'Fast, accessible UIs with zero-bloat static rendering on web and 60fps native feel on Flutter.',
-    ],
-    api: [
-      '02 · Logic & API',
-      'Predictable Python & Node.js backend services for payroll, field billing, and CMS workflows.',
-    ],
-    data: [
-      '03 · Data & Sync',
-      'Backend-connected PostgreSQL & MySQL databases paired with local caching where needed.',
-    ],
+  const DETAILS: Record<string, string> = {
+    client: 'I use React for web portals and Flutter for apps that field teams use to log attendance and collect payments.',
+    api: 'PHP services handle payroll and billing workflows and give content editors a way to publish updates.',
+    data: 'DoorToDoor syncs field collections to the office. Calmly keeps journal entries on the device.',
   };
 
   function mountSystemDiagram() {
@@ -82,12 +70,7 @@ import TerminalFigure from './TerminalFigure.astro';
         const key = btn.dataset.sysNode;
         if (!key || !DETAILS[key]) return;
         nodes.forEach((n) => n.setAttribute('aria-pressed', String(n === btn)));
-        const [k, v] = DETAILS[key];
-        detail.classList.add('is-switching');
-        window.setTimeout(() => {
-          detail.innerHTML = `<span class="sys-detail-k">${k}</span><span class="sys-detail-v">${v}</span>`;
-          detail.classList.remove('is-switching');
-        }, 110);
+        detail.textContent = DETAILS[key];
       });
     });
   }

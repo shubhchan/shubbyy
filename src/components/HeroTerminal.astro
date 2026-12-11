@@ -1,134 +1,61 @@
 ---
+const views = [
+  {
+    label: 'whoami',
+    command: 'whoami',
+    rows: [
+      ['name', 'Shubham Chandok'],
+      ['role', 'Full-stack & Flutter developer'],
+    ],
+  },
+  {
+    label: 'stack',
+    command: 'cat stack.json',
+    rows: [
+      ['web', 'React, Astro, TypeScript'],
+      ['backend', 'PHP, Laravel, CodeIgniter'],
+      ['mobile', 'Flutter, React Native, Android'],
+    ],
+  },
+];
 ---
 
-<div class="live-terminal" data-live-terminal role="region" aria-label="Interactive developer terminal">
-  <div class="lt-bar">
-    <div class="lt-dots" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </div>
-    <div class="lt-title">shubham@dev:~</div>
-    <div class="lt-status">
-      <span class="lt-pulse" aria-hidden="true"></span>
-      <span>live</span>
-    </div>
-  </div>
+<section class="live-terminal" data-live-terminal aria-label="Developer terminal">
+  <fieldset class="lt-tabs" aria-label="Terminal commands" hidden>
+    {views.map(({ label }, index) => (
+      <button class="lt-tab" type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-lt-tab={label}>{label}</button>
+    ))}
+  </fieldset>
 
-  <div class="lt-tabs" role="tablist" aria-label="Terminal views">
-    <button class="lt-tab" type="button" role="tab" aria-selected="true" data-lt-tab="whoami">whoami</button>
-    <button class="lt-tab" type="button" role="tab" aria-selected="false" data-lt-tab="stack">stack</button>
-    <button class="lt-tab" type="button" role="tab" aria-selected="false" data-lt-tab="status">status</button>
-  </div>
-
-  <div class="lt-body" aria-live="polite">
-    <div class="lt-line lt-cmd">
-      <span class="lt-prompt">$</span>
-      <span class="lt-typed" data-lt-cmd>whoami --verbose</span>
-      <span class="lt-cursor" aria-hidden="true"></span>
-    </div>
-    <div class="lt-output" data-lt-output>
-      <div class="lt-row"><span class="lt-k">role</span><span class="lt-v">Full-stack &amp; Flutter dev</span></div>
-      <div class="lt-row"><span class="lt-k">focus</span><span class="lt-v">Web platforms, CMS, offline-first</span></div>
-      <div class="lt-row"><span class="lt-k">ship</span><span class="lt-v lt-accent">15+ production apps</span></div>
-    </div>
-  </div>
-</div>
+  <section aria-label="Terminal output" aria-live="polite">
+    {views.map(({ label, command, rows }, index) => (
+      <section class="lt-body" data-lt-output={label} hidden={index !== 0}>
+        <p><code><b class="lt-prompt">$</b> {command}</code></p>
+        <dl class="lt-row">
+          {rows.map(([key, value]) => (
+            <Fragment><dt class="lt-k">{key}</dt><dd>{value}</dd></Fragment>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </section>
+</section>
 
 <script>
-  const VIEWS: Record<string, { cmd: string; rows: [string, string, boolean?][] }> = {
-    whoami: {
-      cmd: 'whoami --verbose',
-      rows: [
-        ['role', 'Full-stack & Flutter dev'],
-        ['focus', 'Web, mobile & backend APIs'],
-        ['ship', '15+ production apps', true],
-      ],
-    },
-    stack: {
-      cmd: 'cat stack.json',
-      rows: [
-        ['web', 'React, Astro, Next.js, TS'],
-        ['backend', 'Python, Node.js, REST APIs'],
-        ['mobile', 'Flutter, Dart, Android', true],
-      ],
-    },
-    status: {
-      cmd: 'git status -sb',
-      rows: [
-        ['branch', 'main...origin/main'],
-        ['build', 'passing · 18 static routes'],
-        ['avail', 'open to collaborations', true],
-      ],
-    },
-  };
-
   function mountTerminal() {
     const root = document.querySelector<HTMLElement>('[data-live-terminal]');
-    if (!root || root.dataset.mounted === 'true') return;
-    root.dataset.mounted = 'true';
+    const controls = root?.querySelector<HTMLFieldSetElement>('.lt-tabs');
+    if (!root || !controls?.hidden) return;
 
-    const cmdEl = root.querySelector<HTMLElement>('[data-lt-cmd]');
-    const outEl = root.querySelector<HTMLElement>('[data-lt-output]');
-    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-lt-tab]'));
-    if (!cmdEl || !outEl || !tabs.length) return;
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-lt-tab]');
+    const views = root.querySelectorAll<HTMLElement>('[data-lt-output]');
+    controls.hidden = false;
 
-    const keys = Object.keys(VIEWS);
-    let activeIdx = 0;
-    let typeTimer = 0;
-    let cycleTimer = 0;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function renderOutput(key: string) {
-      const view = VIEWS[key];
-      if (!view || !outEl) return;
-      outEl.innerHTML = view.rows
-        .map(
-          ([k, v, accent]) =>
-            `<div class="lt-row"><span class="lt-k">${k}</span><span class="lt-v${accent ? ' lt-accent' : ''}">${v}</span></div>`
-        )
-        .join('');
-    }
-
-    function selectTab(key: string, manual = false) {
-      const view = VIEWS[key];
-      if (!view || !cmdEl) return;
-      activeIdx = keys.indexOf(key);
-      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ltTab === key)));
-
-      window.clearInterval(typeTimer);
-      if (reduced) {
-        cmdEl.textContent = view.cmd;
-        renderOutput(key);
-        return;
-      }
-
-      cmdEl.textContent = '';
-      let i = 0;
-      typeTimer = window.setInterval(() => {
-        i++;
-        cmdEl.textContent = view.cmd.slice(0, i);
-        if (i >= view.cmd.length) {
-          window.clearInterval(typeTimer);
-          renderOutput(key);
-        }
-      }, 28);
-
-      if (manual) {
-        window.clearInterval(cycleTimer);
-      }
-    }
-
-    tabs.forEach((tab) => {
+    for (const tab of tabs) {
       tab.addEventListener('click', () => {
-        const key = tab.dataset.ltTab;
-        if (key) selectTab(key, true);
+        for (const button of tabs) button.setAttribute('aria-pressed', String(button === tab));
+        for (const view of views) view.hidden = view.dataset.ltOutput !== tab.dataset.ltTab;
       });
-    });
-
-    if (!reduced) {
-      cycleTimer = window.setInterval(() => {
-        activeIdx = (activeIdx + 1) % keys.length;
-        selectTab(keys[activeIdx], false);
-      }, 5200);
     }
   }
 
