@@ -23,7 +23,8 @@ export const education = [
   },
   {
     degree: 'Bachelor of Computer Applications (BCA)',
-    school: 'DAMS, Kanpur'
+    school: 'DAMS, Kanpur',
+    when: 'Aug 2019'
   }
 ];
 
