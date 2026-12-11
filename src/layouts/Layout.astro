@@ -4,7 +4,8 @@ import '@astryxdesign/theme-neutral/fonts.css';
 import '@fontsource-variable/jetbrains-mono';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import '@astryxdesign/theme-neutral/theme.css';
+import '../theme/portfolio.css';
+import { portfolioColors } from '../theme/portfolioTheme';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -24,13 +25,13 @@ const desc =
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" data-astryx-theme="neutral">
+<html lang="en" dir="ltr" data-astryx-theme="portfolio">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={desc} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#0e1714" data-light="#eef3e9" data-dark="#0e1714" />
+    <meta name="theme-color" content={portfolioColors.sand} data-light={portfolioColors.sand} data-dark={portfolioColors.ink} />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{pageTitle}</title>

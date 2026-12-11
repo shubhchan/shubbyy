@@ -2,28 +2,28 @@
 name: shubbyy.com
 description: Shubham Chandok’s developer portfolio
 colors:
-  light-canvas: "#eef3e9"
-  dark-canvas: "#0e1714"
-  light-surface: "#f8fbf5"
-  dark-surface: "#15231b"
-  light-muted: "#e1ebdf"
-  dark-muted: "#24382b"
-  light-ink: "#202c24"
-  dark-ink: "#e8eee8"
-  light-secondary: "#46564a"
-  dark-secondary: "#b5c3b8"
-  light-rule: "#c4cec2"
-  dark-rule: "#304339"
-  light-action: "#225c3d"
-  dark-action: "#a0efb8"
-  light-on-action: "#ffffff"
-  dark-on-action: "#0b2213"
-  light-accent: "#225c3d"
-  dark-accent: "#94efb1"
+  light-canvas: "#eae0d5"
+  dark-canvas: "#0a0908"
+  light-surface: "#f5efe8"
+  dark-surface: "#22333b"
+  light-muted: "#e0d1c0"
+  dark-muted: "#19252b"
+  light-ink: "#0a0908"
+  dark-ink: "#eae0d5"
+  light-secondary: "#5e503f"
+  dark-secondary: "#d1bfae"
+  light-rule: "#c8b7a6"
+  dark-rule: "#49606a"
+  light-action: "#5e503f"
+  dark-action: "#c6ac8f"
+  light-on-action: "#eae0d5"
+  dark-on-action: "#0a0908"
+  light-accent: "#5e503f"
+  dark-accent: "#c6ac8f"
   light-action-secondary: "#0000000f"
-  light-accent-wash: "color-mix(in srgb, #225c3d 14%, #f8fbf5)"
+  light-accent-wash: "color-mix(in srgb, #5e503f 14%, #f5efe8)"
   dark-action-secondary: "#ffffff1a"
-  dark-accent-wash: "color-mix(in srgb, #94efb1 14%, #15231b)"
+  dark-accent-wash: "color-mix(in srgb, #c6ac8f 14%, #22333b)"
 typography:
   display:
     fontFamily: "\"JetBrains Mono Variable\", ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
@@ -116,15 +116,15 @@ components:
 
 ## Overview
 
-The portfolio opens with Shubham Chandok’s name, his role, and a route into the work. The Calmly dashboard provides the first close look at a project. Green terminal styling and section-specific Hairline figures carry the visual identity across the portfolio.
+The portfolio opens with Shubham Chandok’s name, his role, and a route into the work. The Calmly dashboard provides the first close look at a project. Warm neutral terminal styling and section-specific Hairline figures carry the visual identity across the portfolio.
 
 - JetBrains Mono for page and section headings. Figtree for navigation, labels, reading text, controls, and project titles.
-- Green-tinted surfaces and rules, with the green accent for selection, focus, and hover.
+- Sand and slate surfaces with walnut and tan accents. Burnt orange marks hover, focus, and selected controls.
 - Real product imagery, ruled project rows, and Hairline illustrations matched to each section.
 
 ## Colors
 
-The shared layout loads Astryx Neutral, and the terminal palette maps green-tinted canvas, panel, muted, text, and rule colors to Astryx semantic roles. The green accent identifies current navigation, focus, and hover. A fourteen-percent accent wash against the panel marks selected controls and frames the Calmly project. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
+The shared layout loads the portfolio extension of Astryx Neutral. Its semantic tokens use sand and walnut in light mode, and ink, slate, and tan in dark mode. The accent identifies current navigation, focus, and hover. A fourteen-percent accent wash against the panel marks selected controls and frames the Calmly project. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
 
 ## Typography
 
@@ -136,7 +136,7 @@ The shared page wrapper caps at 85rem with fluid gutters. The Home introduction 
 
 ## Elevation & Depth
 
-Fine rules separate sections and repeated rows. Surface fills give the brief builder and terminal their own boundaries. The green wash frames the Calmly screenshot. A tinted surface marks the selected architecture node and brief choice. Show a visible focus outline and honor reduced-motion preferences for route transitions and decorative motion.
+Fine rules separate sections and repeated rows. Surface fills give the brief builder and terminal their own boundaries. The accent wash frames the Calmly screenshot. A tinted surface marks the selected architecture node and brief choice. Show a visible focus outline and honor reduced-motion preferences for route transitions and decorative motion.
 
 ## Shapes
 
