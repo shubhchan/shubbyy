@@ -91,13 +91,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'offline-journaling-app',
-    title: 'Offline Journaling App',
+    title: 'Calmly',
     kind: 'Mobile + PWA',
     context: PERSONAL,
     featured: true,
     tagline: 'Offline-first journaling with a block editor, guided exercises, and weekly reflections.',
     summary: [
-      'The app brings journaling and wellbeing tools into one app. It runs on mobile and as an installable web app, with local storage so entries can be written offline.',
+      'Calmly combines journaling and wellbeing tools. It runs on mobile and as an installable web app, with local storage for writing offline.',
       'I built the journal editor, the guided exercises, and the weekly review. Entries can combine writing, recordings, sketches, and photos.'
     ],
     highlights: [
@@ -193,14 +193,14 @@ export const projects: Project[] = [
   },
   {
     slug: 'android-home-screen-launcher',
-    title: 'Android Home Screen Launcher',
+    title: 'Ruthless Launcher',
     kind: 'Android',
     context: PERSONAL,
     featured: true,
     tagline: 'A customizable Android home screen with icon packs, gestures, and app privacy controls.',
     metrics: [{ value: '100K+', label: 'Play Store downloads' }],
     summary: [
-      'I developed and maintained a customizable Android home-screen replacement built on AOSP Launcher3. It reached more than 100,000 downloads on Google Play.',
+      'I developed and maintained Ruthless Launcher, a customizable Android home-screen replacement built on AOSP Launcher3. It reached more than 100,000 downloads on Google Play.',
       'My launcher work also includes experimenting with Launcher3 variants, working on icon loading, and maintaining the app’s community translation resources.'
     ],
     highlights: [
@@ -214,7 +214,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'task-expense-tracker',
-    title: 'Task & Expense Tracker',
+    title: 'Offline-first Task & Expense Tracker',
     kind: 'Mobile',
     context: PERSONAL,
     tagline: 'A Flutter prototype for recording expenses offline and reviewing spending by category.',
@@ -313,7 +313,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bakery-management',
-    title: 'Bakery Operations App',
+    title: 'Bakery Management',
     kind: 'Mobile + Web',
     context: PERSONAL,
     tagline: 'Inventory, orders, and billing for bakeries in one Flutter app.',
@@ -330,7 +330,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'invoice-generator',
-    title: 'GST Invoicing App',
+    title: 'Invoice Generator',
     kind: 'Mobile',
     context: PERSONAL,
     tagline: 'A mobile tool for generating GST invoices as shareable, print-ready PDFs.',
@@ -346,13 +346,13 @@ export const projects: Project[] = [
   },
   {
     slug: 'widget-app',
-    title: 'Home Screen Customization App',
-    kind: 'Mobile',
+    title: 'iSearch Widget',
+    kind: 'Android',
     context: PERSONAL,
     tagline: 'Customizable widgets that put app shortcuts and actions on the home screen.',
     summary: ['I built a widget app with Google- and iOS-inspired layouts. Users choose the apps and actions a widget opens and adjust its appearance to fit their home screen.'],
     highlights: ['Configurable home-screen layouts', 'User-selected app shortcuts', 'Custom tap actions'],
-    stack: ['Flutter']
+    stack: ['Android SDK', 'Java']
   }
 ];
 

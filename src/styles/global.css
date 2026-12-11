@@ -81,6 +81,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .home-hero h1 { grid-area: title; }
 .home-hero .hero-copy { grid-area: copy; }
 .hero-role { display: block; margin-block-end: var(--spacing-2); color: var(--ink); font-weight: 540; }
+[data-type-intro] { position: relative; }
+[data-type-intro]:has(.intro-typing) > [data-intro-copy] { opacity: 0; }
+.intro-typing { position: absolute; inset: 0; pointer-events: none; }
+.intro-typing [data-typing-current]::after {
+  content: "";
+  position: absolute;
+  display: inline-block;
+  inline-size: .09em;
+  block-size: .95em;
+  margin-inline-start: .12em;
+  margin-block-start: .16em;
+  background: var(--active);
+  animation: intro-cursor 800ms step-end infinite;
+}
+@keyframes intro-cursor { 50% { opacity: 0; } }
 .lead { max-width: var(--measure); color: var(--secondary); font-size: clamp(1.05rem, 1.65vw, 1.27rem); line-height: 1.55; }
 .lead p + p { margin-block-start: var(--spacing-4); }
 .hero-actions, .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-4); }
@@ -243,7 +258,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .terminal-figure:empty { display: none; }
 .terminal-figure:is(:hover, :focus-visible, :active) > svg :is(path, polygon, ellipse).hi:not(.nf, .dot, .ghost *) {
-  fill: color-mix(in srgb, var(--color-portfolio-highlight) 56%, var(--paper));
+  fill: color-mix(in srgb, var(--color-portfolio-highlight) 85%, var(--paper));
 }
 .has-script .terminal-figure:empty { display: block; visibility: hidden; }
 .home-hero > .terminal-figure {

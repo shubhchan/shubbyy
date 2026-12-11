@@ -119,12 +119,12 @@ components:
 The portfolio opens with Shubham Chandok’s name, his role, and a route into the work. Warm neutral terminal styling and section-specific Hairline figures carry the visual identity across the portfolio.
 
 - JetBrains Mono for page and section headings. Figtree for navigation, labels, reading text, controls, and project titles.
-- Cream and deep olive surfaces pair with sage controls and tan interaction highlights.
+- Cream and deep olive surfaces pair with sage controls and vivid orange interaction highlights.
 - Real product imagery, ruled project rows, and Hairline illustrations matched to each section.
 
 ## Colors
 
-The shared layout loads the portfolio extension of Astryx Neutral. Its semantic tokens use cream and olive in light mode, and deep olive and sage in dark mode. Warm tan identifies current navigation, focus, and hover. A subtle accent wash marks selected controls. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
+The shared layout loads the portfolio extension of Astryx Neutral. Its semantic tokens use cream and olive in light mode, and deep olive and sage in dark mode. Orange identifies current navigation, focus, and hover. A subtle accent wash marks selected controls. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
 
 ## Typography
 
@@ -145,7 +145,7 @@ Use Astryx inner corners for technology labels, element corners for architecture
 ## Components
 
 - **Navigation and actions.** Use route links with an explicit current page, a skip link, and a labeled theme toggle. Use Astryx primary buttons for the primary actions and secondary buttons for supporting actions.
-- **Project index.** Use descriptive titles and keep entries compact and linked to their case-study routes. Screenshots must omit product branding.
+- **Project index.** Use generic titles for professional projects and the original names for personal projects. Keep entries compact and linked to their case-study routes. Use screenshots only when they are suitable for public release.
 - **Architecture.** Pair the How I build heading with the Hairline Hub. The three pressed-state node buttons and the live detail beneath them communicate the architecture.
 - **Hairline illustrations.** Use TerminalFigure for the section-specific Hairline drawings. Larger figures accompany the Home introduction and case-study headers. Compact figures sit beside section headings, and a keyboard accompanies the developer terminal. Figures rest until a visitor interacts with them.
 - **Disclosures.** Skills uses Hairline’s Stack figure and a native accordion. The developer terminal starts closed and uses labeled commands and monospace output. Where supported, disclosure content expands and fades in with reduced-motion support.

@@ -305,8 +305,8 @@
     --color-border-error: var(--color-text-error);
     --duration-exit: var(--duration-fast);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
-    --color-portfolio-active: light-dark(#835127, #e8b788);
-    --color-portfolio-highlight: #d4a373;
+    --color-portfolio-active: light-dark(#b83d00, #ff8a38);
+    --color-portfolio-highlight: light-dark(#ff630a, #ff832f);
     --color-portfolio-illustration-edge: light-dark(#74805e, #a6af89);
   }
 
@@ -831,7 +831,8 @@
     --color-border-warning: var(--color-text-warning);
     --color-border-error: var(--color-text-error);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
-    --color-portfolio-active: light-dark(#835127, #e8b788);
+    --color-portfolio-active: light-dark(#b83d00, #ff8a38);
+    --color-portfolio-highlight: light-dark(#ff630a, #ff832f);
     --color-portfolio-illustration-edge: light-dark(#74805e, #a6af89);
     color-scheme: dark;
     --color-text-primary: var(--color-on-dark);
@@ -951,7 +952,8 @@
     --color-border-warning: var(--color-text-warning);
     --color-border-error: var(--color-text-error);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
-    --color-portfolio-active: light-dark(#835127, #e8b788);
+    --color-portfolio-active: light-dark(#b83d00, #ff8a38);
+    --color-portfolio-highlight: light-dark(#ff630a, #ff832f);
     --color-portfolio-illustration-edge: light-dark(#74805e, #a6af89);
     color-scheme: light;
     --color-text-primary: var(--color-on-light);
@@ -1071,7 +1073,8 @@
     --color-border-warning: var(--color-text-warning);
     --color-border-error: var(--color-text-error);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
-    --color-portfolio-active: light-dark(#835127, #e8b788);
+    --color-portfolio-active: light-dark(#b83d00, #ff8a38);
+    --color-portfolio-highlight: light-dark(#ff630a, #ff832f);
     --color-portfolio-illustration-edge: light-dark(#74805e, #a6af89);
     color-scheme: light;
     --color-text-primary: var(--color-on-light);
@@ -1192,7 +1195,8 @@
     --color-border-warning: var(--color-text-warning);
     --color-border-error: var(--color-text-error);
     --astryx-theme-neutral-color-status-fill-accent: light-dark(#0074e2, #6d9cfe);
-    --color-portfolio-active: light-dark(#835127, #e8b788);
+    --color-portfolio-active: light-dark(#b83d00, #ff8a38);
+    --color-portfolio-highlight: light-dark(#ff630a, #ff832f);
     --color-portfolio-illustration-edge: light-dark(#74805e, #a6af89);
     color-scheme: light;
     --color-text-primary: var(--color-on-light);

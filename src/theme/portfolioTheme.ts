@@ -18,8 +18,8 @@ export const portfolioTheme = defineTheme({
   name: 'portfolio',
   extends: neutralTheme,
   localTokens: {
-    '--color-portfolio-active': ['#835127', '#e8b788'],
-    '--color-portfolio-highlight': tan,
+    '--color-portfolio-active': ['#b83d00', '#ff8a38'],
+    '--color-portfolio-highlight': ['#ff630a', '#ff832f'],
     '--color-portfolio-illustration-edge': ['#74805e', '#a6af89'],
   },
   tokens: {

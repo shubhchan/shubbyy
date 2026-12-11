@@ -16,7 +16,7 @@ import { site } from '../data/site';
     <header class="hero home-hero">
       <h1>{site.name}</h1>
       <section class="hero-copy" aria-label="Introduction">
-        <p class="lead"><strong class="hero-role">{site.role}</strong> I build white-label CRM products with React and FastAPI, including WhatsApp chatbots and AI auto-responders.</p>
+        <p class="lead" data-type-intro><span data-intro-copy><strong class="hero-role">{site.role}</strong><span>I build white-label CRM products with React and FastAPI, including WhatsApp chatbots and AI auto-responders.</span></span></p>
         <p class="hero-actions">
           <Button href="#work" label="Browse projects" variant="primary" size="lg" />
           <Button href="#contact" label="Get in touch" variant="secondary" size="lg" />
@@ -64,3 +64,56 @@ import { site } from '../data/site';
     <ScopeBuilder />
   </article>
 </Layout>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let played = false;
+
+  function typeIntroduction() {
+    const intro = document.querySelector<HTMLElement>('[data-type-intro]');
+    const copy = intro?.querySelector<HTMLElement>('[data-intro-copy]');
+    if (!intro || !copy || played || reducedMotion.matches) return;
+    played = true;
+
+    const overlay = copy.cloneNode(true) as HTMLElement;
+    overlay.removeAttribute('data-intro-copy');
+    overlay.className = 'intro-typing';
+    overlay.setAttribute('aria-hidden', 'true');
+
+    const parts = [...overlay.children].map((element) => {
+      const text = element.textContent ?? '';
+      element.textContent = '';
+      return { element, text };
+    });
+
+    intro.append(overlay);
+    let start: number | undefined;
+    const interval = 15;
+    const pause = 140;
+
+    function tick(now: number) {
+      if (!intro.isConnected || reducedMotion.matches) {
+        overlay.remove();
+        return;
+      }
+
+      start ??= now;
+      let elapsed = now - start;
+      let cursorPlaced = false;
+      for (const { element, text } of parts) {
+        const hasCursor = !cursorPlaced && elapsed < text.length * interval + pause;
+        element.toggleAttribute('data-typing-current', hasCursor);
+        cursorPlaced ||= hasCursor;
+        element.textContent = text.slice(0, Math.max(0, Math.floor(elapsed / interval)));
+        elapsed -= text.length * interval + pause;
+      }
+
+      if (elapsed + pause >= 0) overlay.remove();
+      else requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  document.addEventListener('astro:page-load', typeIntroduction);
+</script>
