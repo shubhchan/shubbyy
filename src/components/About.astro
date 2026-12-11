@@ -53,13 +53,15 @@ import { url } from '../data/site';
   <section aria-labelledby="education-heading">
     <header class="section-heading"><h3 id="education-heading" class="sec-head">Education</h3><TerminalFigure figure="format" label="A source file being formatted" /></header>
     <ul class="log" role="list">
-      <li class="entry">
-        <hgroup>
-          <h4>{education.degree}</h4>
-          <p class="co">{education.school}</p>
-        </hgroup>
-        <p class="when">{education.when}</p>
-      </li>
+      {education.map(({ degree, school, when }) => (
+        <li class="entry">
+          <hgroup>
+            <h4>{degree}</h4>
+            <p class="co">{school}</p>
+          </hgroup>
+          {when && <p class="when">{when}</p>}
+        </li>
+      ))}
     </ul>
   </section>
 

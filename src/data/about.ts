@@ -15,11 +15,17 @@ export const experience = [
   }
 ];
 
-export const education = {
-  degree: 'Master of Computer Applications (MCA)',
-  school: 'IGNOU',
-  when: 'Aug 2023'
-};
+export const education = [
+  {
+    degree: 'Master of Computer Applications (MCA)',
+    school: 'IGNOU',
+    when: 'Aug 2023'
+  },
+  {
+    degree: 'Bachelor of Computer Applications (BCA)',
+    school: 'DAMS, Kanpur'
+  }
+];
 
 export const skills = [
   { title: 'Backend', items: ['PHP', 'Laravel', 'CodeIgniter', 'Python', 'FastAPI', 'Node.js', 'REST APIs', 'Headless CMS'] },
