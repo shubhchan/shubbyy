@@ -1,5 +1,6 @@
 ---
 import { site, url } from '../data/site';
+import Cat from './Cat.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -7,24 +8,22 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const raw = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const pathname = base && raw.startsWith(base) ? raw.slice(base.length) || '/' : raw;
 function current(href: string) {
-  if (href === '/#work' && (pathname === '/' || pathname.startsWith('/work/'))) return 'location';
+  if (href === '/#personal' && (pathname === '/' || pathname.startsWith('/work/'))) return 'location';
   if (pathname === href) return 'page';
 }
 ---
 
 <nav class="nav" aria-label="Primary">
-  <a class="brand" href={url('/')} aria-label={`${site.name} home`}><span class="g tilde">~/</span>shubham<span class="m">@</span>chandok</a>
+  <a class="brand" href={url('/')} aria-label={`${site.name} home`}>{site.name}</a>
+  <Cat />
   <div class="navlinks">
     {
-      site.nav.map((item, i) => (
-        <Fragment>
-          {i > 0 && <span class="sep" aria-hidden="true">·</span>}
-          <a href={url(item.href)} aria-current={current(item.href)}>
-            <span>{item.label}</span>
-          </a>
-        </Fragment>
+      site.nav.map((item) => (
+        <a href={pathname === '/' && item.href.startsWith('/#') ? item.href.slice(1) : url(item.href)} aria-current={current(item.href)}>
+          <span>{item.label}</span>
+        </a>
       ))
     }
-    <ThemeToggle />
   </div>
+  <ThemeToggle />
 </nav>

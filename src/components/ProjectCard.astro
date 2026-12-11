@@ -1,33 +1,40 @@
 ---
+import { Text } from '@astryxdesign/core/Text';
 import { Image } from 'astro:assets';
 import type { Project } from '../data/projects';
 import { url } from '../data/site';
 
 interface Props {
   project: Project;
-  index: number;
 }
 
-const { project, index } = Astro.props;
-const num = String(index + 1).padStart(2, '0');
+const { project } = Astro.props;
+const screenshot = project.screenshots?.[0];
+const featured = project.featured && Boolean(screenshot);
+const searchText = [project.title, project.tagline, project.kind, ...project.stack].join(' ').toLowerCase();
 ---
 
-<a class="row" href={url(`/work/${project.slug}`)}>
-  <span class="idx" aria-hidden="true">{num}</span>
+<a class:list={['row', { featured }]} href={url(`/work/${project.slug}`)} data-project-card data-search-text={searchText}>
   <div class="copy">
-    <h3 transition:name={`project-title-${project.slug}`}>{project.title}</h3>
-    <p class="tagline">{project.tagline}</p>
+    <h3>{project.title}</h3>
+    {featured && <p class="tagline">{project.tagline}</p>}
   </div>
   <div class="meta">
-    <span class="kind">{project.kind}</span>
-    <div class="thumb" transition:name={`project-visual-${project.slug}`}>
-      {
-        project.image ? (
-          <Image src={project.image} width={192} format="webp" alt="" loading="lazy" decoding="async" />
-        ) : (
-          <span aria-hidden="true">{num}</span>
-        )
-      }
-    </div>
+    <Text as="span" className="kind">{project.kind}</Text>
+    <span class="chevron" aria-hidden="true"></span>
   </div>
+  {screenshot && (
+    <div class="thumb" transition:name={`project-visual-${project.slug}`}>
+      <Image
+        src={screenshot.image}
+        width={featured ? 1440 : 192}
+        widths={featured ? [360, 640, 960, 1280, 1440] : [96, 192]}
+        sizes={featured ? '(max-width: 760px) 92vw, (max-width: 1360px) 62vw, 820px' : '96px'}
+        format="webp"
+        alt=""
+        loading={project.slug === 'calmly' ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </div>
+  )}
 </a>

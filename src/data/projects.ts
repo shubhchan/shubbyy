@@ -21,8 +21,8 @@ export interface Project {
   featured?: boolean;
   /** Public repositories under the portfolio owner's GitHub account. */
   repositories?: { name: string; label: string }[];
-  /** Optional screenshot imported from the project's assets. */
-  image?: ImageMetadata;
+  /** The first screenshot also serves as the project thumbnail. */
+  screenshots?: { image: ImageMetadata; alt: string; caption: string }[];
 }
 
 const PROFESSIONAL = 'Professional project';
@@ -49,23 +49,25 @@ export const projects: Project[] = [
     ],
     stack: ['React Native', 'Expo', 'TypeScript', 'WatermelonDB', 'SQLite'],
     repositories: [{ name: 'calmly', label: 'Calmly on GitHub' }],
-    image: calmlyToday
+    screenshots: [
+      { image: calmlyToday, alt: 'Calmly dashboard with a guided breathing exercise and journal navigation', caption: 'Today dashboard' }
+    ]
   },
   {
     slug: 'rhl-profiles',
-    title: 'RHL Profiles',
+    title: 'Enterprise CMS & Dealer Portal',
     kind: 'Web portal + CMS',
     context: PROFESSIONAL,
     featured: true,
-    tagline: 'Corporate website and headless CMS for a steel manufacturer.',
+    tagline: 'Headless CMS and public portal that removed developer bottlenecks for content teams.',
     summary: [
-      'I built a React website and headless CMS for a steel manufacturer. Editors can publish company news, update page sections, and manage search metadata from the CMS.',
-      'The website also supports recruitment, customer inquiries, and a dealer locator that helps visitors find nearby partners.'
+      'Built a React web portal backed by a custom headless CMS so non-technical editors can publish news, update page sections, and manage SEO metadata directly without waiting on engineering releases.',
+      'Streamlined recruitment, customer inquiries, and a location-based dealer locator so visitors can find nearby partners in seconds.'
     ],
     highlights: [
-      'CMS-managed page sections, search metadata, and news publishing',
-      'Content templates for press releases, interviews, and video',
-      'Careers and customer inquiry workflows',
+      'Self-serve CMS for page sections, SEO metadata, and news publishing — eliminating dev handoffs',
+      'Structured content templates for press releases, interviews, and video',
+      'Automated careers and customer inquiry routing workflows',
       'Location-based dealer search and partner onboarding'
     ],
     stack: ['React', 'CodeIgniter 4', 'MySQL', 'Tailwind CSS', 'REST APIs']
@@ -118,8 +120,8 @@ export const projects: Project[] = [
     tagline: 'Modernized a legacy library catalog while preserving existing records and barcodes.',
     metrics: [
       { value: '20,000+', label: 'books migrated' },
-      { value: '70%', label: 'smaller system' },
-      { value: '4×', label: 'faster data loading' }
+      { value: '70%', label: 'smaller than the legacy system' },
+      { value: '4×', label: 'data loading speed vs. the legacy system' }
     ],
     summary: [
       'I modernized a library management system with records dating back to 2006. The migration moved more than 20,000 books into the new system while preserving existing author records and barcodes.',

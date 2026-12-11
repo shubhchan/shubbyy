@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T02:48:12.349Z",
+  "title": "Design System for shubbyy.com",
+  "extensions": {
+    "colorMeta": {
+      "light-canvas": {
+        "role": "neutral",
+        "displayName": "Light Canvas",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "dark-canvas": {
+        "role": "neutral",
+        "displayName": "Dark Canvas",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "light-surface": {
+        "role": "neutral",
+        "displayName": "Light Surface",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Surface",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "light-ink": {
+        "role": "neutral",
+        "displayName": "Light Mode Text",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark Mode Text",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "light-secondary": {
+        "role": "neutral",
+        "displayName": "Light Mode Secondary Text",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "dark-secondary": {
+        "role": "neutral",
+        "displayName": "Dark Mode Secondary Text",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "light-rule": {
+        "role": "neutral",
+        "displayName": "Light Mode Rule",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Dark Mode Rule",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "light-action": {
+        "role": "primary",
+        "displayName": "Light Mode Action Fill"
+      },
+      "dark-action": {
+        "role": "primary",
+        "displayName": "Dark Mode Action Fill"
+      },
+      "light-on-action": {
+        "role": "primary",
+        "displayName": "Light Mode Action Text"
+      },
+      "dark-on-action": {
+        "role": "primary",
+        "displayName": "Dark Mode Action Text"
+      },
+      "light-action-secondary": {
+        "role": "neutral",
+        "displayName": "Light Mode Secondary Action Fill",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "dark-action-secondary": {
+        "role": "neutral",
+        "displayName": "Dark Mode Secondary Action Fill",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "light-muted": {
+        "role": "neutral",
+        "displayName": "Light Muted",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Muted",
+        "tonalRamp": [
+          "#0e1714",
+          "#15231b",
+          "#24382b",
+          "#304339",
+          "#b5c3b8",
+          "#c4cec2",
+          "#e8eee8",
+          "#f8fbf5"
+        ]
+      },
+      "light-accent": {
+        "role": "primary",
+        "displayName": "Light Accent"
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Dark Accent"
+      },
+      "light-accent-wash": {
+        "role": "primary",
+        "displayName": "Light Accent Wash"
+      },
+      "dark-accent-wash": {
+        "role": "primary",
+        "displayName": "Dark Accent Wash"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Page Title",
+        "purpose": "Home name and route titles."
+      },
+      "heading": {
+        "displayName": "Section Heading",
+        "purpose": "Section titles."
+      },
+      "feature": {
+        "displayName": "Featured Project Title",
+        "purpose": "The headline in the Calmly frame."
+      },
+      "title": {
+        "displayName": "Project Title",
+        "purpose": "Compact index entries."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Introductory summaries."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and case-study prose."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Project metadata and captions."
+      },
+      "terminal": {
+        "displayName": "Terminal",
+        "purpose": "Command tabs and output."
+      },
+      "chrome": {
+        "displayName": "Terminal Chrome",
+        "purpose": "Monospaced page and section headings."
+      }
+    },
+    "motion": [
+      {
+        "name": "astryx-control-fast",
+        "value": "125ms",
+        "purpose": "Astryx Neutral fast interaction timing."
+      },
+      {
+        "name": "hairline-illustrations",
+        "value": "viewport-scoped autoplay",
+        "purpose": "Visible figures play while the tab is visible and motion is enabled. The footer pause control persists across routes. Reduced motion keeps figures still."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "split-layout",
+        "value": "760px"
+      },
+      {
+        "name": "compact-navigation",
+        "value": "490px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Filled Astryx button for the primary action.",
+      "html": "<a class=\"ds-primary\" href=\"#personal\">Browse projects</a>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--spacing-4, 1rem); border-radius: var(--radius-element, .3rem); background: var(--color-accent, #225c3d); color: var(--color-on-accent, #ffffff); font-family: Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; text-decoration: none; }\n.ds-primary:focus-visible { outline: 2px solid var(--signal, #225c3d); outline-offset: 4px; }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Subtle Astryx button for a supporting action.",
+      "html": "<a class=\"ds-secondary\" href=\"/contact\">Get in touch</a>",
+      "css": ".ds-secondary { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: var(--spacing-4, 1rem); border-radius: var(--radius-element, .3rem); background: var(--color-neutral, #0000000f); color: var(--color-text-primary, #202c24); font-family: Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; text-decoration: none; }\n.ds-secondary:focus-visible { outline: 2px solid var(--signal, #225c3d); outline-offset: 4px; }"
+    },
+    {
+      "name": "Project search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Labeled search filters the personal and professional project groups.",
+      "html": "<label class=\"ds-search\">Search all projects<input type=\"search\" placeholder=\"Name, platform, or technology\"></label>",
+      "css": ".ds-search { display: grid; gap: .3rem; color: var(--color-text-secondary, #46564a); font: .84rem Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }\n.ds-search input { min-height: 2.5rem; padding-inline: .75rem; border: 1px solid var(--color-border-control, #848484); border-radius: var(--radius-element, .3rem); background: var(--color-background-surface, #f8fbf5); color: var(--color-text-primary, #202c24); font: inherit; }\n.ds-search input:focus-visible { outline: 2px solid var(--signal, #225c3d); outline-offset: 4px; }"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "refersTo": "navigation-link",
+      "description": "The current route uses the green accent and aria-current.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Portfolio\"><a href=\"/\" aria-current=\"page\">Work</a><a href=\"/about\">About</a><a href=\"/contact\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 1.25rem; }\n.ds-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-text-secondary, #46564a); text-decoration: none; font-family: \"JetBrains Mono Variable\", ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; }\n.ds-nav a[aria-current], .ds-nav a:hover { color: var(--signal, #225c3d); }\n.ds-nav a:focus-visible { outline: 2px solid var(--signal, #225c3d); outline-offset: 4px; }"
+    },
+    {
+      "name": "Technology label",
+      "kind": "custom",
+      "refersTo": "technology-label",
+      "description": "Compact inline label for the stack.",
+      "html": "<small class=\"ds-tech\">Flutter</small>",
+      "css": ".ds-tech { display: inline-flex; align-items: center; padding: var(--spacing-1, .25rem) var(--spacing-2, .5rem); background: var(--color-background-surface, #f8fbf5); color: var(--color-text-secondary, #46564a); border: 1px solid var(--color-border, #c4cec2); border-radius: var(--radius-inner, .2rem); font: .84rem Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; }"
+    },
+    {
+      "name": "Architecture node",
+      "kind": "button",
+      "refersTo": "architecture-node",
+      "description": "Pressed states set the explanation below the architecture nodes.",
+      "html": "<button class=\"ds-node\" type=\"button\" aria-pressed=\"true\"><strong>Interface</strong><small>React · Astro · Flutter</small></button>",
+      "css": ".ds-node { padding: .3rem .55rem; text-align: left; font-family: Figtree, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; color: var(--color-text-primary, #202c24); background: var(--color-background-surface, #f8fbf5); border: 1px solid var(--color-border, #c4cec2); border-radius: var(--radius-element, .3rem); }\n.ds-node[aria-pressed=\"true\"] { color: var(--signal, #225c3d); background: var(--signal-bg, color-mix(in srgb, #225c3d 14%, #f8fbf5)); }\n.ds-node small { display: block; color: var(--color-text-secondary, #46564a); }\n.ds-node:focus-visible { outline: 2px solid var(--signal, #225c3d); outline-offset: 4px; }"
+    },
+    {
+      "name": "Terminal disclosure",
+      "kind": "custom",
+      "refersTo": "terminal-panel",
+      "description": "Native disclosure contains the command tabs and terminal output.",
+      "html": "<details class=\"ds-terminal\"><summary>Developer terminal</summary><code>whoami</code></details>",
+      "css": ".ds-terminal { border-top: 1px solid var(--color-border, #c4cec2); color: var(--color-text-primary, #202c24); }\n.ds-terminal summary { min-height: 2.75rem; align-content: center; font: 650 1rem \"JetBrains Mono Variable\", ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; cursor: pointer; }\n.ds-terminal code { display: block; padding: .7rem 1rem; background: var(--color-background-surface, #f8fbf5); border: 1px solid var(--color-border, #c4cec2); border-radius: var(--radius-element, .3rem); font: .86rem/1.6 ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace; }\n.ds-terminal summary:focus-visible { outline: 2px solid var(--signal, #225c3d); outline-offset: 4px; }"
+    }
+  ],
+  "narrative": {
+    "overview": "The portfolio opens with Shubham Chandok’s name, his role, and a route into the work. The Calmly dashboard provides the first close look at a project. Green terminal styling and section-specific Hairline figures carry the visual identity across the portfolio.",
+    "keyCharacteristics": [
+      "JetBrains Mono for page and section headings. Figtree for navigation, labels, reading text, controls, and project titles.",
+      "Green-tinted surfaces and rules, with the green accent for selection, focus, and hover.",
+      "Real product imagery, ruled project rows, and Hairline illustrations matched to each section."
+    ],
+    "dos": [
+      "Use firsthand product screenshots for public personal projects and give meaningful images descriptive alternative text.",
+      "Keep client identities, company names, and private screenshots out of professional case studies. Describe their workflows and outcomes.",
+      "Preserve keyboard access, visible focus, live status updates, and reduced-motion preferences.",
+      "Use Astryx component props and the imported theme’s semantic tokens. For palette or control-wide changes, extend the theme."
+    ]
+  }
+}

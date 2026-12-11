@@ -1,14 +1,18 @@
 ---
 ---
 
-<div class="cat" data-cat data-base={import.meta.env.BASE_URL} transition:persist="site-cat" aria-hidden="true"></div>
+<div class="cat" data-cat transition:persist="site-cat" aria-hidden="true">
+  <div class="cat-animation" data-cat-animation></div>
+</div>
 
 <script>
   import type { AnimationItem, LottiePlayer } from 'lottie-web';
+  import darkCat from '../data/cat-dark.json';
+  import lightCat from '../data/cat-light.json';
 
   // Both cat files share the same rig and geometry (composition units).
   // The pupils live on their own layers and move inside the irises.
-  const COMP_WIDTH = 1440;
+  const VIEWBOX = { x: 200, y: 1800, width: 1040, height: 1000 };
   const EYES_CENTER = { x: 709, y: 2428 }; // midpoint between both irises
   const PARENT_SCALE = 1.83; // scale of the parent null layer
   const RADIUS = 15; // max pupil travel from the iris center (layer units)
@@ -17,23 +21,13 @@
 
   type Vec = { x: number; y: number };
   type Eye = { el: SVGGElement; rest: Vec; cur: Vec };
-
-  const STATIC =
-    '<svg class="cat-static" viewBox="0 0 190 170" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">' +
-    '<path class="cat-body" d="M42 66 L27 14 L78 42 Z"/>' +
-    '<path class="cat-body" d="M148 66 L163 14 L112 42 Z"/>' +
-    '<ellipse class="cat-body" cx="95" cy="102" rx="61" ry="55"/>' +
-    '<circle class="cat-iris" cx="69" cy="98" r="12"/>' +
-    '<circle class="cat-iris" cx="121" cy="98" r="12"/>' +
-    '<circle class="cat-pupil" cx="69" cy="98" r="7"/>' +
-    '<circle class="cat-pupil" cx="121" cy="98" r="7"/>' +
-    '<path class="cat-nose" d="M95 114 l-6 6 h12 Z"/></svg>';
+  type Theme = 'dark' | 'light';
 
   let lottie: LottiePlayer | null = null;
   let anim: AnimationItem | null = null;
-  let animPath = '';
-  let base = '/';
+  let animTheme: Theme | undefined;
   let cat: HTMLElement | null = null;
+  let animationLayer: HTMLElement | null = null;
   let eyes: Eye[] = [];
   let raf = 0;
   const pointer = { x: 0, y: 0, active: false };
@@ -44,9 +38,8 @@
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  function themePath(): string {
-    const file = document.documentElement.getAttribute('data-theme') === 'light' ? 'cat-light.json' : 'cat-dark.json';
-    return `${base}${file}`;
+  function currentTheme(): Theme {
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   }
 
   function clampLength(v: Vec, max: number): Vec {
@@ -57,11 +50,11 @@
   // Where the pupils should look, in layer units relative to the iris center.
   function lookTarget(): Vec {
     let target: Vec = { x: 0, y: 0 };
-    if (cat && pointer.active) {
-      const rect = cat.getBoundingClientRect();
-      const s = rect.width / COMP_WIDTH;
-      const dx = pointer.x - (rect.left + EYES_CENTER.x * s);
-      const dy = pointer.y - (rect.top + EYES_CENTER.y * s);
+    if (animationLayer && pointer.active) {
+      const rect = animationLayer.getBoundingClientRect();
+      const scale = rect.width / VIEWBOX.width;
+      const dx = pointer.x - (rect.left + (EYES_CENTER.x - VIEWBOX.x) * scale);
+      const dy = pointer.y - (rect.top + (EYES_CENTER.y - VIEWBOX.y) * scale);
       const dist = Math.hypot(dx, dy);
       if (dist > 1) {
         const m = (RADIUS * dist) / (dist + 140);
@@ -105,61 +98,66 @@
     tick();
   }
 
-  // Load the cat for the current theme. When `revealed` is true, skip the peek
-  // and show the final pose (used when the theme changes on the same page).
-  function load(el: HTMLElement, revealed: boolean) {
+  function load(layer: HTMLElement, reveal = false) {
     if (!lottie) return;
     const previousEyes = eyes;
     eyes = [];
+    layer.hidden = true;
     anim?.destroy();
-    el.innerHTML = '';
-    animPath = themePath();
+    animTheme = currentTheme();
     const a = lottie.loadAnimation({
-      container: el,
+      container: layer,
       renderer: 'svg',
-      rendererSettings: { preserveAspectRatio: 'xMidYMax meet' },
+      rendererSettings: {
+        preserveAspectRatio: 'xMidYMax meet',
+        viewBoxSize: `${VIEWBOX.x} ${VIEWBOX.y} ${VIEWBOX.width} ${VIEWBOX.height}`
+      },
       loop: false,
-      autoplay: !revealed,
-      path: animPath
+      autoplay: false,
+      // Lottie mutates its input. Clone the artwork so theme switches start clean.
+      animationData: JSON.parse(JSON.stringify(animTheme === 'light' ? lightCat : darkCat))
     });
     anim = a;
+    function settle() {
+      if (anim !== a) return;
+      cat?.setAttribute('data-cat-ready', '');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        startTracking(layer, previousEyes);
+      }
+    }
     a.addEventListener('data_failed', () => {
       if (anim !== a) return;
       a.destroy();
       anim = null;
-      el.innerHTML = STATIC;
+      cat?.setAttribute('data-cat-ready', '');
     });
-    if (revealed) {
-      a.addEventListener('DOMLoaded', () => {
-        a.goToAndStop(a.totalFrames - 1, true);
-        startTracking(el, previousEyes);
-      });
-    } else {
-      // Let the peek finish, then hand the pupils to the pointer.
-      a.addEventListener('complete', () => startTracking(el));
-    }
+    a.addEventListener('DOMLoaded', () => {
+      if (anim !== a) return;
+      layer.hidden = false;
+      if (reveal) {
+        a.play();
+        return;
+      }
+      a.goToAndStop(a.totalFrames - 1, true);
+      settle();
+    });
+    a.addEventListener('complete', settle);
   }
 
   async function mount(el: HTMLElement) {
     if (cat === el) return;
     cat = el;
-    base = el.dataset.base || '/';
-    if (!base.endsWith('/')) base += '/';
-    if (reduced()) {
-      el.innerHTML = STATIC;
-      return;
-    }
+    const layer = el.querySelector<HTMLElement>('[data-cat-animation]');
+    animationLayer = layer;
+    if (!layer) return;
     try {
       lottie ??= (await import('lottie-web/build/player/lottie_light')).default;
     } catch {
-      el.innerHTML = STATIC;
+      el.setAttribute('data-cat-ready', '');
       return;
     }
     if (cat !== el) return;
-    load(el, false);
-    // Warm the cache so a theme switch swaps cats without a gap.
-    const other = animPath.endsWith('cat-light.json') ? 'cat-dark.json' : 'cat-light.json';
-    fetch(`${base}${other}`).catch(() => {});
+    load(layer, !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
 
   function init() {
@@ -195,7 +193,7 @@
     );
     // Swap to the other cat when the theme changes.
     new MutationObserver(() => {
-      if (cat && anim && themePath() !== animPath) load(cat, true);
+      if (animationLayer && anim && currentTheme() !== animTheme) load(animationLayer);
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     document.addEventListener('astro:page-load', init);
   }

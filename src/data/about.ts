@@ -1,6 +1,5 @@
 export const experience = [
   {
-    hash: 'a1c0e24',
     role: 'Full Stack Developer',
     focus: 'Business platforms and field apps',
     when: 'Oct 2024 — now',
@@ -8,7 +7,6 @@ export const experience = [
     note: 'Build new workflows and maintain deployed PHP applications, including performance fixes, new reports, and interface improvements.'
   },
   {
-    hash: 'b05e924',
     role: 'Full Stack Developer',
     focus: 'Events and media platforms',
     when: 'May 2024 — Sep 2024',

@@ -1,4 +1,7 @@
 ---
+import TerminalFigure from '../../components/TerminalFigure.astro';
+import { Text } from '@astryxdesign/core/Text';
+import { Button } from '@astryxdesign/core/Button';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { personal, professional, projects } from '../../data/projects';
@@ -21,48 +24,48 @@ const isPersonal = index >= professional.length;
 ---
 
 <Layout title={project.title} description={project.tagline}>
-  <div class="wrap">
-    <div class="back">
-      <a href={url(isPersonal ? '/#personal' : '/#work')} aria-label={`Back to ${isPersonal ? 'personal' : 'professional'} projects`}><span class="g">$</span> cd ..</a>
-    </div>
-
-    <header class="phead">
-      <div class="meta">
-        <span class="a">// {project.context.toLowerCase()}</span>
-        <span>{project.kind}</span>
-      </div>
-      <h1 transition:name={`project-title-${project.slug}`}>{project.title}</h1>
-      <p class="sub">{project.tagline}</p>
-      <ul class="chips" aria-label="Tech stack">
-        {project.stack.map((s) => <li class="chip">{s}</li>)}
+  <article class="wrap project-page">
+    <header class="hero project-hero">
+      <a class="back" href={url(isPersonal ? '/#personal' : '/#work')} data-project-back><span class="chevron" aria-hidden="true"></span> {isPersonal ? 'Personal projects' : 'Professional projects'}</a>
+      <h1>{project.title}</h1>
+      <p class="lead">{project.tagline}</p>
+      <p class="meta">{project.context} · {project.kind}</p>
+      <ul class="stack" aria-label="Tech stack" role="list">
+        {project.stack.map((technology) => <li><Text as="span" className="tech-label">{technology}</Text></li>)}
       </ul>
-      {project.repositories?.length && (
-        <ul class="links" aria-label="Public GitHub repositories" role="list">
-          {project.repositories.map(({ name, label }) => (
-            <li><a href={new URL(name, site.github)}>{label}</a></li>
+      {Boolean(project.repositories?.length) && (
+        <ul class="project-actions project-repos" aria-label="Public GitHub repositories" role="list">
+          {project.repositories?.map(({ name, label }) => (
+            <li><Button href={new URL(name, site.github).href} label={label} variant="secondary" size="lg" /></li>
           ))}
         </ul>
       )}
+      <TerminalFigure figure="exploded" label="An application in layers" />
     </header>
 
-    <div class="shot" transition:name={`project-visual-${project.slug}`}>
-      {
-        project.image ? (
-          <Image
-            src={project.image}
-            width={1280}
-            widths={[320, 640, 960, 1280]}
-            sizes="(max-width: 1080px) 90vw, 952px"
-            format="webp"
-            quality={85}
-            alt={`${project.title} app screenshot`}
-            loading="eager"
-          />
-        ) : (
-          <span class="placeholder" aria-hidden="true">{project.title}</span>
-        )
-      }
-    </div>
+    {
+      project.screenshots?.length ? (
+        <div class="project-shots">
+          {project.screenshots.map(({ image, alt, caption }, i) => (
+            <figure>
+              <div class="shot" transition:name={i === 0 ? `project-visual-${project.slug}` : `project-visual-${project.slug}-${i}`}>
+                <Image
+                  src={image}
+                  width={1280}
+                  widths={[320, 640, 960, 1280]}
+                  sizes="(max-width: 1216px) 90vw, 1088px"
+                  format="webp"
+                  quality={85}
+                  alt={alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                />
+              </div>
+              <figcaption class="shot-caption">{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : null
+    }
 
     {
       project.metrics && (
@@ -78,14 +81,14 @@ const isPersonal = index >= professional.length;
     }
 
     <section>
-      <h2 class="sec-head"><span class="a" aria-hidden="true">//</span> overview</h2>
+      <div class="section-heading"><h2 class="sec-head">Overview</h2><TerminalFigure figure="loupe" label="Magnifier over a document" /></div>
       <div class="body">
         {project.summary.map((p) => <p>{p}</p>)}
       </div>
     </section>
 
     <section>
-      <h2 class="sec-head"><span class="a" aria-hidden="true">//</span> my work</h2>
+      <div class="section-heading"><h2 class="sec-head">My work</h2><TerminalFigure figure="rebuild" label="Software package dependencies" /></div>
       <ul class="bullets">
         {project.highlights.map((h) => <li>{h}</li>)}
       </ul>
@@ -93,10 +96,10 @@ const isPersonal = index >= professional.length;
 
     <a class="next" href={url(`/work/${next.slug}`)}>
       <div>
-        <div class="label">next project</div>
+        <div class="label">Next project</div>
         <div class="ttl">{next.title}</div>
       </div>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
-  </div>
+  </article>
 </Layout>

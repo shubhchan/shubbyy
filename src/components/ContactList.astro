@@ -1,22 +1,20 @@
 ---
 import { site } from '../data/site';
+
+const [emailName, emailDomain] = site.email.split('@');
 ---
 
-<div class="contact-list">
+<dl class="contact-list">
   <div class="row">
-    <span class="cmd">$ mail</span>
-    <a class="val" href={`mailto:${site.email}`}>{site.email}</a>
+    <dt>Email</dt>
+    <dd><a class="val" href={`mailto:${site.email}`}><span>{emailName}@<wbr />{emailDomain}</span><span class="chevron" aria-hidden="true"></span></a></dd>
   </div>
   <div class="row">
-    <span class="cmd">$ open</span>
-    <a class="val" href={site.github} target="_blank" rel="noopener noreferrer">
-      {site.github.replace(/^https?:\/\//, '').replace(/\/$/, '')}
-    </a>
+    <dt>GitHub</dt>
+    <dd><a class="val" href={site.github} target="_blank" rel="noopener noreferrer"><span>{new URL(site.github).pathname.split('/')[1]}</span><span class="chevron" aria-hidden="true"></span></a></dd>
   </div>
   <div class="row">
-    <span class="cmd">$ open</span>
-    <a class="val" href={site.linkedin} target="_blank" rel="noopener noreferrer">
-      {site.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
-    </a>
+    <dt>LinkedIn</dt>
+    <dd><a class="val" href={site.linkedin} target="_blank" rel="noopener noreferrer"><span>{site.name}</span><span class="chevron" aria-hidden="true"></span></a></dd>
   </div>
-</div>
+</dl>

@@ -1,12 +1,13 @@
 ---
-import '@fontsource/commit-mono/400.css';
-import '@fontsource/commit-mono/500.css';
-import '@fontsource/commit-mono/600.css';
 import { ClientRouter } from 'astro:transitions';
+import '@astryxdesign/theme-neutral/fonts.css';
+import '@fontsource-variable/jetbrains-mono';
+import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
+import '@astryxdesign/theme-neutral/theme.css';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Cat from '../components/Cat.astro';
 import Loader from '../components/Loader.astro';
 import { site, url } from '../data/site';
 
@@ -24,13 +25,13 @@ const desc =
 ---
 
 <!doctype html>
-<html lang="en" data-page-entry>
+<html lang="en" dir="ltr" data-astryx-theme="neutral">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={desc} />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#1e1e2e" data-light="#f8f3ec" data-dark="#1e1e2e" />
+    <meta name="theme-color" content="#0e1714" data-light="#eef3e9" data-dark="#0e1714" />
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <title>{pageTitle}</title>
@@ -47,6 +48,7 @@ const desc =
               ? 'dark'
               : 'light';
         function setTheme(doc, value) {
+          doc.documentElement.classList.add('has-script');
           doc.documentElement.setAttribute('data-theme', value);
           var color = doc.querySelector('meta[name="theme-color"]');
           if (color) color.content = color.dataset[value];
@@ -59,7 +61,6 @@ const desc =
           document.addEventListener('astro:before-swap', function (e) {
             var current = document.documentElement.getAttribute('data-theme') || theme;
             setTheme(e.newDocument, current);
-            e.newDocument.documentElement.removeAttribute('data-page-entry');
           });
         }
       })();
@@ -68,16 +69,50 @@ const desc =
   </head>
   <body>
     <Loader />
-    <a class="skip" href="#main">Skip to content</a>
-    <div class="wrap">
-      <Nav />
-    </div>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <Nav />
+      </div>
+    </header>
     <main id="main" tabindex="-1">
       <slot />
     </main>
     <div class="wrap">
       <Footer />
     </div>
-    <Cat />
   </body>
 </html>
+
+<script>
+  import type { TransitionBeforeSwapEvent } from 'astro:transitions/client';
+
+  const mobile = window.matchMedia('(max-width: 640px), (pointer: coarse)');
+  const returnLink = '[data-project-back]';
+
+  document.addEventListener('astro:before-swap', (event) => {
+    const { direction, navigationType, sourceElement, viewTransition, signal } = event as TransitionBeforeSwapEvent;
+
+    if (mobile.matches && (direction === 'back' || sourceElement?.matches(returnLink))) {
+      // Skipping a view transition rejects its ready promise.
+      void viewTransition.ready.catch(() => {});
+      viewTransition.skipTransition();
+    }
+
+    if (navigationType === 'push' && sourceElement?.hasAttribute('data-project-card')) {
+      document.addEventListener('astro:after-swap', () => {
+        // Astro has pushed this entry and saved the list's scroll position.
+        history.replaceState({ ...history.state, projectListBack: true }, '');
+      }, { once: true, signal });
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element && event.target.closest(returnLink);
+    if (!link || history.state?.projectListBack !== true) return;
+
+    event.preventDefault();
+    history.back();
+  }, { capture: true });
+</script>

@@ -1,17 +1,21 @@
 ---
+import TerminalFigure from './TerminalFigure.astro';
+import { Text } from '@astryxdesign/core/Text';
 import { skills } from '../data/about';
 ---
 
-<section>
-  <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> cat ./skills</span><span class="sr-only">Skills</span></h2>
-  <dl class="skills">
-    {
-      skills.map(({ h, items }) => (
-        <div class="row">
-          <dt class="label">{h}</dt>
-          <dd class="items">{items.join(' · ')}</dd>
-        </div>
-      ))
-    }
-  </dl>
+<section class="skills-section">
+  <div class="section-heading"><h2 class="sec-head">Skills</h2><TerminalFigure figure="stack" label="Software call stack" /></div>
+  <div class="skills-panel" data-skills>
+    <div class="skill-options">
+      {skills.map(({ h, items }, index) => (
+        <details class="skill-option" name="portfolio-skills" data-skill={index} open={index === 0}>
+          <summary>{h}</summary>
+          <div class="skill-pills">
+            {items.map((item) => <Text as="span" className="tech-label">{item}</Text>)}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
 </section>

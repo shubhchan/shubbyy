@@ -1,4 +1,5 @@
 ---
+import TerminalFigure from '../components/TerminalFigure.astro';
 import Layout from '../layouts/Layout.astro';
 import Skills from '../components/Skills.astro';
 import { experience, education, spoken } from '../data/about';
@@ -7,9 +8,8 @@ import { site, url } from '../data/site';
 ---
 
 <Layout title="About" description="Shubham Chandok’s experience building web platforms, Flutter apps, and native Android projects.">
-  <div class="wrap">
+  <div class="wrap about-page">
     <header class="hero">
-      <div class="prompt"><span class="g">$</span> whoami</div>
       <h1>{site.name}</h1>
       <div class="lead">
         <p>
@@ -24,25 +24,25 @@ import { site, url } from '../data/site';
           screen that reached 100K+ downloads.
         </p>
       </div>
-      <p class="comment"><span class="a">//</span> speaks {spoken.join(' & ').toLowerCase()}</p>
+      <p class="comment">Languages &middot; {spoken.join(' / ')}</p>
+      <TerminalFigure figure="terminal" label="Command history" />
     </header>
 
     <section>
-      <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> git log --oneline</span><span class="sr-only">Experience</span></h2>
+      <div class="section-heading"><h2 class="sec-head">Experience</h2><TerminalFigure figure="branches" label="Commit history branches" /></div>
       <div class="log">
         {
           experience.map((e) => (
             <div class="entry">
-              <span class="hash" aria-hidden="true">{e.hash}</span>
               <div>
-                <h3 class="role">{e.role}</h3>
-                <div class="co">{e.focus}</div>
-                <div class="links">
+                <h3>{e.role}</h3>
+                <p class="co">{e.focus}</p>
+                <ul class="links" aria-label="Related projects" role="list">
                   {e.projects.map((slug) => {
                     const p = getProject(slug);
-                    return p ? <a href={url(`/work/${p.slug}`)}>{p.title}</a> : null;
+                    return p ? <li><a href={url(`/work/${p.slug}`)}>{p.title}</a></li> : null;
                   })}
-                </div>
+                </ul>
                 {e.note && <p class="note">{e.note}</p>}
               </div>
               <span class="when">{e.when}</span>
@@ -53,13 +53,12 @@ import { site, url } from '../data/site';
     </section>
 
     <section>
-      <h2 class="sec-head"><span aria-hidden="true"><span class="g">$</span> cat ./education</span><span class="sr-only">Education</span></h2>
+      <div class="section-heading"><h2 class="sec-head">Education</h2><TerminalFigure figure="format" label="A source file being formatted" /></div>
       <div class="log">
         <div class="entry">
-          <span class="hash" aria-hidden="true">mca</span>
           <div>
-            <h3 class="role">{education.degree}</h3>
-            <div class="co">{education.school} — {education.score}</div>
+            <h3>{education.degree}</h3>
+            <p class="co">{education.school} — {education.score}</p>
           </div>
           <span class="when">{education.when}</span>
         </div>

@@ -3,8 +3,6 @@ import { site } from '../data/site';
 ---
 
 <footer class="footer">
-  <div class="footline">
-    <span>© {new Date().getFullYear()} {site.name.toLowerCase()}</span>
-    <span>exit 0</span>
-  </div>
+  <p>© {new Date().getFullYear()} {site.name}</p>
+  <button class="motion-toggle" data-motion-toggle type="button" aria-pressed="false" hidden>Pause illustrations</button>
 </footer>

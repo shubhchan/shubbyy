@@ -5,7 +5,7 @@ export const site = {
   github: 'https://github.com/shubhchan/',
   linkedin: 'https://www.linkedin.com/in/shubham-chandiok-4a4446399/',
   nav: [
-    { label: 'work', href: '/#work' },
+    { label: 'work', href: '/#personal' },
     { label: 'about', href: '/about' },
     { label: 'contact', href: '/contact' }
   ]
