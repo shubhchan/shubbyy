@@ -1,12 +1,11 @@
 ---
 import TerminalFigure from '../../components/TerminalFigure.astro';
 import { Text } from '@astryxdesign/core/Text';
-import { Button } from '@astryxdesign/core/Button';
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import { personal, professional, projects } from '../../data/projects';
 import type { Project } from '../../data/projects';
-import { site, url } from '../../data/site';
+import { url } from '../../data/site';
 
 export function getStaticPaths() {
   return projects.map((p) => ({ params: { slug: p.slug }, props: { project: p } }));
@@ -36,16 +35,11 @@ const illustration = project.kind.includes('+')
         <h1 id="project-title">{project.title}</h1>
         <p class="lead">{project.tagline}</p>
         <p class="meta">{project.context} · {project.kind}</p>
-        <ul class="stack" aria-label="Tech stack" role="list">
-          {project.stack.map((technology) => <li><Text as="span" className="tech-label">{technology}</Text></li>)}
-        </ul>
-        {Boolean(project.repositories?.length) && (
-          <ul class="project-actions project-repos" aria-label="Public GitHub repositories" role="list">
-            {project.repositories?.map(({ name, label }) => (
-              <li><Button href={new URL(name, site.github).href} label={label} variant="secondary" size="lg" /></li>
-            ))}
+        {project.stack?.length ? (
+          <ul class="stack" aria-label="Tech stack" role="list">
+            {project.stack.map((technology) => <li><Text as="span" className="tech-label">{technology}</Text></li>)}
           </ul>
-        )}
+        ) : null}
       </section>
       <TerminalFigure {...illustration} />
     </header>
@@ -94,12 +88,14 @@ const illustration = project.kind.includes('+')
       </div>
     </section>
 
-    <section>
-      <header class="section-heading"><h2 class="sec-head">My work</h2><TerminalFigure figure="rebuild" label="Software package dependencies" /></header>
-      <ul class="bullets">
-        {project.highlights.map((h) => <li>{h}</li>)}
-      </ul>
-    </section>
+    {project.highlights?.length ? (
+      <section>
+        <header class="section-heading"><h2 class="sec-head">My work</h2><TerminalFigure figure="rebuild" label="Software package dependencies" /></header>
+        <ul class="bullets">
+          {project.highlights.map((h) => <li>{h}</li>)}
+        </ul>
+      </section>
+    ) : null}
 
     <a class="next" href={url(`/work/${next.slug}`)}>
       <div>

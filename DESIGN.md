@@ -116,7 +116,7 @@ components:
 
 ## Overview
 
-The portfolio opens with Shubham Chandok’s name, his role, and a route into the work. The Calmly dashboard provides the first close look at a project. Warm neutral terminal styling and section-specific Hairline figures carry the visual identity across the portfolio.
+The portfolio opens with Shubham Chandok’s name, his role, and a route into the work. Warm neutral terminal styling and section-specific Hairline figures carry the visual identity across the portfolio.
 
 - JetBrains Mono for page and section headings. Figtree for navigation, labels, reading text, controls, and project titles.
 - Sand and slate surfaces with walnut and tan accents. Burnt orange marks hover, focus, and selected controls.
@@ -124,7 +124,7 @@ The portfolio opens with Shubham Chandok’s name, his role, and a route into th
 
 ## Colors
 
-The shared layout loads the portfolio extension of Astryx Neutral. Its semantic tokens use sand and walnut in light mode, and ink, slate, and tan in dark mode. The accent identifies current navigation, focus, and hover. A fourteen-percent accent wash against the panel marks selected controls and frames the Calmly project. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
+The shared layout loads the portfolio extension of Astryx Neutral. Its semantic tokens use sand and walnut in light mode, and ink, slate, and tan in dark mode. The accent identifies current navigation, focus, and hover. A fourteen-percent accent wash against the panel marks selected controls. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
 
 ## Typography
 
@@ -132,11 +132,11 @@ JetBrains Mono Variable sets page titles and section headings. Figtree sets the 
 
 ## Layout
 
-The shared page wrapper caps at 85rem with fluid gutters. The Home introduction places the name above the role, summary, actions, and terminal figure. The project index opens with the Calmly dashboard screenshot beside its title and metadata. Compact ruled rows follow. About, Contact, architecture, and case-study sections align headings and content in columns at wider widths. At 47.5rem, split sections stack, the terminal figure sits below the Home introduction, and the Calmly screenshot moves above its copy. At 30.625rem, header navigation wraps and architecture nodes stack.
+The shared page wrapper caps at 85rem with fluid gutters. The Home introduction places the name above the role, summary, actions, and terminal figure. The project index uses compact ruled rows with descriptive project titles. About, Contact, architecture, and case-study sections align headings and content in columns at wider widths. At 47.5rem, split sections stack, the terminal figure sits below the Home introduction. At 30.625rem, header navigation wraps and architecture nodes stack.
 
 ## Elevation & Depth
 
-Fine rules separate sections and repeated rows. Surface fills give the brief builder and terminal their own boundaries. The accent wash frames the Calmly screenshot. A tinted surface marks the selected architecture node and brief choice. Show a visible focus outline and honor reduced-motion preferences for route transitions and decorative motion.
+Fine rules separate sections and repeated rows. Surface fills give the brief builder and terminal their own boundaries. A tinted surface marks the selected architecture node and brief choice. Show a visible focus outline and honor reduced-motion preferences for route transitions and decorative motion.
 
 ## Shapes
 
@@ -145,7 +145,7 @@ Use Astryx inner corners for technology labels, element corners for architecture
 ## Components
 
 - **Navigation and actions.** Use route links with an explicit current page, a skip link, and a labeled theme toggle. Use Astryx primary buttons for the primary actions and secondary buttons for supporting actions.
-- **Project index.** The Calmly entry uses the real Today dashboard screenshot. Keep other entries compact and linked to their case-study routes.
+- **Project index.** Use descriptive titles and keep entries compact and linked to their case-study routes. Screenshots must omit product branding.
 - **Architecture.** Pair the How I build heading with the Hairline Hub. The three pressed-state node buttons and the live detail beneath them communicate the architecture.
 - **Hairline illustrations.** Use TerminalFigure for the section-specific Hairline drawings. Larger figures accompany the Home introduction and case-study headers. Compact figures sit beside section headings, and a keyboard accompanies the developer terminal. Figures rest until a visitor interacts with them.
 - **Disclosures.** Skills uses Hairline’s Stack figure and a native accordion. The developer terminal starts closed and uses labeled commands and monospace output. Where supported, disclosure content expands and fades in with reduced-motion support.

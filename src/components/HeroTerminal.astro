@@ -1,20 +1,22 @@
 ---
+import { site } from '../data/site';
+
 const views = [
   {
     label: 'whoami',
     command: 'whoami',
     rows: [
-      ['name', 'Shubham Chandok'],
-      ['role', 'Full-stack & Flutter developer'],
+      ['name', site.name],
+      ['role', site.role],
     ],
   },
   {
     label: 'stack',
     command: 'cat stack.json',
     rows: [
-      ['web', 'React, Astro, TypeScript'],
-      ['backend', 'PHP, Laravel, CodeIgniter'],
-      ['mobile', 'Flutter, React Native, Android'],
+      ['web', 'React, TypeScript'],
+      ['API', 'FastAPI, Python'],
+      ['data', 'PostgreSQL, MongoDB'],
     ],
   },
 ];

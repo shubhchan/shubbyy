@@ -16,24 +16,14 @@ import { site } from '../data/site';
     <header class="hero home-hero">
       <h1>{site.name}</h1>
       <section class="hero-copy" aria-label="Introduction">
-        <p class="lead"><strong class="hero-role">Full-stack &amp; Flutter developer</strong> I build payroll, billing, and publishing tools alongside offline-first apps and Android launchers.</p>
+        <p class="lead"><strong class="hero-role">{site.role}</strong> I build white-label CRM products with React and FastAPI, including WhatsApp chatbots and AI auto-responders.</p>
         <p class="hero-actions">
-          <Button href="#personal" label="Browse projects" variant="primary" size="lg" />
+          <Button href="#work" label="Browse projects" variant="primary" size="lg" />
           <Button href="#contact" label="Get in touch" variant="secondary" size="lg" />
         </p>
       </section>
       <TerminalFigure figure="terminal" label="Terminal command history" />
     </header>
-
-    <section id="personal" class="split" aria-labelledby="personal-heading">
-      <header class="section-heading">
-        <h2 id="personal-heading" class="sec-head">Personal projects</h2>
-        <TerminalFigure figure="phone" label="Layers of a mobile device" />
-      </header>
-      <ul class="work" role="list">
-        {personal.map((project) => <ProjectCard project={project} />)}
-      </ul>
-    </section>
 
     <section id="work" class="split" aria-labelledby="work-heading">
       <header class="section-heading">
@@ -42,6 +32,16 @@ import { site } from '../data/site';
       </header>
       <ul class="work" role="list">
         {professional.map((project) => <ProjectCard project={project} />)}
+      </ul>
+    </section>
+
+    <section id="personal" class="split" aria-labelledby="personal-heading">
+      <header class="section-heading">
+        <h2 id="personal-heading" class="sec-head">Personal projects</h2>
+        <TerminalFigure figure="phone" label="Layers of a mobile device" />
+      </header>
+      <ul class="work" role="list">
+        {personal.map((project) => <ProjectCard project={project} />)}
       </ul>
     </section>
 

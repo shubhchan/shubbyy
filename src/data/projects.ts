@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import calmlyToday from '../assets/projects/calmly-today.png';
 
 export interface Metric {
   value: string;
@@ -15,12 +14,10 @@ export interface Project {
   context: string;
   tagline: string;
   summary: string[];
-  highlights: string[];
-  stack: string[];
+  highlights?: string[];
+  stack?: string[];
   metrics?: Metric[];
   featured?: boolean;
-  /** Public repositories under the portfolio owner's GitHub account. */
-  repositories?: { name: string; label: string }[];
   /** The first screenshot also serves as the project thumbnail. */
   screenshots?: { image: ImageMetadata; alt: string; caption: string }[];
 }
@@ -30,14 +27,77 @@ const PERSONAL = 'Personal project';
 
 export const projects: Project[] = [
   {
-    slug: 'calmly',
-    title: 'Calmly',
+    slug: 'legal-practice-platform',
+    title: 'Legal Practice Platform',
+    kind: 'Legal SaaS',
+    context: PROFESSIONAL,
+    tagline: 'A multi-tenant workspace for law firms to manage cases, hearings, and documents.',
+    summary: [
+      'I work on a legal practice platform that brings client records, matters, hearings, tasks, and documents into one workspace for each firm.'
+    ],
+    highlights: [
+      'Client and matter management with hearing history',
+      'Task tracking and document workflows',
+      'Firm-level access controls and audit history'
+    ],
+    stack: ['React', 'FastAPI', 'Python', 'PostgreSQL']
+  },
+  {
+    slug: 'hospital-quality-platform',
+    title: 'Hospital Quality & Compliance Platform',
+    kind: 'Healthcare SaaS',
+    context: PROFESSIONAL,
+    tagline: 'A hospital quality and compliance platform for audits, documents, and follow-up tasks.',
+    summary: [
+      'I work on a multi-tenant platform that helps hospital quality teams manage audits, controlled documents, and follow-up tasks.'
+    ],
+    highlights: [
+      'Audit workflows, reporting, and task tracking',
+      'Document authoring and approval workflows',
+      'Administration for platform, reseller, and hospital teams'
+    ],
+    stack: ['React', 'TypeScript', 'FastAPI', 'Python', 'PostgreSQL']
+  },
+  {
+    slug: 'sports-academy-crm',
+    title: 'Sports Academy CRM',
+    kind: 'SaaS CRM + Mobile',
+    context: PROFESSIONAL,
+    tagline: 'A SaaS CRM with a companion mobile app for sports academies.',
+    summary: [
+      'I work on a multi-tenant CRM for sports academies and its companion mobile app. The web platform covers enquiries, memberships, attendance, and billing across academy branches.'
+    ],
+    highlights: [
+      'Enquiry follow-up, admissions, and memberships',
+      'Branch, program, and attendance management',
+      'Invoicing, payments, and financial reports'
+    ],
+    stack: ['PHP', 'CodeIgniter']
+  },
+  {
+    slug: 'whatsapp-crm',
+    title: 'WhatsApp CRM & AI Automation',
+    kind: 'SaaS CRM',
+    context: PROFESSIONAL,
+    tagline: 'A WhatsApp chatbot and AI auto-responder for customer conversations.',
+    summary: [
+      'I built a WhatsApp chatbot and AI auto-responder for my company’s CRM. They help the team respond to customer messages through WhatsApp.'
+    ],
+    highlights: [
+      'Built the chatbot for WhatsApp conversations',
+      'Added AI-generated automatic replies to the CRM'
+    ],
+    stack: ['WhatsApp', 'AI automation']
+  },
+  {
+    slug: 'offline-journaling-app',
+    title: 'Offline Journaling App',
     kind: 'Mobile + PWA',
     context: PERSONAL,
     featured: true,
     tagline: 'Offline-first journaling with a block editor, guided exercises, and weekly reflections.',
     summary: [
-      'Calmly brings journaling and wellbeing tools into one app. It runs on mobile and as an installable web app, with local storage so entries can be written offline.',
+      'The app brings journaling and wellbeing tools into one app. It runs on mobile and as an installable web app, with local storage so entries can be written offline.',
       'I built the journal editor, the guided exercises, and the weekly review. Entries can combine writing, recordings, sketches, and photos.'
     ],
     highlights: [
@@ -47,14 +107,10 @@ export const projects: Project[] = [
       'Local persistence with WatermelonDB and SQLite',
       'Installable web app with deep links'
     ],
-    stack: ['React Native', 'Expo', 'TypeScript', 'WatermelonDB', 'SQLite'],
-    repositories: [{ name: 'calmly', label: 'Calmly on GitHub' }],
-    screenshots: [
-      { image: calmlyToday, alt: 'Calmly dashboard with a guided breathing exercise and journal navigation', caption: 'Today dashboard' }
-    ]
+    stack: ['React Native', 'Expo', 'TypeScript', 'WatermelonDB', 'SQLite']
   },
   {
-    slug: 'rhl-profiles',
+    slug: 'enterprise-content-portal',
     title: 'Enterprise CMS & Dealer Portal',
     kind: 'Web portal + CMS',
     context: PROFESSIONAL,
@@ -74,33 +130,33 @@ export const projects: Project[] = [
   },
   {
     slug: 'hrms',
-    title: 'HRMS Platform',
-    kind: 'Web + Mobile',
+    title: 'Workforce Management SaaS',
+    kind: 'SaaS HRMS + Mobile',
     context: PROFESSIONAL,
     featured: true,
-    tagline: 'Attendance, leave, and payroll in a web portal and Flutter app.',
+    tagline: 'SaaS HRMS for construction companies and hospitals with changing shifts and work sites.',
     summary: [
-      'The HR platform connects employees’ mobile check-ins to the work-hour records, shift schedules, and payroll that HR teams manage in the web portal.',
+      'I work on an HR platform designed primarily for construction companies and hospitals, where teams can change shifts or work sites at short notice. It connects mobile check-ins to the schedules, work-hour records, and payroll that HR teams manage in the web portal.',
       'Employees can clock in at approved locations, request leave, and view their shifts and payslips from the Flutter app.'
     ],
     highlights: [
       'Face-recognition attendance with location checks at designated sites',
       'Work-hour tracking, payroll processing, and payslip generation',
       'Leave approvals and workflows for advances, training, and travel',
-      'Shift rosters, CSV imports, and role-based reporting',
+      'Shift rosters that can be updated at short notice, CSV imports, and role-based reporting',
       'Flutter app for check-ins, leave requests, notices, and employee documents'
     ],
     stack: ['PHP', 'Python', 'Flutter', 'Dart']
   },
   {
-    slug: 'doortodoor',
-    title: 'DoorToDoor',
+    slug: 'field-billing-platform',
+    title: 'Field Billing & Collections Platform',
     kind: 'Web + Mobile',
     context: PROFESSIONAL,
     featured: true,
     tagline: 'Field billing and payment collection, with on-site printing and central reporting.',
     summary: [
-      'DoorToDoor connects the office’s billing records with the work field agents do on their rounds. Agents can register customers, generate bills, and record payments from the Flutter app.',
+      'The platform connects the office’s billing records with the work field agents do on their rounds. Agents can register customers, generate bills, and record payments from the Flutter app.',
       'The web portal tracks monthly billing, customer payment history, and collections by employee as field records sync back to the office.'
     ],
     highlights: [
@@ -112,8 +168,8 @@ export const projects: Project[] = [
     stack: ['CodeIgniter 3', 'Flutter']
   },
   {
-    slug: 'aitd-library',
-    title: 'AITD Library',
+    slug: 'library-management-system',
+    title: 'Library Management System',
     kind: 'Web',
     context: PROFESSIONAL,
     featured: true,
@@ -136,15 +192,15 @@ export const projects: Project[] = [
     stack: ['CodeIgniter 4.6']
   },
   {
-    slug: 'ruthless-launcher',
-    title: 'Ruthless Launcher',
+    slug: 'android-home-screen-launcher',
+    title: 'Android Home Screen Launcher',
     kind: 'Android',
     context: PERSONAL,
     featured: true,
     tagline: 'A customizable Android home screen with icon packs, gestures, and app privacy controls.',
     metrics: [{ value: '100K+', label: 'Play Store downloads' }],
     summary: [
-      'I developed and maintained Ruthless Launcher, an Android home-screen replacement built on Amir Zaidi’s AOSP-based launcher work. It reached more than 100,000 downloads on Google Play.',
+      'I developed and maintained a customizable Android home-screen replacement built on AOSP Launcher3. It reached more than 100,000 downloads on Google Play.',
       'My launcher work also includes experimenting with Launcher3 variants, working on icon loading, and maintaining the app’s community translation resources.'
     ],
     highlights: [
@@ -154,12 +210,7 @@ export const projects: Project[] = [
       'Launcher3 experiments and Java-based icon-loading work',
       'Android string resources maintained with community translators'
     ],
-    stack: ['Android SDK', 'Java', 'AOSP Launcher3'],
-    repositories: [
-      { name: 'Ruthless-Translation', label: 'Ruthless translations on GitHub' },
-      { name: 'Launcher3', label: 'Launcher3 fork on GitHub' },
-      { name: 'iconloder', label: 'Icon loader on GitHub' }
-    ]
+    stack: ['Android SDK', 'Java', 'AOSP Launcher3']
   },
   {
     slug: 'task-expense-tracker',
@@ -177,12 +228,11 @@ export const projects: Project[] = [
       'Category spending charts, budget totals, and undo for swipe-to-delete',
       'Handwritten data adapters and tests for offline storage, sync, and state transitions'
     ],
-    stack: ['Flutter', 'Dart', 'Hive CE', 'Provider', 'Dio'],
-    repositories: [{ name: 'task_vnr', label: 'Task tracker on GitHub' }]
+    stack: ['Flutter', 'Dart', 'Hive CE', 'Provider', 'Dio']
   },
   {
-    slug: 'facehr',
-    title: 'FaceHR',
+    slug: 'field-attendance-platform',
+    title: 'Field Attendance Platform',
     kind: 'Web + Mobile',
     context: PROFESSIONAL,
     tagline: 'A field attendance app and review dashboard for daily-wage teams.',
@@ -198,7 +248,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'smart-city',
-    title: 'Smart City App',
+    title: 'Municipal Inspection App',
     kind: 'Mobile',
     context: PROFESSIONAL,
     tagline: 'Track public restroom conditions with geotagged photos and follow-up reports.',
@@ -215,7 +265,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'crm-modules',
-    title: 'CRM & Employee Modules',
+    title: 'Customer Support & Employee Records Portal',
     kind: 'Web',
     context: PROFESSIONAL,
     tagline: 'Support ticketing, WhatsApp Business integration, and employee records.',
@@ -230,13 +280,13 @@ export const projects: Project[] = [
     stack: ['Core PHP', 'WhatsApp Business API']
   },
   {
-    slug: 'utsavhaat',
-    title: 'UtsavHaat',
+    slug: 'media-publishing-platform',
+    title: 'Media Publishing Platform',
     kind: 'Web + Mobile',
     context: PROFESSIONAL,
     tagline: 'Media publishing improvements across the web platform and Flutter app.',
     summary: [
-      'I maintained UtsavHaat’s web platform and Flutter app, focusing on the flows people use to upload videos and assemble photo collages. I also fixed older issues in the app and its backend integration.'
+      'I maintained the web platform and Flutter app, focusing on the flows people use to upload videos and assemble photo collages. I also fixed older issues in the app and its backend integration.'
     ],
     highlights: [
       'Video and vlog uploads',
@@ -246,13 +296,13 @@ export const projects: Project[] = [
     stack: ['Laravel 12', 'Flutter']
   },
   {
-    slug: 'iconevents',
-    title: 'IconEvents',
+    slug: 'event-operations-platform',
+    title: 'Event Operations Platform',
     kind: 'Web + Mobile',
     context: PROFESSIONAL,
     tagline: 'Event management and media workflows across a web portal and Flutter app.',
     summary: [
-      'I extended IconEvents with new modules and updated the workflows for publishing event media. I also maintained the web and mobile features used to manage and interact with events.'
+      'I added modules to the platform and updated the workflows for publishing event media. I also maintained the web and mobile features used to manage and interact with events.'
     ],
     highlights: [
       'New modules and fixes across the event platform',
@@ -263,7 +313,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bakery-management',
-    title: 'Bakery Management',
+    title: 'Bakery Operations App',
     kind: 'Mobile + Web',
     context: PERSONAL,
     tagline: 'Inventory, orders, and billing for bakeries in one Flutter app.',
@@ -280,7 +330,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'invoice-generator',
-    title: 'Invoice Generator',
+    title: 'GST Invoicing App',
     kind: 'Mobile',
     context: PERSONAL,
     tagline: 'A mobile tool for generating GST invoices as shareable, print-ready PDFs.',
@@ -296,7 +346,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'widget-app',
-    title: 'Home Screen Widgets',
+    title: 'Home Screen Customization App',
     kind: 'Mobile',
     context: PERSONAL,
     tagline: 'Customizable widgets that put app shortcuts and actions on the home screen.',

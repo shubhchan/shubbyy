@@ -18,7 +18,7 @@ import TerminalFigure from './TerminalFigure.astro';
           </svg>
         </div>
         <div class="sys-node-title">Interface</div>
-        <div class="sys-node-sub">React · Astro · Flutter</div>
+        <div class="sys-node-sub">React · TypeScript</div>
       </button>
 
       <button class="sys-node" type="button" data-sys-node="api" aria-pressed="false">
@@ -29,7 +29,7 @@ import TerminalFigure from './TerminalFigure.astro';
           </svg>
         </div>
         <div class="sys-node-title">APIs</div>
-        <div class="sys-node-sub">PHP · Python · REST</div>
+        <div class="sys-node-sub">FastAPI · Python</div>
       </button>
 
       <button class="sys-node" type="button" data-sys-node="data" aria-pressed="false">
@@ -41,19 +41,19 @@ import TerminalFigure from './TerminalFigure.astro';
           </svg>
         </div>
         <div class="sys-node-title">Data &amp; sync</div>
-        <div class="sys-node-sub">PostgreSQL · MySQL · SQLite</div>
+        <div class="sys-node-sub">PostgreSQL · MongoDB</div>
       </button>
     </div>
 
-    <p class="sys-detail" data-sys-detail aria-live="polite">I use React for web portals and Flutter for apps that field teams use to log attendance and collect payments.</p>
+    <p class="sys-detail" data-sys-detail aria-live="polite">I build React interfaces for CRM workflows and white-label products.</p>
   </div>
 </section>
 
 <script>
   const DETAILS: Record<string, string> = {
-    client: 'I use React for web portals and Flutter for apps that field teams use to log attendance and collect payments.',
-    api: 'PHP services handle payroll and billing workflows and give content editors a way to publish updates.',
-    data: 'DoorToDoor syncs field collections to the office. Calmly keeps journal entries on the device.',
+    client: 'I build React interfaces for CRM workflows and white-label products.',
+    api: 'I build Python APIs with FastAPI and integrate messaging and automation into CRM workflows.',
+    data: 'I work with PostgreSQL for relational data and MongoDB for document data.',
   };
 
   function mountSystemDiagram() {
