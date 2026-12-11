@@ -18,8 +18,7 @@ export const experience = [
 export const education = {
   degree: 'Master of Computer Applications (MCA)',
   school: 'IGNOU',
-  when: 'Aug 2023',
-  score: '64%'
+  when: 'Aug 2023'
 };
 
 export const skills = [
