@@ -296,24 +296,28 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .about-section > .hero .terminal-figure { grid-column: 1; grid-row: auto; }
   .about-section .hero-copy, .about-section .hero .comment { grid-column: 1 / -1; grid-row: auto; }
 }
-@media (max-width: 30.625rem) {
+@media (max-width: 40rem) {
+  html { scroll-padding-top: var(--spacing-12); }
   .nav {
-    --cat-size: clamp(3.75rem, calc(28.57vw - 1.96rem), 5rem);
-    --cat-eye-from-bottom: calc(var(--cat-size) * 25 / 26 * .372);
+    --cat-size: 3.25rem;
     position: relative;
-    grid-template-columns: minmax(0, 1fr) auto auto var(--cat-size);
-    grid-template-areas: "brand menu theme cat";
-    gap: 0 var(--spacing-1);
-    min-block-size: calc(var(--cat-size) * 25 / 26 + .0625rem);
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas: "brand menu theme";
+    gap: 0 var(--spacing-2);
+    min-block-size: calc(var(--spacing-11) + var(--spacing-2));
   }
   .nav .brand {
-    margin-block-end: calc(var(--cat-eye-from-bottom) - .5em);
+    align-self: center;
+    margin-block-end: 0;
     font-size: .9rem;
     line-height: 1;
   }
-  .nav .theme-toggle, .mobile-nav {
-    align-self: end;
-    margin-block-end: calc(var(--cat-eye-from-bottom) - var(--spacing-11) / 2);
+  .nav > .cat {
+    position: fixed;
+    inset: auto max(var(--spacing-page-gutter), env(safe-area-inset-right)) env(safe-area-inset-bottom) auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .nav > .cat:has(svg) { animation: cat-arrival 320ms ease-out; }
   }
   .navlinks { display: none; }
   .mobile-nav { display: block; grid-area: menu; }
@@ -349,6 +353,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     text-transform: capitalize;
   }
   .mobile-nav a[aria-current], .mobile-nav a:hover { color: var(--active); background: var(--active-bg); }
+}
+@media (max-width: 30.625rem) {
   .sys-nodes { grid-template-columns: minmax(0, 1fr); }
   .log .entry { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-1); }
   .work .row:not(.featured) { column-gap: var(--spacing-2); }
@@ -388,4 +394,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 @keyframes disclosure-entry {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+@keyframes cat-arrival {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
