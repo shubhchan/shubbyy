@@ -2,28 +2,28 @@
 name: shubbyy.com
 description: Shubham Chandok’s developer portfolio
 colors:
-  light-canvas: "#eae0d5"
-  dark-canvas: "#0a0908"
-  light-surface: "#f5efe8"
-  dark-surface: "#22333b"
-  light-muted: "#e0d1c0"
-  dark-muted: "#19252b"
-  light-ink: "#0a0908"
-  dark-ink: "#eae0d5"
-  light-secondary: "#5e503f"
-  dark-secondary: "#d1bfae"
-  light-rule: "#c8b7a6"
-  dark-rule: "#49606a"
-  light-action: "#5e503f"
-  dark-action: "#c6ac8f"
-  light-on-action: "#eae0d5"
-  dark-on-action: "#0a0908"
-  light-accent: "#5e503f"
-  dark-accent: "#c6ac8f"
+  light-canvas: "#fefae0"
+  dark-canvas: "#23291d"
+  light-surface: "#fffdf0"
+  dark-surface: "#32382a"
+  light-muted: "#e9edc9"
+  dark-muted: "#2b3124"
+  light-ink: "#2b3023"
+  dark-ink: "#fefae0"
+  light-secondary: "#515842"
+  dark-secondary: "#ccd5ae"
+  light-rule: "#b5b58f"
+  dark-rule: "#62694f"
+  light-action: "#4c593b"
+  dark-action: "#ccd5ae"
+  light-on-action: "#fefae0"
+  dark-on-action: "#23291d"
+  light-accent: "#4c593b"
+  dark-accent: "#ccd5ae"
   light-action-secondary: "#0000000f"
-  light-accent-wash: "color-mix(in srgb, #5e503f 14%, #f5efe8)"
+  light-accent-wash: "color-mix(in srgb, #4c593b 14%, #fffdf0)"
   dark-action-secondary: "#ffffff1a"
-  dark-accent-wash: "color-mix(in srgb, #c6ac8f 14%, #22333b)"
+  dark-accent-wash: "color-mix(in srgb, #ccd5ae 14%, #32382a)"
 typography:
   display:
     fontFamily: "\"JetBrains Mono Variable\", ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
@@ -119,12 +119,12 @@ components:
 The portfolio opens with Shubham Chandok’s name, his role, and a route into the work. Warm neutral terminal styling and section-specific Hairline figures carry the visual identity across the portfolio.
 
 - JetBrains Mono for page and section headings. Figtree for navigation, labels, reading text, controls, and project titles.
-- Sand and slate surfaces with walnut and tan accents. Burnt orange marks hover, focus, and selected controls.
+- Cream and deep olive surfaces pair with sage controls and tan interaction highlights.
 - Real product imagery, ruled project rows, and Hairline illustrations matched to each section.
 
 ## Colors
 
-The shared layout loads the portfolio extension of Astryx Neutral. Its semantic tokens use sand and walnut in light mode, and ink, slate, and tan in dark mode. The accent identifies current navigation, focus, and hover. A fourteen-percent accent wash against the panel marks selected controls. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
+The shared layout loads the portfolio extension of Astryx Neutral. Its semantic tokens use cream and olive in light mode, and deep olive and sage in dark mode. Warm tan identifies current navigation, focus, and hover. A subtle accent wash marks selected controls. Primary actions use the accent fill and contrasting action text. Use the visitor’s system theme on first visit and carry their chosen theme across route changes.
 
 ## Typography
 

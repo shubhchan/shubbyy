@@ -238,7 +238,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   --hairline-plate: var(--paper);
   --hairline-hi: var(--signal);
   --hairline-mid: var(--secondary);
-  --hairline-edge: var(--secondary);
+  --hairline-edge: var(--color-portfolio-illustration-edge);
   --hairline-lo: var(--rule);
 }
 .terminal-figure:empty { display: none; }

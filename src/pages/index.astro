@@ -7,7 +7,7 @@ import ProjectCard from '../components/ProjectCard.astro';
 import ContactList from '../components/ContactList.astro';
 import About from '../components/About.astro';
 import ScopeBuilder from '../components/ScopeBuilder.astro';
-import { professional, personal } from '../data/projects';
+import { personal } from '../data/projects';
 import { site } from '../data/site';
 ---
 
@@ -25,6 +25,7 @@ import { site } from '../data/site';
       <TerminalFigure figure="terminal" label="Terminal command history" />
     </header>
 
+    {/*
     <section id="work" class="split" aria-labelledby="work-heading">
       <header class="section-heading">
         <h2 id="work-heading" class="sec-head">Professional projects</h2>
@@ -34,6 +35,7 @@ import { site } from '../data/site';
         {professional.map((project) => <ProjectCard project={project} />)}
       </ul>
     </section>
+    */}
 
     <section id="personal" class="split" aria-labelledby="personal-heading">
       <header class="section-heading">
