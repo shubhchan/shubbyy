@@ -74,7 +74,7 @@ rounded:
   full: "9999px"
 spacing:
   gutter: "clamp(1rem, 4vw, 4rem)"
-  section: "clamp(3rem, 6vw, 5.3rem)"
+  section: "clamp(var(--spacing-5), 3.5vw, var(--spacing-12))"
   spacing-1: ".25rem"
   spacing-2: ".5rem"
 components:
@@ -88,8 +88,6 @@ components:
     textColor: "{colors.light-ink}"
     rounded: "{rounded.element}"
     height: "2.75rem"
-  search-field:
-    rounded: "{rounded.element}"
   navigation-link:
     textColor: "{colors.light-secondary}"
     height: "2.75rem"
@@ -134,7 +132,7 @@ JetBrains Mono Variable sets page titles and section headings. Figtree sets the 
 
 ## Layout
 
-The shared page wrapper caps at 1360px with fluid gutters. The Home introduction places the name, role, summary, and actions beside the terminal figure. The project index pairs a section heading with search, then places the Calmly dashboard screenshot beside its title and metadata. Compact ruled rows follow. About, Contact, architecture, and case-study sections align headings and content in columns at wider widths. At 760px, split sections stack and the Calmly screenshot moves above its copy. At 490px, header navigation wraps onto a second row, and architecture nodes, compact project entries, and contact rows stack.
+The shared page wrapper caps at 85rem with fluid gutters. The Home introduction places the name above the role, summary, actions, and terminal figure. The project index opens with the Calmly dashboard screenshot beside its title and metadata. Compact ruled rows follow. About, Contact, architecture, and case-study sections align headings and content in columns at wider widths. At 47.5rem, split sections stack, the terminal figure sits below the Home introduction, and the Calmly screenshot moves above its copy. At 30.625rem, header navigation wraps and architecture nodes stack.
 
 ## Elevation & Depth
 
@@ -147,10 +145,10 @@ Use Astryx inner corners for technology labels, element corners for architecture
 ## Components
 
 - **Navigation and actions.** Use route links with an explicit current page, a skip link, and a labeled theme toggle. Use Astryx primary buttons for the primary actions and secondary buttons for supporting actions.
-- **Project index.** The Calmly entry uses the real Today dashboard screenshot. Keep other entries compact and linked to their case-study routes. Use the labeled Astryx search field, a clear button, result-count feedback, and per-group empty states.
+- **Project index.** The Calmly entry uses the real Today dashboard screenshot. Keep other entries compact and linked to their case-study routes.
 - **Architecture.** Pair the How I build heading with the Hairline Hub. The three pressed-state node buttons and the live detail beneath them communicate the architecture.
 - **Hairline illustrations.** Use TerminalFigure for the section-specific Hairline drawings. Larger figures accompany the Home introduction and case-study headers. Compact figures sit beside section headings, and a keyboard accompanies the developer terminal. Figures autoplay in the viewport while the document is visible. The footer’s Pause illustrations control applies across routes and saves the visitor’s choice. Reduced-motion preferences keep the drawings still and hide the pause control.
-- **Developer terminal.** Keep the terminal in a closed disclosure with labeled tabs and monospace output.
+- **Disclosures.** Skills uses Hairline’s Stack figure and a native accordion. The developer terminal starts closed and uses labeled tabs and monospace output. Where supported, disclosure content expands and fades in with reduced-motion support.
 - **Contact brief.** Group project type and timeline choices with visible pressed states. Update the summary and prefilled email link as choices change.
 
 ## Do's and Don'ts

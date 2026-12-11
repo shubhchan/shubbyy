@@ -1,6 +1,6 @@
 ﻿---
 interface Props {
-  figure: 'terminal' | 'phone' | 'cabinet' | 'hub' | 'stack' | 'keyboard' | 'relay' | 'branches' | 'format' | 'exploded' | 'loupe' | 'rebuild' | 'patch';
+  figure: 'terminal' | 'phone' | 'cabinet' | 'hub' | 'stack' | 'laptop' | 'keyboard' | 'relay' | 'branches' | 'format' | 'exploded' | 'loupe' | 'rebuild' | 'patch';
   label: string;
 }
 
@@ -10,10 +10,10 @@ const { figure, label } = Astro.props;
 <figure class="terminal-figure" data-terminal-figure={figure} data-figure-label={label}></figure>
 
 <script>
-  import { terminal, phone, cabinet, hub, stack, keyboard, relay, branches, format, exploded, loupe, rebuild, patch } from '@lucasmarkes/hairline';
+  import { terminal, phone, cabinet, hub, stack, laptop, keyboard, relay, branches, format, exploded, loupe, rebuild, patch } from '@lucasmarkes/hairline';
   import type { Figure } from '@lucasmarkes/hairline';
 
-  const drawings = { terminal, phone, cabinet, hub, stack, keyboard, relay, branches, format, exploded, loupe, rebuild, patch };
+  const drawings = { terminal, phone, cabinet, hub, stack, laptop, keyboard, relay, branches, format, exploded, loupe, rebuild, patch };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   interface FigureState {
     drawing: Figure;

@@ -1,21 +1,36 @@
 ---
 import TerminalFigure from './TerminalFigure.astro';
+import HeroTerminal from './HeroTerminal.astro';
 import { Text } from '@astryxdesign/core/Text';
 import { skills } from '../data/about';
 ---
 
-<section class="skills-section">
-  <div class="section-heading"><h2 class="sec-head">Skills</h2><TerminalFigure figure="stack" label="Software call stack" /></div>
-  <div class="skills-panel" data-skills>
-    <div class="skill-options">
-      {skills.map(({ h, items }, index) => (
-        <details class="skill-option" name="portfolio-skills" data-skill={index} open={index === 0}>
-          <summary>{h}</summary>
-          <div class="skill-pills">
-            {items.map((item) => <Text as="span" className="tech-label">{item}</Text>)}
-          </div>
+<section class="skills-section" aria-labelledby="skills-heading">
+  <header class="section-heading">
+    <h3 id="skills-heading" class="sec-head">Skills</h3>
+    <TerminalFigure figure="stack" label="Software call stack" />
+  </header>
+  <ul class="skill-options" role="list">
+    {skills.map(({ title, items }, index) => (
+      <li>
+        <details class="disclosure" name="portfolio-skills" open={index === 0}>
+          <summary>{title}</summary>
+          <ul class="skill-pills" role="list">
+            {items.map((item) => (
+              <li><Text type="label" color="secondary" className="tech-label">{item}</Text></li>
+            ))}
+          </ul>
         </details>
-      ))}
-    </div>
-  </div>
+      </li>
+    ))}
+    <li>
+      <details class="disclosure terminal-drawer">
+        <summary>Developer terminal</summary>
+        <aside class="terminal-drawer-content" aria-label="Developer terminal controls">
+          <HeroTerminal />
+          <TerminalFigure figure="keyboard" label="Terminal keyboard" />
+        </aside>
+      </details>
+    </li>
+  </ul>
 </section>

@@ -6,8 +6,8 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/shubham-chandiok-4a4446399/',
   nav: [
     { label: 'work', href: '/#personal' },
-    { label: 'about', href: '/about' },
-    { label: 'contact', href: '/contact' }
+    { label: 'about', href: '/#about' },
+    { label: 'contact', href: '/#contact' }
   ]
 };
 

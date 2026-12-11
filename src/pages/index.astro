@@ -1,128 +1,64 @@
 ---
 import TerminalFigure from '../components/TerminalFigure.astro';
-import HeroTerminal from '../components/HeroTerminal.astro';
 import { Button } from '@astryxdesign/core/Button';
-import { TextInput } from '@astryxdesign/core/TextInput';
 import SystemDiagram from '../components/SystemDiagram.astro';
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import ContactList from '../components/ContactList.astro';
-import Skills from '../components/Skills.astro';
+import About from '../components/About.astro';
+import ScopeBuilder from '../components/ScopeBuilder.astro';
 import { professional, personal } from '../data/projects';
-import { site, url } from '../data/site';
+import { site } from '../data/site';
 ---
 
 <Layout>
-  <div class="wrap home-page">
+  <article class="wrap home-page">
     <header class="hero home-hero">
-      <div>
-        <h1>{site.name}</h1>
-      </div>
-      <div>
+      <h1>{site.name}</h1>
+      <section class="hero-copy" aria-label="Introduction">
         <p class="lead"><strong class="hero-role">Full-stack &amp; Flutter developer</strong> I build payroll, billing, and publishing tools alongside offline-first apps and Android launchers.</p>
-        <div class="hero-actions">
+        <p class="hero-actions">
           <Button href="#personal" label="Browse projects" variant="primary" size="lg" />
-          <Button href={url('/contact')} label="Get in touch" variant="secondary" size="lg" />
-        </div>
-      </div>
+          <Button href="#contact" label="Get in touch" variant="secondary" size="lg" />
+        </p>
+      </section>
       <TerminalFigure figure="terminal" label="Terminal command history" />
     </header>
 
-    <section id="personal" data-project-group>
-      <div class="work-heading">
-        <div class="section-heading"><h2 class="sec-head">Personal projects</h2><TerminalFigure figure="phone" label="Mobile app layers" /></div>
-        <form class="project-search" role="search" aria-label="Portfolio projects" data-project-search hidden>
-          <TextInput id="project-query" htmlName="q" type="search" label="Search all projects" startIcon="search" placeholder="Name, platform, or technology" size="lg" />
-          <Button type="reset" label="Clear" variant="secondary" size="lg" />
-        </form>
-      </div>
-      <p class="project-search-status" role="status" data-project-status></p>
-      <div class="work personal-work">
+    <section id="personal" class="split" aria-labelledby="personal-heading">
+      <header class="section-heading">
+        <h2 id="personal-heading" class="sec-head">Personal projects</h2>
+        <TerminalFigure figure="phone" label="Layers of a mobile device" />
+      </header>
+      <ul class="work" role="list">
         {personal.map((project) => <ProjectCard project={project} />)}
-      </div>
-      <p class="project-search-empty" data-project-empty hidden>No personal projects match your search.</p>
+      </ul>
     </section>
 
-    <section id="work" data-project-group>
-      <div class="section-heading"><h2 class="sec-head">Professional projects</h2><TerminalFigure figure="cabinet" label="Server cabinet" /></div>
-      <div class="work">
+    <section id="work" class="split" aria-labelledby="work-heading">
+      <header class="section-heading">
+        <h2 id="work-heading" class="sec-head">Professional projects</h2>
+        <TerminalFigure figure="cabinet" label="Server cabinet" />
+      </header>
+      <ul class="work" role="list">
         {professional.map((project) => <ProjectCard project={project} />)}
-      </div>
-      <p class="project-search-empty" data-project-empty hidden>No professional projects match your search.</p>
+      </ul>
     </section>
 
     <SystemDiagram />
 
-    <Skills />
+    <About />
 
-    <details class="terminal-drawer">
-      <summary>Developer terminal</summary>
-      <div class="terminal-drawer-content"><HeroTerminal /><TerminalFigure figure="keyboard" label="Terminal keyboard" /></div>
-    </details>
-
-    <section id="contact" class="split">
-      <div>
-        <h2 class="sec-head">Get in touch</h2>
+    <section id="contact" class="split" aria-labelledby="contact-heading">
+      <header class="section-heading">
+        <h2 id="contact-heading" class="sec-head">Get in touch</h2>
         <TerminalFigure figure="relay" label="Signals through a relay network" />
-        <a class="text-action" href={url('/contact#scope-heading')}>Send a project brief <span class="chevron" aria-hidden="true"></span></a>
-      </div>
+        <p class="contact-intro">Email me about full-time roles, freelance work, or collaborations. A short note about what you’re building and where you need help is enough to get started.</p>
+        <a class="text-action" href="#scope-heading">Send a project brief</a>
+      </header>
       <ContactList />
     </section>
-  </div>
+
+    <ScopeBuilder />
+  </article>
 </Layout>
-
-<script>
-  function mountSearch() {
-    const form = document.querySelector<HTMLFormElement>('[data-project-search]');
-    const input = form?.querySelector('input');
-    const clear = form?.querySelector<HTMLButtonElement>('button[type="reset"]');
-    const status = document.querySelector('[data-project-status]');
-    if (!form?.hidden || !input || !status) return;
-
-    const groups = Array.from(document.querySelectorAll('[data-project-group]'), (group) => ({
-      cards: group.querySelectorAll<HTMLElement>('[data-project-card]'),
-      empty: group.querySelector<HTMLElement>('[data-project-empty]'),
-    }));
-    const number = new Intl.NumberFormat(document.documentElement.lang);
-
-    const render = (query: string) => {
-      const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
-      let total = 0;
-      for (const { cards, empty } of groups) {
-        let matches = 0;
-        for (const card of cards) {
-          card.hidden = !terms.every((term) => card.dataset.searchText?.includes(term));
-          if (!card.hidden) matches++;
-        }
-        if (empty) empty.hidden = matches > 0;
-        total += matches;
-      }
-      if (clear) clear.disabled = !query.length;
-      status.textContent = terms.length ? `${number.format(total)} ${total === 1 ? 'matching project' : 'matching projects'}` : '';
-    };
-
-    const update = () => {
-      const address = new URL(location.href);
-      const query = input.value.trim();
-      if (query) address.searchParams.set('q', query);
-      else address.searchParams.delete('q');
-      if (address.href !== location.href) history.replaceState(history.state, '', address);
-      render(query);
-    };
-
-    input.value = new URLSearchParams(location.search).get('q') ?? '';
-    render(input.value);
-    form.hidden = false;
-    input.addEventListener('input', update);
-    form.addEventListener('submit', (event) => event.preventDefault());
-    form.addEventListener('reset', (event) => {
-      event.preventDefault();
-      input.value = '';
-      update();
-      input.focus();
-    });
-  }
-
-  mountSearch();
-  document.addEventListener('astro:after-swap', mountSearch);
-</script>

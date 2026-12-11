@@ -21,6 +21,11 @@ const orderedProjects = [...professional, ...personal];
 const index = orderedProjects.findIndex((p) => p.slug === project.slug);
 const next = orderedProjects[(index + 1) % orderedProjects.length];
 const isPersonal = index >= professional.length;
+const illustration = project.kind.includes('+')
+  ? { figure: 'exploded', label: 'An application in layers' } as const
+  : ['Mobile', 'Android'].includes(project.kind)
+    ? { figure: 'phone', label: 'Layers of a mobile device' } as const
+    : { figure: 'laptop', label: 'Isometric laptop with a hinged screen' } as const;
 ---
 
 <Layout title={project.title} description={project.tagline}>
@@ -40,7 +45,7 @@ const isPersonal = index >= professional.length;
           ))}
         </ul>
       )}
-      <TerminalFigure figure="exploded" label="An application in layers" />
+      <TerminalFigure {...illustration} />
     </header>
 
     {
@@ -81,14 +86,14 @@ const isPersonal = index >= professional.length;
     }
 
     <section>
-      <div class="section-heading"><h2 class="sec-head">Overview</h2><TerminalFigure figure="loupe" label="Magnifier over a document" /></div>
+      <header class="section-heading"><h2 class="sec-head">Overview</h2><TerminalFigure figure="loupe" label="Magnifier over a document" /></header>
       <div class="body">
         {project.summary.map((p) => <p>{p}</p>)}
       </div>
     </section>
 
     <section>
-      <div class="section-heading"><h2 class="sec-head">My work</h2><TerminalFigure figure="rebuild" label="Software package dependencies" /></div>
+      <header class="section-heading"><h2 class="sec-head">My work</h2><TerminalFigure figure="rebuild" label="Software package dependencies" /></header>
       <ul class="bullets">
         {project.highlights.map((h) => <li>{h}</li>)}
       </ul>

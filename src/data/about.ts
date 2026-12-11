@@ -23,11 +23,12 @@ export const education = {
 };
 
 export const skills = [
-  { h: 'Backend', items: ['PHP', 'Laravel', 'CodeIgniter', 'Python', 'FastAPI'] },
-  { h: 'Frontend', items: ['React', 'TypeScript', 'Astro', 'Tailwind CSS'] },
-  { h: 'Mobile', items: ['Flutter', 'Dart', 'React Native', 'Android SDK', 'Java'] },
-  { h: 'Data', items: ['MySQL', 'PostgreSQL', 'SQLite', 'Firebase', 'Hive CE'] },
-  { h: 'DevOps', items: ['CI/CD', 'Docker', 'AWS', 'Deployment', 'Git'] }
+  { title: 'Backend', items: ['PHP', 'Laravel', 'CodeIgniter', 'Python', 'FastAPI', 'Node.js', 'REST APIs', 'Headless CMS'] },
+  { title: 'Frontend', items: ['React', 'Astro', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Astryx', 'Hairline'] },
+  { title: 'Mobile', items: ['Flutter', 'Dart', 'React Native', 'Expo', 'Android SDK', 'Java', 'AOSP Launcher3', 'Progressive web apps', 'Provider', 'Dio'] },
+  { title: 'Data & offline sync', items: ['MySQL', 'PostgreSQL', 'SQLite', 'Firebase', 'Hive CE', 'WatermelonDB', 'Offline-first sync', 'Data migration'] },
+  { title: 'Device & API integrations', items: ['WhatsApp Business API', 'Geolocation & geofencing', 'Biometric authentication', 'Deep linking', 'PDF generation & printing', 'Media uploads'] },
+  { title: 'Tooling & delivery', items: ['Git', 'CI/CD', 'Docker', 'AWS', 'Deployment', 'Automated testing'] }
 ];
 
 export const spoken = ['Hindi', 'English'];

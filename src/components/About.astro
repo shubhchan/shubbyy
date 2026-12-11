@@ -1,0 +1,67 @@
+---
+import TerminalFigure from './TerminalFigure.astro';
+import Skills from './Skills.astro';
+import { experience, education, spoken } from '../data/about';
+import { getProject } from '../data/projects';
+import { url } from '../data/site';
+---
+
+<section id="about" class="about-section" aria-labelledby="about-heading">
+  <header class="hero">
+    <h2 id="about-heading" class="sec-head">About me</h2>
+    <TerminalFigure figure="laptop" label="Isometric laptop with a hinged screen" />
+    <section class="lead hero-copy" aria-label="Introduction">
+      <p>
+        I'm a full-stack developer working across <b>web platforms, APIs, and mobile apps</b>.
+        I build tools for people who run payroll, collect payments in the field, manage library
+        records, and publish content.
+      </p>
+      <p>
+        I work across PHP, React, and Flutter, from backend workflows to the screens people use every day.
+        In my own projects, I’ve built offline-first tools and maintained
+        <a class="inline-link" href={url('/work/ruthless-launcher')}>Ruthless Launcher</a>, an Android home
+        screen that reached 100K+ downloads.
+      </p>
+    </section>
+    <p class="comment">Languages &middot; {spoken.join(' / ')}</p>
+  </header>
+
+  <section aria-labelledby="experience-heading">
+    <header class="section-heading"><h3 id="experience-heading" class="sec-head">Experience</h3><TerminalFigure figure="branches" label="Commit history branches" /></header>
+    <ul class="log" role="list">
+      {
+        experience.map((e) => (
+          <li class="entry">
+            <article>
+              <h4>{e.role}</h4>
+              <p class="co">{e.focus}</p>
+              <ul class="links" aria-label="Related projects" role="list">
+                {e.projects.map((slug) => {
+                  const p = getProject(slug);
+                  return p ? <li><a href={url(`/work/${p.slug}`)}>{p.title}</a></li> : null;
+                })}
+              </ul>
+              {e.note && <p class="note">{e.note}</p>}
+            </article>
+            <p class="when">{e.when}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="education-heading">
+    <header class="section-heading"><h3 id="education-heading" class="sec-head">Education</h3><TerminalFigure figure="format" label="A source file being formatted" /></header>
+    <ul class="log" role="list">
+      <li class="entry">
+        <hgroup>
+          <h4>{education.degree}</h4>
+          <p class="co">{education.school} — {education.score}</p>
+        </hgroup>
+        <p class="when">{education.when}</p>
+      </li>
+    </ul>
+  </section>
+
+  <Skills />
+</section>

@@ -11,30 +11,28 @@ interface Props {
 const { project } = Astro.props;
 const screenshot = project.screenshots?.[0];
 const featured = project.featured && Boolean(screenshot);
-const searchText = [project.title, project.tagline, project.kind, ...project.stack].join(' ').toLowerCase();
 ---
 
-<a class:list={['row', { featured }]} href={url(`/work/${project.slug}`)} data-project-card data-search-text={searchText}>
-  <div class="copy">
-    <h3>{project.title}</h3>
-    {featured && <p class="tagline">{project.tagline}</p>}
-  </div>
-  <div class="meta">
-    <Text as="span" className="kind">{project.kind}</Text>
-    <span class="chevron" aria-hidden="true"></span>
-  </div>
-  {screenshot && (
-    <div class="thumb" transition:name={`project-visual-${project.slug}`}>
-      <Image
-        src={screenshot.image}
-        width={featured ? 1440 : 192}
-        widths={featured ? [360, 640, 960, 1280, 1440] : [96, 192]}
-        sizes={featured ? '(max-width: 760px) 92vw, (max-width: 1360px) 62vw, 820px' : '96px'}
-        format="webp"
-        alt=""
-        loading={project.slug === 'calmly' ? 'eager' : 'lazy'}
-        decoding="async"
-      />
-    </div>
-  )}
-</a>
+<li>
+  <a class:list={['row', { featured }]} href={url(`/work/${project.slug}`)} data-project-card>
+    <hgroup class="copy">
+      <h3>{project.title}</h3>
+      {featured && <p class="tagline">{project.tagline}</p>}
+    </hgroup>
+    <p class="meta"><Text type="label" color="secondary" className="kind">{project.kind}</Text></p>
+    {screenshot && (
+      <figure class="thumb" transition:name={`project-visual-${project.slug}`}>
+        <Image
+          src={screenshot.image}
+          width={featured ? 1440 : 192}
+          widths={featured ? [360, 640, 960, 1280, 1440] : [96, 192]}
+          sizes={featured ? '(max-width: 47.5rem) 92vw, (max-width: 65rem) 55vw, (max-width: 85rem) 33vw, 28rem' : '96px'}
+          format="webp"
+          alt=""
+          loading={featured ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      </figure>
+    )}
+  </a>
+</li>
