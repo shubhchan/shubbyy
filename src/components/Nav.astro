@@ -2,70 +2,10 @@
 import { site, url } from '../data/site';
 import Cat from './Cat.astro';
 import ThemeToggle from './ThemeToggle.astro';
-
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-// Astro.url.pathname may include the base; strip it so active checks stay simple.
-const raw = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const pathname = base && raw.startsWith(base) ? raw.slice(base.length) || '/' : raw;
-function current(href: string) {
-  if (href === '/#work' && pathname.startsWith('/work/')) return 'location';
-}
 ---
 
 <nav class="nav" aria-label="Primary">
   <a class="brand" href={url('/')} aria-label={`${site.name} home`}>{site.name}</a>
   <Cat />
-  <div class="navlinks" data-home-nav={pathname === '/' ? '' : undefined}>
-    {
-      site.nav.map((item) => (
-        <a href={pathname === '/' && item.href.startsWith('/#') ? item.href.slice(1) : url(item.href)} aria-current={current(item.href)}>
-          <span>{item.label}</span>
-        </a>
-      ))
-    }
-  </div>
-  <details class="mobile-nav" data-home-nav={pathname === '/' ? '' : undefined}>
-    <summary aria-label="Navigation menu">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-        <path d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </summary>
-    <ul role="list">
-      {site.nav.map((item) => (
-        <li><a href={pathname === '/' ? item.href.slice(1) : url(item.href)} aria-current={current(item.href)}>{item.label}</a></li>
-      ))}
-    </ul>
-  </details>
   <ThemeToggle />
 </nav>
-
-<script>
-  function updateCurrentSection() {
-    const hash = location.hash;
-    const section = ['#experience-heading', '#education-heading', '#skills-heading'].includes(hash)
-      ? '#about'
-      : hash === '#scope-heading' ? '#contact' : hash === '#personal' ? '#work' : hash;
-
-    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-home-nav] a')) {
-      if (link.hash === section) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-
-  updateCurrentSection();
-  window.addEventListener('hashchange', updateCurrentSection);
-  document.addEventListener('astro:page-load', updateCurrentSection);
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav[open]');
-    if (menu && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
-    if (event.target.closest('.mobile-nav a')) requestAnimationFrame(updateCurrentSection);
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape') return;
-    const menu = document.querySelector<HTMLDetailsElement>('.mobile-nav[open]');
-    if (!menu) return;
-    menu.open = false;
-    menu.querySelector('summary')?.focus();
-  });
-</script>

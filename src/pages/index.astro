@@ -1,12 +1,10 @@
 ---
-import TerminalFigure from '../components/TerminalFigure.astro';
-import { Button } from '@astryxdesign/core/Button';
-import SystemDiagram from '../components/SystemDiagram.astro';
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import Experience from '../components/Experience.astro';
+import Education from '../components/Education.astro';
+import Skills from '../components/Skills.astro';
 import ContactList from '../components/ContactList.astro';
-import About from '../components/About.astro';
-import ScopeBuilder from '../components/ScopeBuilder.astro';
 import { personal } from '../data/projects';
 import { site } from '../data/site';
 ---
@@ -15,105 +13,30 @@ import { site } from '../data/site';
   <article class="wrap home-page">
     <header class="hero home-hero">
       <h1>{site.name}</h1>
-      <section class="hero-copy" aria-label="Introduction">
-        <p class="lead" data-type-intro><span data-intro-copy><strong class="hero-role">{site.role}</strong><span>I build white-label CRM products with React and FastAPI, including WhatsApp chatbots and AI auto-responders.</span></span></p>
-        <p class="hero-actions">
-          <Button href="#work" label="Browse projects" variant="primary" size="lg" />
-          <Button href="#contact" label="Get in touch" variant="secondary" size="lg" />
-        </p>
-      </section>
-      <TerminalFigure figure="terminal" label="Terminal command history" />
+      <p class="lead">{site.role}</p>
     </header>
 
-    {/*
-    <section id="work" class="split" aria-labelledby="work-heading">
-      <header class="section-heading">
-        <h2 id="work-heading" class="sec-head">Professional projects</h2>
-        <TerminalFigure figure="cabinet" label="Server cabinet" />
-      </header>
-      <ul class="work" role="list">
-        {professional.map((project) => <ProjectCard project={project} />)}
-      </ul>
-    </section>
-    */}
-
-    <section id="personal" class="split" aria-labelledby="personal-heading">
-      <header class="section-heading">
-        <h2 id="personal-heading" class="sec-head">Personal projects</h2>
-        <TerminalFigure figure="phone" label="Layers of a mobile device" />
-      </header>
-      <ul class="work" role="list">
-        {personal.map((project) => <ProjectCard project={project} />)}
+    <section id="personal" class="bento-section" aria-labelledby="personal-heading">
+      <h2 id="personal-heading" class="sec-head">Projects</h2>
+      <ul class="bento-grid" role="list">
+        {personal.map((project, index) => (
+          <ProjectCard
+            project={project}
+            variant={index === 0 ? 'lead' : index < 3 ? 'featured' : 'compact'}
+          />
+        ))}
       </ul>
     </section>
 
-    <SystemDiagram />
+    <Experience />
 
-    <About />
+    <Education />
 
-    <section id="contact" class="split" aria-labelledby="contact-heading">
-      <header class="section-heading">
-        <h2 id="contact-heading" class="sec-head">Get in touch</h2>
-        <TerminalFigure figure="relay" label="Signals through a relay network" />
-        <p class="contact-intro">Email me about full-time roles, freelance work, or collaborations. A short note about what you’re building and where you need help is enough to get started.</p>
-        <a class="text-action" href="#scope-heading">Send a project brief</a>
-      </header>
+    <Skills />
+
+    <section id="contact" class="section-split" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="sec-head">Contact</h2>
       <ContactList />
     </section>
-
-    <ScopeBuilder />
   </article>
 </Layout>
-
-<script>
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let played = false;
-
-  function typeIntroduction() {
-    const intro = document.querySelector<HTMLElement>('[data-type-intro]');
-    const copy = intro?.querySelector<HTMLElement>('[data-intro-copy]');
-    if (!intro || !copy || played || reducedMotion.matches) return;
-    played = true;
-
-    const overlay = copy.cloneNode(true) as HTMLElement;
-    overlay.removeAttribute('data-intro-copy');
-    overlay.className = 'intro-typing';
-    overlay.setAttribute('aria-hidden', 'true');
-
-    const parts = [...overlay.children].map((element) => {
-      const text = element.textContent ?? '';
-      element.textContent = '';
-      return { element, text };
-    });
-
-    intro.append(overlay);
-    let start: number | undefined;
-    const interval = 15;
-    const pause = 140;
-
-    function tick(now: number) {
-      if (!intro.isConnected || reducedMotion.matches) {
-        overlay.remove();
-        return;
-      }
-
-      start ??= now;
-      let elapsed = now - start;
-      let cursorPlaced = false;
-      for (const { element, text } of parts) {
-        const hasCursor = !cursorPlaced && elapsed < text.length * interval + pause;
-        element.toggleAttribute('data-typing-current', hasCursor);
-        cursorPlaced ||= hasCursor;
-        element.textContent = text.slice(0, Math.max(0, Math.floor(elapsed / interval)));
-        elapsed -= text.length * interval + pause;
-      }
-
-      if (elapsed + pause >= 0) overlay.remove();
-      else requestAnimationFrame(tick);
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  document.addEventListener('astro:page-load', typeIntroduction);
-</script>

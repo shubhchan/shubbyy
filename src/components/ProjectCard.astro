@@ -6,33 +6,50 @@ import { url } from '../data/site';
 
 interface Props {
   project: Project;
+  variant?: 'lead' | 'featured' | 'compact';
 }
 
-const { project } = Astro.props;
+const { project, variant = 'compact' } = Astro.props;
 const screenshot = project.screenshots?.[0];
-const featured = project.featured && Boolean(screenshot);
+const leadMetric = variant === 'lead' ? project.metrics?.[0] : undefined;
+const visibleStack = project.stack?.slice(0, variant === 'compact' ? 3 : 4);
 ---
 
-<li>
-  <a class:list={['row', { featured }]} href={url(`/work/${project.slug}`)} data-project-card>
-    <hgroup class="copy">
+<li class:list={['bento-item', `bento-${variant}`]}>
+  <a class="bento-card" href={url(`/work/${project.slug}`)} data-project-card>
+    <div class="bento-body">
       <h3>{project.title}</h3>
-      {featured && <p class="tagline">{project.tagline}</p>}
-    </hgroup>
-    <p class="meta"><Text type="label" color="secondary" className="kind">{project.kind}</Text></p>
+      <p class="bento-tagline">{project.tagline}</p>
+    </div>
+
+    {leadMetric && (
+      <div class="bento-metric">
+        <strong>{leadMetric.value}</strong>
+        <span>{leadMetric.label}</span>
+      </div>
+    )}
+
     {screenshot && (
-      <figure class="thumb" transition:name={`project-visual-${project.slug}`}>
+      <figure class="bento-thumb" transition:name={`project-visual-${project.slug}`}>
         <Image
           src={screenshot.image}
-          width={featured ? 1440 : 192}
-          widths={featured ? [360, 640, 960, 1280, 1440] : [96, 192]}
-          sizes={featured ? '(max-width: 47.5rem) 92vw, (max-width: 65rem) 55vw, (max-width: 85rem) 33vw, 28rem' : '96px'}
+          width={variant === 'lead' ? 1280 : 640}
+          widths={variant === 'lead' ? [360, 640, 960, 1280] : [320, 640]}
+          sizes={variant === 'lead' ? '(max-width: 56rem) 92vw, 44rem' : '(max-width: 56rem) 92vw, 28rem'}
           format="webp"
           alt=""
-          loading={featured ? 'eager' : 'lazy'}
+          loading={variant === 'lead' ? 'eager' : 'lazy'}
           decoding="async"
         />
       </figure>
     )}
+
+    {visibleStack?.length ? (
+      <ul class="bento-stack" aria-label="Tech stack">
+        {visibleStack.map((technology) => (
+          <li><Text as="span" type="label" color="secondary" className="tech-label">{technology}</Text></li>
+        ))}
+      </ul>
+    ) : null}
   </a>
 </li>
