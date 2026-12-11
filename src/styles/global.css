@@ -80,12 +80,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .cat-static .cat-iris { fill: var(--cat-iris); }
 .cat-static .cat-pupil { fill: var(--cat-pupil); }
 .hero { padding-block: var(--spacing-page-section); }
-.home-page, .about-section {
+.home-page, .about-section, .project-page {
   display: grid;
   gap: var(--spacing-page-section);
 }
-.home-page { padding-block: var(--spacing-page-section); }
-.home-page > .hero, .about-section > .hero { padding-block: 0; }
+.home-page, .project-page { padding-block: var(--spacing-page-section); }
+.home-page > .hero, .about-section > .hero, .project-page > .hero { padding-block: 0; }
 .hero h1, .sec-head { font-family: var(--terminal-mono); }
 .hero h1 { font-size: clamp(2.15rem, 5.5vw, 4.75rem); font-weight: 560; }
 .sec-head { font-size: clamp(1.45rem, 3.05vw, 2.65rem); font-weight: 540; }
@@ -116,9 +116,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 }
 .back .chevron { transform: rotate(-135deg); }
 .text-action:hover, .back:hover { color: var(--signal); }
-.project-page > section {
-  margin-block-end: var(--spacing-page-section);
-}
 .work, .log, .skill-options { padding: 0; list-style: none; }
 .work .row {
   display: grid;
@@ -170,19 +167,25 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .links, .stack, .project-repos, .skill-pills { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
 .links { margin-block: .7rem; gap: .5rem 1rem; }
 .links a, .inline-link, .repo-link { text-underline-offset: .2em; }
-.project-hero .back { margin-bottom: 1.2rem; }
+.project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-3) var(--spacing-section-columns);
+}
+.project-hero .back { grid-column: 1 / -1; justify-self: start; }
 .project-hero .meta { margin-block: 1.25rem .6rem; color: var(--secondary); }
-.project-shots { display: grid; gap: var(--spacing-4); margin-block-end: var(--spacing-page-section); }
+.project-shots { display: grid; gap: var(--spacing-4); }
 .shot img { width: 100%; border-radius: var(--radius-page); }
 .shot-caption { margin-top: .5rem; }
-.stats { display: flex; gap: 1.5rem; flex-wrap: wrap; padding-bottom: 2rem; }
+.stats { display: flex; gap: var(--spacing-4) var(--spacing-6); flex-wrap: wrap; }
 .stat { display: grid; }
 .stat b { font-size: 1.65rem; font-variant-numeric: tabular-nums; }
 .body > p + p { margin-top: 1rem; }
 .body, .bullets { max-width: var(--measure); }
 .bullets { padding-left: 1.3rem; }
 .bullets li + li { margin-top: .55rem; }
-.next { display: flex; justify-content: space-between; align-items: center; text-decoration: none; border-top: 1px solid var(--rule); padding-block: 1.5rem 3rem; }
+.next { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-3); text-decoration: none; border-top: 1px solid var(--rule); padding-block-start: var(--spacing-4); }
 .next .ttl { font-size: clamp(1.5rem, 3vw, 2.4rem); line-height: 1.16; }
 .next:hover .ttl { color: var(--signal); }
 .contact-list .row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: baseline; gap: var(--spacing-3); border-block-start: .0625rem solid var(--rule); }
@@ -274,7 +277,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 .section-heading .text-action { grid-column: 1 / -1; justify-self: start; }
 .contact-intro { max-width: var(--measure); color: var(--secondary); }
 .about-section > .hero .terminal-figure { grid-column: 1; grid-row: 2 / span 2; }
-.project-hero .terminal-figure { margin-block-start: var(--spacing-3); }
+.project-hero .terminal-figure { justify-self: center; width: min(100%, 18rem); }
 .terminal-drawer-content { display: flex; align-items: center; flex-wrap: wrap; gap: var(--spacing-3); }
 .terminal-drawer-content .live-terminal { flex: 1 1 18rem; min-inline-size: 0; }
 .terminal-drawer-content .terminal-figure { width: 7rem; }
@@ -289,6 +292,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
     align-items: center;
   }
   .home-hero h1 { font-size: clamp(2.05rem, 8.25vw, 3.55rem); }
+  .project-hero { grid-template-columns: minmax(0, 1fr); }
   .home-hero > .terminal-figure,
   .section-heading .terminal-figure,
   .about-section > .hero .terminal-figure,

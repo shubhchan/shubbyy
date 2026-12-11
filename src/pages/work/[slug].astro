@@ -32,19 +32,21 @@ const illustration = project.kind.includes('+')
   <article class="wrap project-page">
     <header class="hero project-hero">
       <a class="back" href={url(isPersonal ? '/#personal' : '/#work')} data-project-back><span class="chevron" aria-hidden="true"></span> {isPersonal ? 'Personal projects' : 'Professional projects'}</a>
-      <h1>{project.title}</h1>
-      <p class="lead">{project.tagline}</p>
-      <p class="meta">{project.context} · {project.kind}</p>
-      <ul class="stack" aria-label="Tech stack" role="list">
-        {project.stack.map((technology) => <li><Text as="span" className="tech-label">{technology}</Text></li>)}
-      </ul>
-      {Boolean(project.repositories?.length) && (
-        <ul class="project-actions project-repos" aria-label="Public GitHub repositories" role="list">
-          {project.repositories?.map(({ name, label }) => (
-            <li><Button href={new URL(name, site.github).href} label={label} variant="secondary" size="lg" /></li>
-          ))}
+      <section class="project-intro" aria-labelledby="project-title">
+        <h1 id="project-title">{project.title}</h1>
+        <p class="lead">{project.tagline}</p>
+        <p class="meta">{project.context} · {project.kind}</p>
+        <ul class="stack" aria-label="Tech stack" role="list">
+          {project.stack.map((technology) => <li><Text as="span" className="tech-label">{technology}</Text></li>)}
         </ul>
-      )}
+        {Boolean(project.repositories?.length) && (
+          <ul class="project-actions project-repos" aria-label="Public GitHub repositories" role="list">
+            {project.repositories?.map(({ name, label }) => (
+              <li><Button href={new URL(name, site.github).href} label={label} variant="secondary" size="lg" /></li>
+            ))}
+          </ul>
+        )}
+      </section>
       <TerminalFigure {...illustration} />
     </header>
 
@@ -58,7 +60,7 @@ const illustration = project.kind.includes('+')
                   src={image}
                   width={1280}
                   widths={[320, 640, 960, 1280]}
-                  sizes="(max-width: 1216px) 90vw, 1088px"
+                  sizes="(max-width: 85rem) 92vw, 78rem"
                   format="webp"
                   quality={85}
                   alt={alt}
