@@ -701,8 +701,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   }
   .cat {
     position: fixed;
-    right: max(var(--spacing-3), env(safe-area-inset-right));
-    bottom: max(var(--spacing-3), env(safe-area-inset-bottom));
+    right: max(var(--spacing-2), env(safe-area-inset-right));
+    /* Sunken into the bottom edge so the cat peeks from below the screen
+       instead of floating above it. */
+    bottom: calc(var(--cat-size) * -0.18 + env(safe-area-inset-bottom));
     z-index: 15;
   }
 }
@@ -710,7 +712,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   .cat { animation: cat-in 650ms var(--ease-standard) both; }
 }
 @keyframes cat-in {
-  from { translate: 0 45%; opacity: 0; }
+  from { translate: 0 100%; opacity: 0; }
   to { translate: 0 0; opacity: 1; }
 }
 
