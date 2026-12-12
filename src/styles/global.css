@@ -10,8 +10,7 @@
   --active: var(--color-portfolio-active);
   --active-bg: var(--color-accent-muted);
   --measure: 62ch;
-  /* One easing family for every motion on the page, so shared elements,
-     hovers, and the travelling illustration all move with the same hand. */
+  /* Shared easing for hover states and page transitions. */
   --ease-standard: cubic-bezier(.22, 1, .36, 1);
   --dur-micro: 160ms;
   --dur-hover: 260ms;
@@ -286,11 +285,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   padding-block-start: var(--spacing-5);
   border-top: 1px solid var(--rule);
 }
-.section-heading {
-  display: grid;
-  gap: var(--spacing-2);
-}
-
 /* Experience & Education logs */
 .log {
   padding: 0;
@@ -321,7 +315,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   font-weight: 630;
 }
 .experience-role {
-  margin-block-start: var(--spacing-1);
+  grid-column: 1 / -1;
   font-size: .94rem;
   font-weight: 500;
   color: var(--ink);
@@ -344,10 +338,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   min-inline-size: 0;
 }
 .experience-heading {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  justify-content: space-between;
   gap: var(--spacing-1) var(--spacing-3);
 }
 .experience-heading h3 { font-size: 1.25rem; }
@@ -616,7 +609,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
     margin-block-start: var(--spacing-2);
     padding-block-start: var(--spacing-2);
   }
-  .experience-heading, .experience-links { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .experience-heading { column-gap: var(--spacing-2); }
+  .experience-heading h3 { font-size: 1.125rem; }
+  .experience-heading .when { font-size: .75rem; }
+  .experience-links { grid-template-columns: minmax(0, 1fr); }
   .skills-matrix .skills-row { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2); }
   .skill-pills { gap: var(--spacing-2); }
   .contact-list .row { grid-template-columns: 3.75rem minmax(0, 1fr); gap: var(--spacing-2); }

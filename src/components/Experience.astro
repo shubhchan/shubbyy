@@ -12,11 +12,9 @@ import { url } from '../data/site';
       return (
         <section class="experience-panel content-card" aria-labelledby={`employer-company-${index}`}>
           <header class="experience-heading">
-            <hgroup>
-              <h3 id={`employer-company-${index}`}>{entry.company}</h3>
-              <p class="experience-role">{entry.role}</p>
-            </hgroup>
+            <h3 id={`employer-company-${index}`}>{entry.company}</h3>
             <p class="when">{entry.when}</p>
+            <p class="experience-role">{entry.role}</p>
           </header>
           <p class="co">{entry.focus}</p>
           {projects.length > 0 && (

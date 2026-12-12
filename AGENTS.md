@@ -38,7 +38,7 @@ To remove this block, run `astryx init --remove-agents`, which removes it from t
 
 ## Repo Setup & Commands
 
-- **Stack**: Static Astro 5 (`astro.config.mjs`) + `@astrojs/react` (React 19) + Astryx (`@astryxdesign/core`) + Hairline (`@lucasmarkes/hairline`) + `lottie-web`.
+- **Stack**: Static Astro 5 (`astro.config.mjs`) + `@astrojs/react` (React 19) + Astryx (`@astryxdesign/core`) + `lottie-web`.
 - **Scripts** (`package.json`): `dev` (`astro dev`), `build` (`astro build` → `dist/`), `preview` (`astro preview`). Use `bun run <script>` / `bunx <bin>` in Bun environments (or `npm`/`npx` with Node `>=22.13.0`, which `@astryxdesign/cli` requires in `engines`). `package-lock.json` is the committed lockfile.
 - **Verification**: No test, lint, or `astro check` script is configured. Verify changes with `build`, and run `tsc --noEmit` after `astro sync` or `build` generates `.astro/types.d.ts` (`tsconfig.json` extends `astro/tsconfigs/strict`).
 - **Generated theme CSS**: Never edit `src/theme/portfolio.css` manually. Edit `src/theme/portfolioTheme.ts` and regenerate it with:
