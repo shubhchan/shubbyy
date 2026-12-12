@@ -25,13 +25,13 @@ const next = group[(index + 1) % group.length];
 <Layout title={project.title} description={project.tagline}>
   <article class="wrap project-page">
     <header class="hero project-hero">
-      <a class="back" href={url(isPersonal ? '/#personal' : '/#experience')} data-project-back>
+      <a class="back" href={url(isPersonal ? '/#personal' : '/#experience')} data-project-back data-astro-prefetch>
         <Arrow direction="left" />
         {isPersonal ? 'Projects' : 'Experience'}
       </a>
       <p class="meta">{project.context} · {project.kind}</p>
-      <h1 id="project-title">{project.title}</h1>
-      <p class="lead">{project.tagline}</p>
+      <h1 id="project-title" transition:name={`project-title-${project.slug}`}>{project.title}</h1>
+      <p class="lead" transition:name={`project-tagline-${project.slug}`}>{project.tagline}</p>
       {project.stack?.length ? (
         <ul class="stack" aria-label="Tech stack" role="list">
           {project.stack.map((technology) => (
@@ -95,7 +95,7 @@ const next = group[(index + 1) % group.length];
     ) : null}
 
     {next && next.slug !== project.slug && (
-      <a class="next" href={url(`/work/${next.slug}`)}>
+      <a class="next" href={url(`/work/${next.slug}`)} data-astro-prefetch>
         <p class="label">Next project</p>
         <p class="ttl">{next.title}</p>
         <Arrow />

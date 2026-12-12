@@ -5,23 +5,69 @@ import { Image } from 'astro:assets';
 import type { Project } from '../data/projects';
 import { url } from '../data/site';
 
+type Variant = 'featured' | 'wide' | 'mid' | 'standard';
+
 interface Props {
   project: Project;
-  featured?: boolean;
-  wide?: boolean;
+  variant?: Variant;
 }
 
-const { project, featured = false, wide = false } = Astro.props;
+const { project, variant = 'standard' } = Astro.props;
+const featured = variant === 'featured';
 const screenshot = project.screenshots?.[0];
 const leadMetric = featured ? project.metrics?.[0] : undefined;
+// The featured tile carries a small home-screen motif for the launcher.
+// A real screenshot always takes precedence over the motif.
+const showLauncherVisual = featured && !screenshot && project.slug === 'android-home-screen-launcher';
+const phoneTiles = Array.from({ length: 12 }, (_, i) => ({
+  x: 24 + (i % 4) * 20,
+  y: 74 + Math.floor(i / 4) * 20,
+  accent: i === 1 || i === 9,
+}));
+const dockTiles = [28, 52, 76];
 ---
 
-<li class:list={['work-item', { 'work-featured': featured, 'work-wide': wide }]}>
-  <a class="work-link" href={url(`/work/${project.slug}`)} data-project-card>
+<li class:list={['work-item', variant !== 'standard' && `work-${variant}`]}>
+  <a
+    class:list={['work-link', showLauncherVisual && 'work-featured-visual']}
+    href={url(`/work/${project.slug}`)}
+    data-project-card
+    data-astro-prefetch
+  >
     <hgroup class="work-summary">
-      <h3>{project.title}</h3>
-      <p class="work-description">{project.tagline}</p>
+      <h3 transition:name={`project-title-${project.slug}`}>{project.title}</h3>
+      <p class="work-description" transition:name={`project-tagline-${project.slug}`}>{project.tagline}</p>
     </hgroup>
+
+    {showLauncherVisual && (
+      <figure class="work-phone" aria-hidden="true">
+        <svg viewBox="0 0 120 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect class="phone-shell" x="10" y="6" width="100" height="188" rx="18" stroke-width="1.5" />
+          <rect class="phone-screen" x="18" y="14" width="84" height="172" rx="11" stroke-width="1.25" />
+          <circle class="phone-status" cx="30" cy="21" r="1.8" />
+          <circle class="phone-status" cx="90" cy="21" r="1.8" />
+          <rect class="phone-widget" x="24" y="28" width="52" height="34" rx="7" stroke-width="1.5" />
+          <path class="phone-status" d="M32 41h26M32 51h17" stroke-width="2" />
+          <rect class="phone-tile" x="82" y="28" width="17" height="34" rx="6" stroke-width="1.25" />
+          {phoneTiles.map((tile) => (
+            <rect
+              class:list={['phone-tile', tile.accent && 'phone-tile-accent']}
+              x={tile.x}
+              y={tile.y}
+              width="15"
+              height="15"
+              rx="4.5"
+              stroke-width="1.25"
+            />
+          ))}
+          <rect class="phone-dock" x="18" y="148" width="84" height="30" rx="9" stroke-width="1.25" />
+          {dockTiles.map((x) => (
+            <rect class="phone-tile" x={x} y="155.5" width="15" height="15" rx="4.5" stroke-width="1.25" />
+          ))}
+          <path class="phone-status" d="M52 190h16" stroke-width="2" />
+        </svg>
+      </figure>
+    )}
 
     {leadMetric && (
       <p class="work-metric">
@@ -45,6 +91,8 @@ const leadMetric = featured ? project.metrics?.[0] : undefined;
       </figure>
     )}
 
-    <Arrow />
+    {!featured && <p class="work-kind">{project.kind}</p>}
+
+    <span class="work-arrow-chip"><Arrow /></span>
   </a>
 </li>

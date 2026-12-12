@@ -21,7 +21,7 @@ import { url } from '../data/site';
               const p = getProject(slug);
               return p ? (
                 <li>
-                  <a href={url(`/work/${p.slug}`)} data-project-card>{p.title}</a>
+                  <a href={url(`/work/${p.slug}`)} data-project-card data-astro-prefetch>{p.title}</a>
                 </li>
               ) : null;
             })}

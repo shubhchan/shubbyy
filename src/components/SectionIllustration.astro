@@ -37,7 +37,7 @@
         : [];
     });
 
-    let active = targets[0];
+    let active: (typeof targets)[number] | undefined;
     let frame = 0;
 
     function select(target: (typeof targets)[number]) {
@@ -63,7 +63,8 @@
       const readerLine = window.innerHeight * .36;
       const reached = targets.filter(({ section }) => section.getBoundingClientRect().top <= readerLine);
       const target = atEnd ? targets.at(-1) : reached.at(-1) ?? targets[0];
-      if (target) select(target);
+      // Scrolling within the same section needs no layout reads or writes.
+      if (target && target !== active) select(target);
     }
 
     function queueSelection() {
@@ -81,8 +82,10 @@
     resize.observe(page);
     selectVisible();
     rail.setAttribute('data-ready', '');
+    const settleTimer = setTimeout(() => rail.setAttribute('data-settled', ''), 700);
 
     cleanup = () => {
+      clearTimeout(settleTimer);
       controller.abort();
       resize.disconnect();
       cancelAnimationFrame(frame);

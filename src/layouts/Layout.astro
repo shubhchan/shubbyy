@@ -91,6 +91,10 @@ const desc = description || `${site.name} — ${site.role}.`;
   document.addEventListener('astro:before-swap', (event) => {
     const { direction, navigationType, sourceElement, viewTransition, signal } = event as TransitionBeforeSwapEvent;
 
+    // Lets CSS shorten the root crossfade on back navigation, where the
+    // outgoing and restored pages sit at different scroll positions.
+    event.newDocument.documentElement.dataset.vtDirection = direction;
+
     if (mobile.matches && (direction === 'back' || sourceElement?.matches(returnLink))) {
       // Skipping a view transition rejects its ready promise.
       void viewTransition.ready.catch(() => {});

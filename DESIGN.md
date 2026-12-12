@@ -61,7 +61,7 @@ spacing:
 
 ## Layout
 
-The homepage opens with Shubham Chandok’s name and role. Ruthless Launcher leads the bento grid in a full-width tile with its download metric. Each tile shows a short description and a directional arrow. The résumé download sits below Contact.
+The homepage opens with Shubham Chandok’s name and role. Ruthless Launcher leads the bento grid in a full-width tile with its download metric and a small launcher home-screen motif. The next row splits 7/5, and the last row uses three equal tiles. Each tile shows a short description and a directional arrow. The résumé download sits below Contact.
 
 The shared wrapper caps at 72rem with fluid gutters. At 47.5rem the project grid uses two columns and split sections stack. At 36rem the projects stack in one column. The cat sits in the header on desktop and mobile.
 
@@ -71,7 +71,22 @@ The portfolio extends Astryx Neutral through `src/theme/portfolioTheme.ts`. Cool
 
 ## Interaction
 
-Use full-row links in the project index. On hover and keyboard focus, the border identifies the target and the arrow eases in the direction of travel. Reduced-motion preferences remove arrow movement while preserving focus and color feedback.
+Use full-row links in the project index.
+On hover and keyboard focus, the border identifies the target, the card lifts slightly, and the arrow eases in the direction of travel.
+Reduced-motion preferences remove arrow movement while preserving focus and color feedback.
+
+All motion uses one easing curve (`--ease-standard`) and three durations.
+Hover and focus feedback runs at 160–260ms.
+The outgoing page clears at 160ms and the incoming page fades in at 240ms, while named elements travel at 520ms so the shared element settles after the page arrives.
+On back navigation the outgoing page clears at 100ms instead.
+The two pages sit at different scroll positions then, and a slow crossfade leaves ghost text over the restored page.
+Animate `translate`, `scale`, `rotate`, and `opacity` only, and list transition properties explicitly.
+
+Carry the project title, tagline, and first screenshot between the index card and the case study with matching `transition:name` values (`project-title-<slug>`, `project-tagline-<slug>`, `project-visual-<slug>`).
+Do not name the next-project title.
+Its name would also match the next project's card on the index and make two titles travel at once.
+The header stays translucent with a backdrop blur so content passes under it while you scroll.
+Restore the opaque paper background under `prefers-reduced-transparency`.
 
 A single illustration moves between Experience, Education, Skills, and Contact. The Hairline laptop, magnifying glass, and call stack respond to the pointer. The Contact envelope opens on hover. On wide screens, Experience, Skills, and Contact center their figures vertically to the left of the content. Pointer entry, keyboard focus, and scrolling select the section. At narrow widths the figures sit beside their headings. With reduced motion, the figure changes position and shape immediately and rests in place.
 
