@@ -68,6 +68,10 @@ The shared wrapper caps at 72rem with fluid gutters. At 47.5rem the project grid
 ## Color and type
 
 The portfolio extends Astryx Neutral through `src/theme/portfolioTheme.ts`. Cool neutrals support both themes. Orange marks the download metric, directional cues, hover, and keyboard focus. Hanken Grotesk sets headings, while Inter handles body text and labels.
+Project surfaces carry a soft radial wash of the muted accent from the top corner.
+The featured tile uses the full-strength wash.
+Secondary project cards and case-study stats use the soft wash.
+Both heroes sit under a faint page-level glow in the same hue.
 
 ## Interaction
 
@@ -79,6 +83,9 @@ All motion uses one easing curve (`--ease-standard`) and three durations.
 Hover and focus feedback runs at 160–260ms.
 The outgoing page clears at 160ms and the incoming page fades in at 240ms, while named elements travel at 520ms so the shared element settles after the page arrives.
 On back navigation the outgoing page clears at 100ms instead.
+On small screens the shared travel shortens to 360ms and the tagline does not morph.
+Scaled text snapshots read as blur at phone sizes, so the title carries the morph alone.
+Back navigation skips the page transition on mobile entirely to protect restored scroll position.
 The two pages sit at different scroll positions then, and a slow crossfade leaves ghost text over the restored page.
 Animate `translate`, `scale`, `rotate`, and `opacity` only, and list transition properties explicitly.
 

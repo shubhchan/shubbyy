@@ -21,6 +21,10 @@
   --dur-shared: 520ms;
   --micro-transition: var(--dur-micro) var(--ease-standard);
   --card-shadow: 0 .5rem 1.75rem color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  /* Warm accent hue pooling from the top corner of a surface. */
+  --surface-glow: radial-gradient(130% 150% at 88% 0%, color-mix(in srgb, var(--active-bg) 65%, transparent), var(--surface) 58%);
+  --surface-glow-soft: radial-gradient(120% 170% at 100% 0%, color-mix(in srgb, var(--active-bg) 45%, transparent), var(--surface) 62%);
+  --page-glow: radial-gradient(55rem 28rem at 88% -6rem, color-mix(in srgb, var(--active-bg) 55%, transparent), transparent 72%);
 }
 [data-astryx-theme="portfolio"] {
   --spacing-page-gutter: clamp(var(--spacing-4), 4vw, 3rem);
@@ -32,7 +36,7 @@
 * { box-sizing: border-box; }
 html { scroll-padding-top: 5.5rem; }
 html, body { overflow-x: clip; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 var(--font-family-body); -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--page-glow), var(--paper); color: var(--ink); font: 1rem/1.6 var(--font-family-body); -webkit-tap-highlight-color: transparent; }
 a, button { touch-action: manipulation; }
 main { min-height: 65vh; }
 p, h1, h2, h3, h4, hgroup, ul, figure, dl, dd { margin: 0; }
@@ -223,7 +227,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   align-items: start;
   min-block-size: 100%;
   padding: var(--spacing-3) var(--spacing-4);
-  background: var(--surface);
+  background: var(--surface-glow-soft);
   border: 1px solid var(--rule);
   border-radius: var(--radius-container);
   text-decoration: none;
@@ -276,7 +280,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   column-gap: clamp(var(--spacing-4), 3vw, var(--spacing-8));
   padding: clamp(var(--spacing-4), 2.5vw, var(--spacing-7));
   border-radius: var(--radius-page);
-  background: radial-gradient(130% 150% at 88% 0%, color-mix(in srgb, var(--active-bg) 65%, transparent), var(--surface) 58%);
+  background: var(--surface-glow);
 }
 .work-featured .work-summary { max-width: 27rem; }
 .work-featured h3 { font-size: clamp(1.9rem, 3.6vw, 3.25rem); }
@@ -559,7 +563,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   display: grid;
   gap: .15rem;
   padding: var(--spacing-3) var(--spacing-4);
-  background: var(--surface);
+  background: var(--surface-glow-soft);
   border: 1px solid var(--rule);
   border-radius: var(--radius-container);
 }
@@ -631,6 +635,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
 }
 [data-vt-direction="back"]::view-transition-old(root) { animation-duration: 100ms; }
 [data-vt-direction="back"]::view-transition-new(root) { animation-duration: 180ms; }
+
+/* Small screens: settle faster and skip the tagline morph. Scaled text
+   snapshots read as blur on phones, and the title carries the morph alone.
+   Back navigation is already skipped entirely on mobile in Layout. */
+@media (max-width: 40rem) {
+  ::view-transition-group(*) { animation-duration: 360ms; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 120ms; }
+  ::view-transition-old(root) { animation-duration: 120ms; }
+  ::view-transition-new(root) { animation-duration: 180ms; }
+  .work-description, .project-hero .lead { view-transition-name: none !important; }
+}
 ::view-transition-old(root) { animation-name: vt-fade-out; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation-name: vt-fade-in; mix-blend-mode: normal; }
 @keyframes vt-fade-out { to { opacity: 0; } }
@@ -665,8 +680,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
 @media (max-width: 40rem) {
   html { scroll-padding-top: var(--spacing-12); }
   .nav {
-    --cat-size: 2rem;
-    grid-template-columns: auto minmax(var(--cat-size), 1fr) auto auto;
+    --cat-size: 3.25rem;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
     gap: 0 var(--spacing-2);
     min-block-size: calc(var(--spacing-11) + var(--spacing-2));
   }
@@ -676,6 +691,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
     font-size: .92rem;
     line-height: 1;
   }
+  /* The cat leaves the header flow and peeks from the bottom-right corner.
+     The header drops its backdrop blur here: a filter on an ancestor would
+     make it the containing block and trap the fixed cat inside the header. */
+  .site-header {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .cat {
+    position: fixed;
+    right: max(var(--spacing-3), env(safe-area-inset-right));
+    bottom: max(var(--spacing-3), env(safe-area-inset-bottom));
+    z-index: 15;
+  }
+}
+@media (max-width: 40rem) and (prefers-reduced-motion: no-preference) {
+  .cat { animation: cat-in 650ms var(--ease-standard) both; }
+}
+@keyframes cat-in {
+  from { translate: 0 45%; opacity: 0; }
+  to { translate: 0 0; opacity: 1; }
 }
 
 @media (max-width: 36rem) {
