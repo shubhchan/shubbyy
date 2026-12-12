@@ -681,7 +681,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
 @media (max-width: 36rem) {
   .work-list { grid-template-columns: minmax(0, 1fr); }
   .work-item { grid-column: span 1; }
-  .work-phone { inline-size: 6rem; }
+  /* Phones: keep the motif small and sit the metric beside it instead of
+     stacking both full-width, which made the featured tile dominate. */
+  .work-link.work-featured-visual {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "summary summary" "phone metric";
+    column-gap: var(--spacing-4);
+  }
+  .work-phone { inline-size: 3.5rem; align-self: center; }
+  .work-featured .work-metric { align-self: center; }
+  .work-featured h3 { font-size: clamp(1.5rem, 7vw, 1.9rem); }
   .skills-matrix .skills-row { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2); }
   .contact-list .row { grid-template-columns: 3.75rem minmax(0, 1fr); gap: var(--spacing-2); }
 }
