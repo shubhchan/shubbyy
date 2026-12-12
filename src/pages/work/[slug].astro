@@ -24,7 +24,7 @@ const next = group[(index + 1) % group.length];
 
 <Layout title={project.title} description={project.tagline}>
   <article class="wrap project-page">
-    <header class="hero project-hero">
+    <header class="hero project-hero content-card">
       <a class="back" href={url(isPersonal ? '/#personal' : '/#experience')} data-project-back data-astro-prefetch>
         <Arrow direction="left" />
         {isPersonal ? 'Projects' : 'Experience'}
@@ -67,7 +67,7 @@ const next = group[(index + 1) % group.length];
 
     {
       project.metrics && (
-        <div class="stats">
+        <div class="stats content-card">
           {project.metrics.map((m) => (
             <div class="stat">
               <b>{m.value}</b>
@@ -78,7 +78,7 @@ const next = group[(index + 1) % group.length];
       )
     }
 
-    <section class="project-section">
+    <section class="project-section content-card">
       <h2 class="sec-head">Overview</h2>
       <div class="body">
         {project.summary.map((p) => <p>{p}</p>)}
@@ -86,7 +86,7 @@ const next = group[(index + 1) % group.length];
     </section>
 
     {project.highlights?.length ? (
-      <section class="project-section">
+      <section class="project-section content-card">
         <h2 class="sec-head">My work</h2>
         <ul class="bullets">
           {project.highlights.map((h) => <li>{h}</li>)}
@@ -95,7 +95,7 @@ const next = group[(index + 1) % group.length];
     ) : null}
 
     {next && next.slug !== project.slug && (
-      <a class="next" href={url(`/work/${next.slug}`)} data-astro-prefetch>
+      <a class="next content-card" href={url(`/work/${next.slug}`)} data-astro-prefetch>
         <p class="label">Next project</p>
         <p class="ttl">{next.title}</p>
         <Arrow />

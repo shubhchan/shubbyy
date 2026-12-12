@@ -43,24 +43,28 @@ const {
   darkAccentMuted,
 } = portfolioColors;
 
-const sansFallbacks =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+const portfolioTypeface = {
+  family: 'JetBrains Mono Variable',
+  fallbacks: 'ui-monospace, "Cascadia Code", Consolas, monospace',
+};
+const cornerRadius = '0';
 
 export const portfolioTheme = defineTheme({
   name: 'portfolio',
   extends: neutralTheme,
   typography: {
-    body: {
-      family: 'Inter Variable',
-      fallbacks: sansFallbacks,
-    },
-    heading: {
-      family: 'Hanken Grotesk Variable',
-      fallbacks: sansFallbacks,
-    },
+    body: portfolioTypeface,
+    heading: portfolioTypeface,
   },
   localTokens: {
     '--color-portfolio-active': [lightAccent, darkAccent],
+    '--color-project-gutter': ['#24252b', '#0d1017'],
+    '--color-project-rose': ['#f5dce9', '#35232f'],
+    '--color-project-mint': ['#dcebd6', '#20352d'],
+    '--color-project-slate': ['#e0e7ef', '#263243'],
+    '--color-project-lilac': ['#e8e1f9', '#2e2845'],
+    '--color-project-lemon': ['#f5efc7', '#383523'],
+    '--color-project-peach': ['#f4dfd3', '#3c2b24'],
   },
   tokens: {
     '--color-background-body': [lightBg, darkBg],
@@ -79,8 +83,8 @@ export const portfolioTheme = defineTheme({
     '--color-border-emphasized': [lightBorderStrong, darkBorderStrong],
     '--color-border-control': ['#8a8a86', '#666663'],
     '--radius-inner': '.375rem',
-    '--radius-element': '.5rem',
-    '--radius-container': '.75rem',
-    '--radius-page': '1rem',
+    '--radius-element': cornerRadius,
+    '--radius-container': cornerRadius,
+    '--radius-page': cornerRadius,
   },
 });

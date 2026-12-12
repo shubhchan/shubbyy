@@ -4,7 +4,7 @@ import { site } from '../data/site';
 const [emailName, emailDomain] = site.email.split('@');
 ---
 
-<dl class="contact-list">
+<dl class="contact-list content-card">
   <div class="row">
     <dt>Email</dt>
     <dd><a class="val" href={`mailto:${site.email}`}>{emailName}@<wbr />{emailDomain}</a></dd>

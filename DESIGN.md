@@ -22,36 +22,36 @@ colors:
   dark-accent-muted: "#302017"
 typography:
   display:
-    fontFamily: Hanken Grotesk Variable
+    fontFamily: JetBrains Mono Variable
     fontSize: "clamp(2.5rem, 6vw, 5.5rem)"
     fontWeight: 650
     lineHeight: .98
     letterSpacing: "-.04em"
   case-title:
-    fontFamily: Hanken Grotesk Variable
+    fontFamily: JetBrains Mono Variable
     fontSize: "clamp(2.35rem, 5.2vw, 4.75rem)"
   section:
-    fontFamily: Hanken Grotesk Variable
+    fontFamily: JetBrains Mono Variable
     fontSize: "clamp(1.3rem, 2.1vw, 1.75rem)"
   feature:
-    fontFamily: Hanken Grotesk Variable
-    fontSize: "clamp(1.65rem, 3.4vw, 3rem)"
+    fontFamily: JetBrains Mono Variable
+    fontSize: "clamp(1.5rem, 3vw, 2.6rem)"
   project:
-    fontFamily: Hanken Grotesk Variable
+    fontFamily: JetBrains Mono Variable
     fontSize: "clamp(1.18rem, 1.65vw, 1.4rem)"
   lead:
-    fontFamily: Inter Variable
+    fontFamily: JetBrains Mono Variable
     fontSize: "clamp(1rem, 1.5vw, 1.25rem)"
     lineHeight: 1.55
   body:
-    fontFamily: Inter Variable
+    fontFamily: JetBrains Mono Variable
     fontSize: "1rem"
     lineHeight: 1.6
 rounded:
   inner: ".375rem"
-  element: ".5rem"
-  container: ".75rem"
-  page: "1rem"
+  element: "0"
+  container: "0"
+  page: "0"
 spacing:
   gutter: "clamp(var(--spacing-4), 4vw, 3rem)"
   section: "clamp(var(--spacing-6), 4.5vw, var(--spacing-12))"
@@ -61,22 +61,19 @@ spacing:
 
 ## Layout
 
-The homepage opens with Shubham Chandok’s name and role. Ruthless Launcher leads the bento grid in a full-width tile with its download metric and a small launcher home-screen motif. The next row splits 7/5, and the last row uses three equal tiles. Each tile shows a short description and a directional arrow. The résumé download sits below Contact.
+The homepage opens with Shubham Chandok’s name and role. Ruthless Launcher occupies the largest tile at the center of the bento grid and shows its Play Store download count. Calmly occupies the next-largest tile to its left. The résumé download sits below Contact.
 
-The shared wrapper caps at 72rem with fluid gutters. At 47.5rem the project grid uses two columns and split sections stack. At 36rem the projects stack in one column. The cat sits in the header on desktop and mobile.
+The shared wrapper caps at 72rem with fluid gutters. Below 56rem the grid uses two columns, with Ruthless Launcher spanning both. From 24rem through 36rem, the middle four cards form a staggered grid and arrows sit beside project metadata. Below 24rem the grid uses one column. Split sections stack at 47.5rem. The cat sits in the header on desktop and mobile.
 
 ## Color and type
 
-The portfolio extends Astryx Neutral through `src/theme/portfolioTheme.ts`. Cool neutrals support both themes. Orange marks the download metric, directional cues, hover, and keyboard focus. Hanken Grotesk sets headings, while Inter handles body text and labels.
-Project surfaces carry a soft radial wash of the muted accent from the top corner.
-The featured tile uses the full-strength wash.
-Secondary project cards and case-study stats use the soft wash.
-Both heroes sit under a faint page-level glow in the same hue.
+The portfolio extends Astryx Neutral through `src/theme/portfolioTheme.ts`. Cool neutrals support both themes. Orange marks the download metric, directional cues, hover, and keyboard focus. JetBrains Mono sets headings, body text, and labels.
+Project tiles use solid color blocks with dark gutters. Cards, screenshots, and buttons have square corners.
 
 ## Interaction
 
-Use full-row links in the project index.
-On hover and keyboard focus, the border identifies the target, the card lifts slightly, and the arrow eases in the direction of travel.
+The full area of each project card is a link.
+On hover and keyboard focus, the project title changes color and the arrow moves toward the destination.
 Reduced-motion preferences remove arrow movement while preserving focus and color feedback.
 
 All motion uses one easing curve (`--ease-standard`) and three durations.
@@ -95,8 +92,8 @@ Its name would also match the next project's card on the index and make two titl
 The header stays translucent with a backdrop blur so content passes under it while you scroll.
 Restore the opaque paper background under `prefers-reduced-transparency`.
 
-A single illustration moves between Experience, Education, Skills, and Contact. The Hairline laptop, magnifying glass, and call stack respond to the pointer. The Contact envelope opens on hover. On wide screens, Experience, Skills, and Contact center their figures vertically to the left of the content. Pointer entry, keyboard focus, and scrolling select the section. At narrow widths the figures sit beside their headings. With reduced motion, the figure changes position and shape immediately and rests in place.
-
 ## Case studies
+
+Experience shows employers in chronological order, most recent first. Each entry includes the role, dates, a short description, and its related case studies. Education, Skills, Contact, and case studies use the same square bordered surfaces.
 
 Keep professional project titles generic and omit client identities and private imagery. Use original names for personal projects. Give meaningful public screenshots descriptive alternative text. Keep back and next links explicit so readers can browse related work.
