@@ -5,12 +5,13 @@ colors:
   light-bg: "#f8f9fc"
   dark-bg: "#13151b"
   light-surface: "#ffffff"
+  light-card: "#eef2f8"
   dark-surface: "#1c1f28"
   light-muted: "#edeff6"
   dark-muted: "#252933"
   light-ink: "#171b28"
   dark-ink: "#f1f2f7"
-  light-secondary: "#51596d"
+  light-secondary: "#434c60"
   dark-secondary: "#acb3c5"
   light-border: "#dce0eb"
   dark-border: "#343a49"
@@ -68,7 +69,7 @@ The shared wrapper caps at 72rem with fluid gutters. Below 56rem the grid uses t
 ## Color and type
 
 The portfolio extends Astryx Neutral through `src/theme/portfolioTheme.ts`. Cool neutrals support both themes. Orange marks the download metric, directional cues, hover, and keyboard focus. JetBrains Mono sets headings, body text, and labels.
-Project tiles use solid color blocks with dark gutters. Cards, screenshots, and buttons have square corners.
+Project tiles use solid color blocks with dark gutters. Shared cards have a cool tint in light mode. Cards, screenshots, and buttons have square corners.
 
 ## Interaction
 

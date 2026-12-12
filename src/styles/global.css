@@ -82,7 +82,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
 }
 .brand {
   grid-area: brand;
-  align-self: center;
+  align-self: end;
+  /* The eye center sits 372 units above the bottom of the cat's 1040-unit-wide viewBox. */
+  margin-block-end: calc(var(--cat-size) * 372 / 1040);
+  translate: 0 50%;
   font-family: var(--font-family-heading);
   font-size: .98rem;
   letter-spacing: -.015em;
@@ -586,8 +589,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
     min-block-size: calc(var(--spacing-11) + var(--spacing-2));
   }
   .nav .brand {
-    align-self: center;
-    margin-block-end: 0;
     font-size: .92rem;
     line-height: 1;
   }
@@ -615,7 +616,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
   .experience-links { grid-template-columns: minmax(0, 1fr); }
   .skills-matrix .skills-row { grid-template-columns: minmax(0, 1fr); gap: var(--spacing-2); }
   .skill-pills { gap: var(--spacing-2); }
-  .contact-list .row { grid-template-columns: 3.75rem minmax(0, 1fr); gap: var(--spacing-2); }
+  .contact-list .row { grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--spacing-2); }
 }
 
 @media (24rem <= width <= 36rem) {
