@@ -1,0 +1,100 @@
+<figure class="section-illustration" data-section-illustration aria-hidden="true">
+  <span data-shape="experience" tabindex="-1"></span>
+  <span data-shape="education" tabindex="-1"></span>
+  <span data-shape="skills" tabindex="-1"></span>
+  <span data-shape="contact">
+    <svg class="contact-envelope" viewBox="0 0 160 128" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="34" y="48" width="92" height="54" rx="5" />
+      <path d="m36 99 31-24m57 24-31-24" />
+      <path class="contact-envelope-flap" d="m36 49 38 30a10 10 0 0 0 12 0l38-30z" />
+    </svg>
+  </span>
+</figure>
+
+<script>
+  import { laptop, loupe, stack } from '@lucasmarkes/hairline';
+
+  const shapes = { experience: laptop, education: loupe, skills: stack };
+  const centeredSections = new Set(['experience', 'skills', 'contact']);
+  let cleanup: (() => void) | undefined;
+
+  function mount() {
+    const rail = document.querySelector<HTMLElement>('[data-section-illustration]');
+    const page = rail?.closest<HTMLElement>('.home-page');
+    if (!rail || !page || cleanup) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const compact = matchMedia('(max-width: 47.5rem)');
+    const sections = [...page.querySelectorAll<HTMLElement>('.section-split')];
+    const targets = sections.flatMap((section) => {
+      const id = section.id as keyof typeof shapes;
+      const heading = section.querySelector('h2');
+      const artwork = rail.querySelector<HTMLElement>(`[data-shape="${id}"]`);
+      const content = centeredSections.has(section.id) ? heading?.nextElementSibling : undefined;
+      return heading && artwork
+        ? [{ section, heading, artwork, content, illustration: shapes[id]?.(artwork, { intensity: .65 }) }]
+        : [];
+    });
+
+    let active = targets[0];
+    let frame = 0;
+
+    function select(target: (typeof targets)[number]) {
+      const heading = target.heading.getBoundingClientRect();
+      const bounds = target.section.getBoundingClientRect();
+      const pageBounds = page!.getBoundingClientRect();
+      const { width, height } = rail!.getBoundingClientRect();
+      const content = target.content?.getBoundingClientRect();
+      const left = compact.matches ? bounds.right - width : bounds.left;
+      const top = compact.matches
+        ? heading.top + (heading.height - height) / 2
+        : content ? Math.max(heading.bottom, content.top + (content.height - height) / 2) : heading.bottom;
+      rail!.style.setProperty('--illustration-x', `${left - pageBounds.left}px`);
+      rail!.style.setProperty('--illustration-y', `${top - pageBounds.top}px`);
+      active?.artwork.removeAttribute('data-active');
+      target.artwork.setAttribute('data-active', '');
+      active = target;
+    }
+
+    function selectVisible() {
+      frame = 0;
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const readerLine = window.innerHeight * .36;
+      const reached = targets.filter(({ section }) => section.getBoundingClientRect().top <= readerLine);
+      const target = atEnd ? targets.at(-1) : reached.at(-1) ?? targets[0];
+      if (target) select(target);
+    }
+
+    function queueSelection() {
+      if (!frame) frame = requestAnimationFrame(selectVisible);
+    }
+
+    for (const target of targets) {
+      target.section.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse' || event.pointerType === 'pen') select(target);
+      }, { signal });
+      target.section.addEventListener('focusin', () => select(target), { signal });
+    }
+    window.addEventListener('scroll', queueSelection, { passive: true, signal });
+    const resize = new ResizeObserver(() => { if (active) select(active); });
+    resize.observe(page);
+    selectVisible();
+    rail.setAttribute('data-ready', '');
+
+    cleanup = () => {
+      controller.abort();
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      for (const { illustration } of targets) illustration?.destroy();
+      cleanup = undefined;
+    };
+  }
+
+  if (!window.__sectionIllustrationBound) {
+    window.__sectionIllustrationBound = true;
+    document.addEventListener('astro:page-load', mount);
+    document.addEventListener('astro:before-swap', () => cleanup?.());
+  }
+  mount();
+</script>

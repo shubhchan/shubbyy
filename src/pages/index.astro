@@ -5,8 +5,9 @@ import Experience from '../components/Experience.astro';
 import Education from '../components/Education.astro';
 import Skills from '../components/Skills.astro';
 import ContactList from '../components/ContactList.astro';
+import SectionIllustration from '../components/SectionIllustration.astro';
 import { personal } from '../data/projects';
-import { site } from '../data/site';
+import { site, url } from '../data/site';
 ---
 
 <Layout>
@@ -16,13 +17,14 @@ import { site } from '../data/site';
       <p class="lead">{site.role}</p>
     </header>
 
-    <section id="personal" class="bento-section" aria-labelledby="personal-heading">
-      <h2 id="personal-heading" class="sec-head">Projects</h2>
-      <ul class="bento-grid" role="list">
+    <section id="personal" class="work-index" aria-labelledby="personal-heading">
+      <h2 id="personal-heading" class="sec-head">Selected projects</h2>
+      <ul class="work-list" role="list">
         {personal.map((project, index) => (
           <ProjectCard
             project={project}
-            variant={index === 0 ? 'lead' : index < 3 ? 'featured' : 'compact'}
+            featured={index === 0}
+            wide={index > 0 && index < 3}
           />
         ))}
       </ul>
@@ -38,5 +40,14 @@ import { site } from '../data/site';
       <h2 id="contact-heading" class="sec-head">Contact</h2>
       <ContactList />
     </section>
+    <footer>
+      <a class="resume-download" href={url('/shubham-chandok-resume.pdf')} download data-astro-reload>
+        Download résumé (PDF)
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" />
+        </svg>
+      </a>
+    </footer>
+    <SectionIllustration />
   </article>
 </Layout>

@@ -1,6 +1,7 @@
 ---
 import { Text } from '@astryxdesign/core/Text';
 import { Image } from 'astro:assets';
+import Arrow from '../../components/Arrow.astro';
 import Layout from '../../layouts/Layout.astro';
 import { personal, professional, projects } from '../../data/projects';
 import type { Project } from '../../data/projects';
@@ -25,6 +26,7 @@ const next = group[(index + 1) % group.length];
   <article class="wrap project-page">
     <header class="hero project-hero">
       <a class="back" href={url(isPersonal ? '/#personal' : '/#experience')} data-project-back>
+        <Arrow direction="left" />
         {isPersonal ? 'Projects' : 'Experience'}
       </a>
       <p class="meta">{project.context} · {project.kind}</p>
@@ -94,8 +96,9 @@ const next = group[(index + 1) % group.length];
 
     {next && next.slug !== project.slug && (
       <a class="next" href={url(`/work/${next.slug}`)}>
-        <div class="label">Next project</div>
-        <div class="ttl">{next.title}</div>
+        <p class="label">Next project</p>
+        <p class="ttl">{next.title}</p>
+        <Arrow />
       </a>
     )}
   </article>

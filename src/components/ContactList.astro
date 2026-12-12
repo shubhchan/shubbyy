@@ -10,6 +10,10 @@ const [emailName, emailDomain] = site.email.split('@');
     <dd><a class="val" href={`mailto:${site.email}`}>{emailName}@<wbr />{emailDomain}</a></dd>
   </div>
   <div class="row">
+    <dt>Phone</dt>
+    <dd><a class="val" href={`tel:${site.phone.replaceAll(' ', '')}`}>{site.phone}</a></dd>
+  </div>
+  <div class="row">
     <dt>GitHub</dt>
     <dd><a class="val" href={site.github} target="_blank" rel="noopener noreferrer">{new URL(site.github).pathname.split('/')[1]}</a></dd>
   </div>

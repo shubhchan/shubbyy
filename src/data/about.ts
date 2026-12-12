@@ -16,6 +16,7 @@ export const experience = [
       'field-attendance-platform',
       'crm-modules',
       'smart-city',
+      'outdoor-media-inspection',
     ],
   },
   {
@@ -44,5 +45,7 @@ export const skills = [
   { title: 'Frontend', items: ['React', 'Next.js', 'Astro', 'TypeScript', 'Tailwind CSS'] },
   { title: 'Backend', items: ['FastAPI', 'Python', 'Node.js', 'Go', 'PHP', 'Laravel', 'CodeIgniter'] },
   { title: 'Mobile', items: ['Flutter', 'React Native', 'Expo', 'Android SDK', 'Java'] },
-  { title: 'Data & Cloud', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQLite', 'Firebase', 'Docker', 'AWS'] },
+  { title: 'SQL', items: ['PostgreSQL', 'MySQL', 'SQLite'] },
+  { title: 'NoSQL', items: ['MongoDB', 'Firebase'] },
+  { title: 'Cloud & tooling', items: ['AWS', 'Docker'] },
 ];

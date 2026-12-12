@@ -111,19 +111,19 @@ export const projects: Project[] = [
   },
   {
     slug: 'hrms',
-    title: 'Workforce Management SaaS',
+    title: 'HRMS & Employee App',
     kind: 'SaaS HRMS + Mobile',
     context: PROFESSIONAL,
     featured: true,
     tagline: 'Shift scheduling, attendance, and payroll for field teams.',
-    summary: ['HR platform for construction and hospital teams linking mobile check-ins to shift rosters, hours, and payroll.'],
+    summary: ['Human resources management system for construction and hospital teams, with a Flutter employee app that connects mobile check-ins to shift rosters, hours, and payroll.'],
     highlights: [
       'Face-recognition and GPS attendance',
       'Payroll processing and payslips',
       'Dynamic shift rosters and leave approvals',
       'Flutter employee self-service app',
     ],
-    stack: ['PHP', 'Python', 'Flutter', 'Dart'],
+    stack: ['PHP', 'CodeIgniter 4.6', 'Python', 'Flutter', 'Dart'],
   },
   {
     slug: 'field-billing-platform',
@@ -232,6 +232,20 @@ export const projects: Project[] = [
       'Employee document management',
     ],
     stack: ['PHP', 'WhatsApp Business API'],
+  },
+  {
+    slug: 'outdoor-media-inspection',
+    title: 'Outdoor Media Management & Inspection',
+    kind: 'Management software + mobile app',
+    context: PROFESSIONAL,
+    tagline: 'Multi-city condition monitoring for digital and printed outdoor displays.',
+    summary: ['Built management software and a companion app for field teams to inspect digital and printed banners across multiple cities.'],
+    highlights: [
+      'Location-restricted inspections with task assignment, notifications, and verification',
+      'Inspection photos watermarked with the capture location',
+      'Offline submission queue for unreliable connectivity',
+      'Reports and PowerPoint presentations formatted to individual media agency standards',
+    ],
   },
   {
     slug: 'media-publishing-platform',
