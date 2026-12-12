@@ -412,9 +412,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--active); outlin
 .contact-list dt { color: var(--secondary); font-size: .88rem; }
 .contact-list .val {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  display: inline-block;
+  max-inline-size: 100%;
+  min-block-size: var(--spacing-11);
+  padding-block: max(0rem, calc((var(--spacing-11) - 1lh) / 2));
   overflow-wrap: anywhere;
   text-decoration: none;
 }
